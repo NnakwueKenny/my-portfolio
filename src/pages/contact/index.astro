@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { profile } from '../../data/site';
+import { profile, studioLinks } from '../../data/site';
 ---
 
 <BaseLayout
@@ -22,8 +22,19 @@ import { profile } from '../../data/site';
         <a href={`mailto:${profile.email}`}><span>Email</span><strong>{profile.email}</strong></a>
         <a href={profile.github} target="_blank" rel="noreferrer"><span>GitHub</span><strong>Code and open-source work</strong></a>
         <a href={profile.linkedin} target="_blank" rel="noreferrer"><span>LinkedIn</span><strong>Professional background</strong></a>
-        <a href={profile.twitter} target="_blank" rel="noreferrer"><span>X</span><strong>Ideas and updates</strong></a>
       </div>
+
+      <div class="contact-studio">
+        <p class="eyebrow">CodeHermit</p>
+        <p class="contact-studio__intro">I also make short videos that explain code, AI and how computers work, and write longer pieces on DEV. Come say hello there too.</p>
+        <div class="contact-links">
+          {studioLinks.map((link) => (
+            <a href={link.href} target="_blank" rel="noreferrer"><span>{link.name}</span><strong>{link.note}</strong></a>
+          ))}
+        </div>
+        <p class="contact-studio__note">Same name everywhere: @iamcodehermit</p>
+      </div>
+
       <p class="contact-note">Based in Nigeria. Available for thoughtful remote collaborations across time zones.</p>
     </aside>
 
@@ -156,6 +167,29 @@ import { profile } from '../../data/site';
   .contact-note {
     color: var(--muted);
     font-size: 0.95rem;
+  }
+
+  .contact-studio {
+    margin-bottom: 38px;
+  }
+
+  .contact-studio .contact-links {
+    margin-bottom: 14px;
+  }
+
+  .contact-studio__intro {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .contact-studio__note {
+    margin-bottom: 0;
+    color: var(--accent);
+    font-family: var(--font-hand);
+    font-size: 1.45rem;
+    line-height: 1.1;
+    transform: rotate(-1.5deg);
+    transform-origin: left center;
   }
 
   .contact-form {

@@ -1,5 +1,5 @@
 ---
-import { profile } from '../../data/site';
+import { profile, studioLinks } from '../../data/site';
 
 const year = new Date().getFullYear();
 ---
@@ -17,7 +17,7 @@ const year = new Date().getFullYear();
       <nav aria-label="Social links">
         <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
         <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href={profile.twitter} target="_blank" rel="noreferrer">X</a>
+        {studioLinks.map((link) => <a href={link.href} target="_blank" rel="noreferrer">{link.name}</a>)}
       </nav>
     </div>
   </div>

@@ -3,7 +3,7 @@ import { ClientRouter } from 'astro:transitions';
 import SiteFooter from '../components/organisms/SiteFooter.astro';
 import SiteHeader from '../components/organisms/SiteHeader.astro';
 import { activeDesign } from '../config/design';
-import { profile } from '../data/site';
+import { profile, studioLinks } from '../data/site';
 import '../styles/global.css';
 
 interface Props {
@@ -27,7 +27,7 @@ const personSchema = {
   alternateName: [profile.familiarName, profile.brandName],
   jobTitle: profile.title,
   url: Astro.site?.toString() ?? Astro.url.origin,
-  sameAs: [profile.github, profile.linkedin, profile.twitter],
+  sameAs: [profile.github, profile.linkedin, ...studioLinks.map((link) => link.href)],
 };
 ---
 

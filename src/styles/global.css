@@ -624,7 +624,7 @@ h3 { font-size: clamp(1.5rem, 2.1vw, 2.05rem); }
 }
 
 .site-footer__bottom p { margin-bottom: 0; }
-.site-footer__bottom nav { display: flex; gap: 20px; }
+.site-footer__bottom nav { display: flex; flex-wrap: wrap; gap: 10px 20px; }
 .site-footer__bottom a:hover { color: var(--accent); }
 
 [data-reveal] {

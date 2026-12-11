@@ -1,7 +1,7 @@
 ---
 import ActionLink from '../../components/atoms/ActionLink.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { profile } from '../../data/site';
+import { profile, studioLinks } from '../../data/site';
 
 const focusAreas = [
   { title: 'Product architecture', icon: '/icons/architecture.svg', copy: 'System boundaries, data flows, integrations, and technical decisions that match the product.' },
@@ -11,25 +11,42 @@ const focusAreas = [
 ];
 
 const tools = [
-  ['Angular', '/images/dev-logos/angular.svg'],
+  ['TypeScript', '/images/dev-logos/typescript.svg'],
+  ['JavaScript', '/images/dev-logos/javascript.svg'],
+  ['Python', '/images/dev-logos/python.svg'],
+  ['Rust', '/images/dev-logos/rust.svg'],
+  ['PHP', '/images/dev-logos/php.svg'],
   ['React', '/images/dev-logos/react.svg'],
   ['Next.js', '/images/dev-logos/nextjs.png'],
   ['React Native', '/images/dev-logos/react.svg'],
+  ['Expo', '/images/dev-logos/expo.svg'],
+  ['Angular', '/images/dev-logos/angular.svg'],
   ['Vue', '/images/dev-logos/vue.svg'],
-  ['TypeScript', '/images/dev-logos/typescript.svg'],
-  ['JavaScript', '/images/dev-logos/javascript.svg'],
+  ['Astro', '/images/dev-logos/astro.svg'],
+  ['Tailwind CSS', '/images/dev-logos/tailwind.svg'],
   ['Node.js', '/images/dev-logos/nodejs.svg'],
-  ['Python', '/images/dev-logos/python.svg'],
+  ['Express.js', '/images/dev-logos/express.svg'],
+  ['NestJS', '/images/dev-logos/nestjs.svg'],
+  ['Fastify', '/images/dev-logos/fastify.svg'],
   ['FastAPI', '/images/dev-logos/fastapi.svg'],
-  ['PHP', '/images/dev-logos/php.svg'],
+  ['Django', '/images/dev-logos/django.svg'],
+  ['Flask', '/images/dev-logos/flask.svg'],
+  ['Laravel', '/images/dev-logos/laravel.svg'],
   ['PostgreSQL', '/images/dev-logos/postgresql.svg'],
+  ['MySQL', '/images/dev-logos/mysql.svg'],
   ['MongoDB', '/images/dev-logos/mongodb.svg'],
   ['Redis', '/images/dev-logos/redis.svg'],
+  ['RabbitMQ', '/images/dev-logos/rabbitmq.svg'],
+  ['Stripe', '/images/dev-logos/stripe.svg'],
+  ['Paystack', '/images/dev-logos/payments.svg'],
   ['AWS', '/images/dev-logos/aws.svg'],
   ['Azure', '/images/dev-logos/azure.svg'],
   ['Docker', '/images/dev-logos/docker.svg'],
   ['GitHub Actions', '/images/dev-logos/github-actions.svg'],
   ['Linux', '/images/dev-logos/linux.svg'],
+  ['Netlify', '/images/dev-logos/netlify.svg'],
+  ['FFmpeg', '/images/dev-logos/ffmpeg.svg'],
+  ['Jest', '/images/dev-logos/jest.svg'],
 ];
 ---
 
@@ -60,7 +77,7 @@ const tools = [
     <div class="about-story__content">
       <h2>I like difficult product problems and clear engineering decisions.</h2>
       <div>
-        <p>For more than eight years, I’ve built web products, APIs, integrations, and delivery infrastructure across logistics, events, commerce, care, and business operations.</p>
+        <p>For more than nine years, I’ve built web products, APIs, integrations, and delivery infrastructure across logistics, events, commerce, care, and business operations.</p>
         <p>My work now combines hands-on engineering with architecture, technical direction, code review, mentoring, CI/CD, and the practical habits that help teams ship dependable software.</p>
         <p>I also build open-source tooling, including BriefProbe and Linqsy, and review developer education content as a member of LogRocket’s Content Advisory Board.</p>
       </div>
@@ -90,6 +107,23 @@ const tools = [
         </li>
       ))}
     </ul>
+  </section>
+
+  <section class="about-studio shell" data-reveal>
+    <div>
+      <p class="eyebrow">On the side</p>
+      <h2>CodeHermit: code, explained in a minute.</h2>
+    </div>
+    <div>
+      <p>CodeHermit is where I teach in public. I make short videos about code, AI and how computers work, and write longer articles on DEV.</p>
+      <p>I also built the studio behind it: the software that scripts, renders, schedules and posts every video, and reads back how each one did.</p>
+      <ul class="about-studio__links" aria-label="CodeHermit channels">
+        {studioLinks.map((link) => (
+          <li><a href={link.href} target="_blank" rel="noreferrer">{link.name}<img src="/icons/arrow-up-right.svg" alt="" width="14" height="14" /></a></li>
+        ))}
+      </ul>
+      <p class="about-studio__note">@iamcodehermit, everywhere.</p>
+    </div>
   </section>
 
   <section class="about-personal shell" data-reveal>
@@ -221,6 +255,41 @@ const tools = [
   .about-toolkit li:nth-child(4n) { border-right: 0; }
   .about-toolkit img { width: 32px; height: 32px; object-fit: contain; }
 
+  .about-studio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.82fr);
+    gap: clamp(40px, 7vw, 96px);
+    padding-block: clamp(72px, 9vw, 116px);
+    border-top: 1px solid var(--line-strong);
+  }
+  .about-studio h2 { max-width: 620px; margin-bottom: 0; }
+  .about-studio div:last-child > p:not(.about-studio__note) { color: var(--muted); font-size: 1.06rem; }
+  .about-studio__links { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 18px; padding: 0; list-style: none; }
+  .about-studio__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 9px 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--paper-strong);
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 180ms ease, color 180ms ease, transform 180ms var(--ease-out);
+  }
+  .about-studio__links a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .about-studio__links img { opacity: 0.7; }
+  .about-studio__note {
+    margin-bottom: 0;
+    color: var(--accent);
+    font-family: var(--font-hand);
+    font-size: 1.6rem;
+    line-height: 1.1;
+    transform: rotate(-1.5deg);
+    transform-origin: left center;
+  }
+
   .about-personal {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(320px, 0.62fr);
@@ -236,7 +305,8 @@ const tools = [
   @media (max-width: 1080px) {
     .about-hero,
     .about-story__content,
-    .about-personal { grid-template-columns: 1fr; gap: 40px; }
+    .about-personal,
+    .about-studio { grid-template-columns: 1fr; gap: 40px; }
     .about-hero { min-height: auto; }
     .about-hero__visual { width: min(100%, 520px); min-height: 500px; justify-self: center; }
     .about-toolkit ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }

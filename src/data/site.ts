@@ -5,13 +5,27 @@ export const profile = {
   title: 'Senior Software Engineer',
   location: 'Nigeria',
   summary:
-    'Senior software engineer with 8+ years building backend, frontend, and infrastructure systems, with hands-on technical leadership from architecture through production support.',
+    'Senior software engineer with 9+ years building backend, frontend, and infrastructure systems, with hands-on technical leadership from architecture through production support.',
   email: 'nnakwuekenny@gmail.com',
-  github: 'https://github.com/KeneHermitCoder',
+  github: 'https://github.com/NnakwueKenny',
   linkedin: 'https://www.linkedin.com/in/kenechukwu-nnakwue-a854081b5',
-  twitter: 'https://twitter.com/kenny_nnakwue',
+  twitter: 'https://x.com/iamcodehermit',
+  /** CodeHermit, the content studio: short videos about code, AI and computers, and articles. */
+  youtube: 'https://www.youtube.com/@iamcodehermit',
+  instagram: 'https://www.instagram.com/iamcodehermit',
+  facebook: 'https://www.facebook.com/iamcodehermit',
+  devto: 'https://dev.to/codehermit',
   resume: '/Kenechukwu_Nnakwue_CV_2026.pdf',
 };
+
+/** Where CodeHermit, the content studio, publishes. */
+export const studioLinks = [
+  { name: 'YouTube', href: profile.youtube, note: 'Short explainers and longer walk-throughs' },
+  { name: 'Instagram', href: profile.instagram, note: 'Reels about code, AI and computers' },
+  { name: 'Facebook', href: profile.facebook, note: 'Videos and posts from the studio' },
+  { name: 'X', href: profile.twitter, note: 'Quick notes and updates' },
+  { name: 'DEV', href: profile.devto, note: 'Articles and longer write-ups' },
+];
 
 export const capabilities = [
   'TypeScript',
@@ -65,6 +79,28 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: 'notjustevent',
+    title: 'NotJustEvent',
+    year: '2025',
+    description: 'An all-in-one event management and ticketing platform.',
+    overview:
+      'NotJustEvent gives organisers one place to create events, sell and validate tickets, manage promotions, and follow payment activity. It also provides the backend foundation needed for attendees to discover events and move through a dependable purchase journey.',
+    image: '/images/projects/notjustevent.jpg',
+    url: 'https://notjustevent.com',
+    role: 'Lead software engineer',
+    contribution:
+      'Led backend delivery across event creation, ticketing, payments, promo-code workflows, and the APIs powering the product experience.',
+    contributionDetails:
+      'I built the backend platform from the ground up and now lead the engineering team responsible for its continued delivery. My work includes the event and ticketing services, payment integrations, promotional-code behaviour, API design, code review, and the technical decisions supporting a product used by more than 10,000 active users.',
+    highlights: [
+      'Designed and delivered the event-management and ticketing services.',
+      'Integrated Stripe and Paystack across the ticket-purchase lifecycle.',
+      'Led a five-person engineering team and introduced Docker into the delivery workflow.',
+    ],
+    tags: ['Next.js', 'Node.js', 'TypeScript', 'MongoDB', 'Azure', 'Docker'],
+    featured: true,
+  },
+  {
     slug: 'flamepay',
     title: 'FlamePay',
     year: '2026',
@@ -72,8 +108,7 @@ export const projects: Project[] = [
       'Mobile-first LPG prepayment and redemption for Nigerian households and verified partner gas stations.',
     overview:
       'FlamePay is a mobile-first LPG prepayment and redemption platform built for Nigerian households and verified partner stations. Station Lock lets a customer buy a fixed gas quantity at one selected station for a clear 10-day window, while Flexible Naira keeps value Naira-backed until the customer chooses an available station at redemption. Customer, station, and administrative products share one traceable operational system.',
-    image: '/images/flamepay-website.jpg',
-    imageRatio: '1440 / 900',
+    image: '/images/projects/flamepay.jpg',
     url: 'https://flamepay.netlify.app',
     role: 'Technical founder, product architecture and full-stack engineering',
     surfaces: 'Customer app, station app, administration, API and public web',
@@ -119,73 +154,28 @@ export const projects: Project[] = [
       'pnpm',
       'Netlify',
     ],
-  },
-  {
-    slug: 'credway',
-    title: 'Credway',
-    year: '2026',
-    description: 'Media-first marketing website for a Nigerian moving and storage company.',
-    overview:
-      'Credway needed a website that could explain a trust-dependent service without burying visitors in logistics language. The finished experience gives moving, storage, and related services a clear hierarchy, reinforces the company’s local positioning and service commitments, and keeps a direct enquiry path close to every decision point.',
-    image: '/images/credway-website.jpg',
-    imageRatio: '1280 / 720',
-    url: 'https://credway.com.ng',
-    role: 'Product design and frontend engineering',
-    contribution:
-      'Designed and built a responsive, static-first website that establishes Credway’s service hierarchy, local positioning, customer commitments, and direct enquiry paths, with a reusable design system and Netlify delivery.',
-    contributionDetails:
-      'I shaped the experience from information architecture through frontend delivery. That included defining reusable page patterns, balancing photography with concise service content, building the responsive implementation, and preparing the site for fast, dependable static delivery on Netlify.',
-    highlights: [
-      'Translated the service catalogue into a clear navigation and page hierarchy.',
-      'Built reusable responsive sections instead of one-off landing-page blocks.',
-      'Created focused enquiry journeys and prepared the production delivery setup.',
-    ],
-    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Netlify'],
-  },
-  {
-    slug: 'skybod-carepass',
-    title: 'Skybod CarePass',
-    year: '2026',
-    description: 'Compliance and jobs marketplace for the UK care industry.',
-    overview:
-      'Skybod CarePass brings job discovery and workforce compliance into one product for the UK care industry. Care professionals can maintain the information required to demonstrate readiness for work, while providers can find suitable people and review the records that support a hiring decision.',
-    image: '/images/skybod_carepass-website.png',
-    imageRatio: '3360 / 1688',
-    url: 'https://skybodcarepass.com',
-    role: 'Product architecture and full-stack engineering',
-    contribution:
-      'Designed a platform that connects care providers with verified carers while centralising compliance documents, verification workflows, and job discovery.',
-    contributionDetails:
-      'I led the product architecture and full-stack implementation, turning separate job and compliance requirements into a coherent set of user journeys. The work covered the web experience, service boundaries, document and verification states, data modelling, and a containerised development and delivery workflow.',
-    highlights: [
-      'Structured carer profiles, compliance records, and verification states around real product workflows.',
-      'Connected provider discovery and care-professional job journeys in one platform.',
-      'Built the frontend and backend foundations and containerised the services with Docker.',
-    ],
-    tags: ['Next.js', 'NestJS', 'TypeScript', 'MongoDB', 'Docker'],
     featured: true,
   },
   {
-    slug: 'naijagrocer',
-    title: 'NaijaGrocer',
+    slug: 'yacht-crew-center',
+    title: 'Yacht Crew Center',
     year: '2025',
-    description: 'Subscription-based food packs and grocery delivery across Nigeria.',
+    description: 'Maritime crew management, recruitment, and compliance platform.',
     overview:
-      'NaijaGrocer turns recurring household food shopping into a more manageable digital service. Customers can choose curated food packs, subscribe to repeat orders, spread payments through wallet instalments, and coordinate delivery without losing sight of order or payment status.',
-    image: '/images/naijagrocer-website.png',
-    imageRatio: '3360 / 1688',
-    url: 'https://naijagrocer.com',
-    role: 'Product engineering and technical delivery',
+      'Yacht Crew Center combines crew discovery, recruitment information, certification records, and maritime compliance in a mobile-ready product. It gives crew members and the teams hiring them a shared place to manage the information that determines whether someone is ready for a role.',
+    image: '/images/projects/yacht-crew-center.jpg',
+    url: 'https://yachtcrewcenter.com',
+    role: 'Engineering lead',
     contribution:
-      'Built the product experience around curated food packs, subscriptions, wallet instalments, referrals, payment processing, inventory, and delivery scheduling.',
+      'Led delivery of a mobile-ready platform for crew discovery, certification management, and maritime compliance workflows.',
     contributionDetails:
-      'I worked across product engineering and technical delivery, translating a multi-part commercial model into clear customer and operational flows. The implementation connects subscriptions, wallets, referrals, payments, stock, and delivery scheduling while keeping the purchasing experience understandable on smaller screens.',
+      'I led the engineering delivery across the responsive product experience and the services supporting recruitment and compliance. The work focused on keeping detailed crew and certification information usable, maintaining clear workflow states, and establishing a platform structure that could grow with new operational requirements.',
     highlights: [
-      'Implemented the food-pack, subscription, wallet-instalment, and referral journeys.',
-      'Integrated Paystack and handled the payment states surrounding customer orders.',
-      'Connected inventory and delivery scheduling to the customer-facing product flow.',
+      'Connected crew discovery and recruitment workflows in one responsive experience.',
+      'Structured certification records and maritime compliance information for practical review.',
+      'Guided implementation decisions across the frontend, services, and PostgreSQL data layer.',
     ],
-    tags: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Paystack'],
+    tags: ['Next.js', 'Node.js', 'Python', 'PostgreSQL', 'Azure'],
     featured: true,
   },
   {
@@ -195,8 +185,7 @@ export const projects: Project[] = [
     description: 'Organized intelligence platform for business leaders.',
     overview:
       'Entrecore helps leadership teams turn fragmented business information into structured, decision-ready intelligence. Rather than leaving important context scattered across tools and documents, the platform creates a clearer system for organising knowledge and bringing relevant information into view.',
-    image: '/images/entrecore-website.png',
-    imageRatio: '1205 / 901',
+    image: '/images/projects/entrecore.jpg',
     url: 'https://entrecore.com',
     role: 'Engineering lead and systems architect',
     contribution:
@@ -212,48 +201,67 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: 'notjustevent',
-    title: 'NotJustEvent',
-    year: '2025',
-    description: 'An all-in-one event management and ticketing platform.',
+    slug: 'skybod-carepass',
+    title: 'Skybod CarePass',
+    year: '2026',
+    description: 'Compliance and jobs marketplace for the UK care industry.',
     overview:
-      'NotJustEvent gives organisers one place to create events, sell and validate tickets, manage promotions, and follow payment activity. It also provides the backend foundation needed for attendees to discover events and move through a dependable purchase journey.',
-    image: '/images/nje-website.png',
-    imageRatio: '1748 / 1240',
-    url: 'https://notjustevent.com',
-    role: 'Lead software engineer',
+      'Skybod CarePass brings job discovery and workforce compliance into one product for the UK care industry. Care professionals can maintain the information required to demonstrate readiness for work, while providers can find suitable people and review the records that support a hiring decision.',
+    image: '/images/projects/skybod-carepass.jpg',
+    url: 'https://skybodcarepass.com',
+    role: 'Product architecture and full-stack engineering',
     contribution:
-      'Led backend delivery across event creation, ticketing, payments, promo-code workflows, and the APIs powering the product experience.',
+      'Designed a platform that connects care providers with verified carers while centralising compliance documents, verification workflows, and job discovery.',
     contributionDetails:
-      'I built the backend platform from the ground up and now lead the engineering team responsible for its continued delivery. My work includes the event and ticketing services, payment integrations, promotional-code behaviour, API design, code review, and the technical decisions supporting a product used by more than 10,000 active users.',
+      'I led the product architecture and full-stack implementation, turning separate job and compliance requirements into a coherent set of user journeys. The work covered the web experience, service boundaries, document and verification states, data modelling, and a containerised development and delivery workflow.',
     highlights: [
-      'Designed and delivered the event-management and ticketing services.',
-      'Integrated Stripe and Paystack across the ticket-purchase lifecycle.',
-      'Led a five-person engineering team and introduced Docker into the delivery workflow.',
+      'Structured carer profiles, compliance records, and verification states around real product workflows.',
+      'Connected provider discovery and care-professional job journeys in one platform.',
+      'Built the frontend and backend foundations and containerised the services with Docker.',
     ],
-    tags: ['Next.js', 'Node.js', 'TypeScript', 'MongoDB', 'Azure', 'Docker'],
+    tags: ['Next.js', 'NestJS', 'TypeScript', 'MongoDB', 'Docker'],
   },
   {
-    slug: 'yacht-crew-center',
-    title: 'Yacht Crew Center',
+    slug: 'naijagrocer',
+    title: 'NaijaGrocer',
     year: '2025',
-    description: 'Maritime crew management, recruitment, and compliance platform.',
+    description: 'Subscription-based food packs and grocery delivery across Nigeria.',
     overview:
-      'Yacht Crew Center combines crew discovery, recruitment information, certification records, and maritime compliance in a mobile-ready product. It gives crew members and the teams hiring them a shared place to manage the information that determines whether someone is ready for a role.',
-    image: '/images/ycc-website.png',
-    imageRatio: '1334 / 901',
-    url: 'https://yachtcrewcenter.com',
-    role: 'Engineering lead',
+      'NaijaGrocer turns recurring household food shopping into a more manageable digital service. Customers can choose curated food packs, subscribe to repeat orders, spread payments through wallet instalments, and coordinate delivery without losing sight of order or payment status.',
+    image: '/images/projects/naijagrocer.jpg',
+    url: 'https://naijagrocer.com',
+    role: 'Product engineering and technical delivery',
     contribution:
-      'Led delivery of a mobile-ready platform for crew discovery, certification management, and maritime compliance workflows.',
+      'Built the product experience around curated food packs, subscriptions, wallet instalments, referrals, payment processing, inventory, and delivery scheduling.',
     contributionDetails:
-      'I led the engineering delivery across the responsive product experience and the services supporting recruitment and compliance. The work focused on keeping detailed crew and certification information usable, maintaining clear workflow states, and establishing a platform structure that could grow with new operational requirements.',
+      'I worked across product engineering and technical delivery, translating a multi-part commercial model into clear customer and operational flows. The implementation connects subscriptions, wallets, referrals, payments, stock, and delivery scheduling while keeping the purchasing experience understandable on smaller screens.',
     highlights: [
-      'Connected crew discovery and recruitment workflows in one responsive experience.',
-      'Structured certification records and maritime compliance information for practical review.',
-      'Guided implementation decisions across the frontend, services, and PostgreSQL data layer.',
+      'Implemented the food-pack, subscription, wallet-instalment, and referral journeys.',
+      'Integrated Paystack and handled the payment states surrounding customer orders.',
+      'Connected inventory and delivery scheduling to the customer-facing product flow.',
     ],
-    tags: ['Next.js', 'Node.js', 'Python', 'PostgreSQL', 'Azure'],
+    tags: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Paystack'],
+  },
+  {
+    slug: 'credway',
+    title: 'Credway',
+    year: '2026',
+    description: 'Media-first marketing website for a Nigerian moving and storage company.',
+    overview:
+      'Credway needed a website that could explain a trust-dependent service without burying visitors in logistics language. The finished experience gives moving, storage, and related services a clear hierarchy, reinforces the company’s local positioning and service commitments, and keeps a direct enquiry path close to every decision point.',
+    image: '/images/projects/credway.jpg',
+    url: 'https://credway.com.ng',
+    role: 'Product design and frontend engineering',
+    contribution:
+      'Designed and built a responsive, static-first website that establishes Credway’s service hierarchy, local positioning, customer commitments, and direct enquiry paths, with a reusable design system and Netlify delivery.',
+    contributionDetails:
+      'I shaped the experience from information architecture through frontend delivery. That included defining reusable page patterns, balancing photography with concise service content, building the responsive implementation, and preparing the site for fast, dependable static delivery on Netlify.',
+    highlights: [
+      'Translated the service catalogue into a clear navigation and page hierarchy.',
+      'Built reusable responsive sections instead of one-off landing-page blocks.',
+      'Created focused enquiry journeys and prepared the production delivery setup.',
+    ],
+    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Netlify'],
   },
   {
     slug: 'yoris-africa',
@@ -262,8 +270,7 @@ export const projects: Project[] = [
     description: 'Digital product platform for a logistics company.',
     overview:
       'Yoris Africa’s digital platform supports the operational activity behind a logistics business. It combines customer-facing and administrative capabilities with the APIs and asynchronous services required to keep high-volume requests and internal workflows moving reliably.',
-    image: '/images/yoris-website.png',
-    imageRatio: '1440 / 900',
+    image: '/images/projects/yoris-africa.jpg',
     url: 'https://yoris.africa',
     role: 'Software engineer',
     contribution:
