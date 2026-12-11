@@ -11,7 +11,8 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "writing": "node scripts/devto.mjs"
   },
   "dependencies": {
     "@netlify/neon": "^0.1.2",

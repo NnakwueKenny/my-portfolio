@@ -1,0 +1,31 @@
+---
+import TagList from '../atoms/TagList.astro';
+import { publishedOn, type Article } from '../../data/writing';
+
+interface Props {
+  article: Article;
+  index?: number;
+  level?: 'h2' | 'h3';
+}
+
+const { article, index = 0, level = 'h2' } = Astro.props;
+const Heading = level;
+---
+
+<article class="article-row" data-reveal style={`--reveal-delay: ${Math.min(index * 70, 280)}ms`}>
+  <div class="article-row__meta">
+    <time datetime={article.publishedAt}>{publishedOn(article)}</time>
+    <span>{article.readingMinutes} min read</span>
+  </div>
+  <div class="article-row__main">
+    <Heading class="article-row__title">
+      <a href={article.url} target="_blank" rel="noreferrer">{article.title}</a>
+    </Heading>
+    {article.description && <p class="article-row__summary">{article.description}</p>}
+    {article.tags.length > 0 && <TagList items={article.tags} />}
+  </div>
+  <span class="article-row__cta" aria-hidden="true">
+    Read on DEV
+    <img src="/icons/arrow-up-right.svg" alt="" width="15" height="15" />
+  </span>
+</article>

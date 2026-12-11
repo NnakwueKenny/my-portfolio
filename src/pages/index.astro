@@ -1,10 +1,13 @@
 ---
+import ArticleRow from '../components/molecules/ArticleRow.astro';
 import ProjectRow from '../components/molecules/ProjectRow.astro';
 import SectionIntro from '../components/molecules/SectionIntro.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { profile, projects } from '../data/site';
+import { articles } from '../data/writing';
 
 const featuredProjects = projects.filter((project) => project.featured);
+const latestArticles = articles.slice(0, 3);
 ---
 
 <BaseLayout title={`${profile.familiarName} · ${profile.brandName} — ${profile.title}`}>
@@ -57,6 +60,18 @@ const featuredProjects = projects.filter((project) => project.featured);
       {featuredProjects.map((project, index) => <ProjectRow project={project} index={index} />)}
     </div>
   </section>
+
+  {latestArticles.length > 0 && (
+    <section class="home-writing shell" aria-labelledby="latest-writing">
+      <div class="selected-work__heading home-writing__heading" data-reveal>
+        <h2 id="latest-writing">Latest writing</h2>
+        <a href="/writing">All writing <img src="/icons/arrow-right.svg" alt="" width="17" height="17" /></a>
+      </div>
+      <div class="home-writing__list">
+        {latestArticles.map((article, index) => <ArticleRow article={article} index={index} level="h3" />)}
+      </div>
+    </section>
+  )}
 
   <section class="home-profile shell">
     <SectionIntro
@@ -326,6 +341,9 @@ const featuredProjects = projects.filter((project) => project.featured);
     text-decoration: none;
   }
 
+  .home-writing { padding-top: clamp(72px, 9vw, 118px); }
+  .home-writing__list { padding-inline: clamp(30px, 5vw, 68px); }
+
   .home-profile { padding-top: clamp(98px, 12vw, 158px); }
 
   .home-profile__columns {
@@ -394,5 +412,6 @@ const featuredProjects = projects.filter((project) => project.featured);
     .selected-work { padding-top: 30px; }
     .selected-work__heading { align-items: flex-start; padding-inline: 0; }
     .selected-work__heading a { font-size: 1.12rem; }
+    .home-writing__list { padding-inline: 0; }
   }
 </style>

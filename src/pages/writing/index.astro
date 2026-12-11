@@ -1,0 +1,92 @@
+---
+import ArticleRow from '../../components/molecules/ArticleRow.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { articles, devProfile } from '../../data/writing';
+---
+
+<BaseLayout
+  title="Writing — Kene · CodeHermit"
+  description="Articles by Kenechukwu Nnakwue (CodeHermit): how software works, what it costs, and how to check it yourself."
+>
+  <section class="page-hero shell">
+    <div class="page-hero__grid">
+      <div>
+        <p class="eyebrow">Writing</p>
+        <h1>How things work, written down.</h1>
+      </div>
+      <p class="page-hero__copy">The longer side of CodeHermit: what a piece of software actually does, what it costs, and how to check it yourself. Every article is published on DEV.</p>
+    </div>
+  </section>
+
+  <section class="writing-list shell" aria-label="Articles">
+    <div class="writing-list__heading">
+      <span>Articles</span>
+      <span>Newest first</span>
+    </div>
+    {articles.length > 0 ? (
+      articles.map((article, index) => <ArticleRow article={article} index={index} />)
+    ) : (
+      <p class="writing-list__empty">The first article is on its way. Follow along on <a href={devProfile} target="_blank" rel="noreferrer">DEV</a>.</p>
+    )}
+  </section>
+
+  <section class="writing-follow shell" data-reveal>
+    <p>Read and follow along on DEV, where every new article goes up first.</p>
+    <a class="writing-follow__link" href={devProfile} target="_blank" rel="noreferrer">
+      dev.to/codehermit
+      <img src="/icons/external.svg" alt="" width="13" height="13" />
+    </a>
+  </section>
+</BaseLayout>
+
+<style>
+  .writing-list__heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 16px;
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .writing-list__empty {
+    padding-block: 34px;
+    border-block: 1px solid var(--line);
+    color: var(--muted);
+  }
+
+  .writing-follow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 28px;
+    padding-block: 44px clamp(80px, 11vw, 140px);
+  }
+
+  .writing-follow p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .writing-follow__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 180ms ease, transform 220ms var(--ease-out);
+  }
+
+  .writing-follow__link:hover {
+    background: white;
+    transform: translateY(-2px);
+  }
+</style>
