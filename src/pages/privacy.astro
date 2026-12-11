@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const updated = '11 December 2026';
+---
+
+<BaseLayout
+  title="Privacy policy — Kene · CodeHermit"
+  description="How the CodeHermit studio app handles information from Google and YouTube."
+>
+  <article class="privacy shell">
+    <p class="eyebrow">Privacy policy</p>
+    <h1>The CodeHermit studio app</h1>
+    <p class="privacy__updated">Last updated {updated}</p>
+
+    <div class="privacy__body">
+      <p>The CodeHermit studio app is a private tool I use to make and publish CodeHermit’s own videos. Only I use it; it is not offered to anyone else. This page says what it does with information from Google and YouTube.</p>
+
+      <h2>What the app can access</h2>
+      <p>When I connect my YouTube channel, Google asks me to allow the app to:</p>
+      <ul>
+        <li><strong>Upload videos</strong> (youtube.upload): to publish CodeHermit’s own videos on my channel.</li>
+        <li><strong>View the YouTube account</strong> (youtube.readonly): to read my channel’s videos and their views, likes and comment counts.</li>
+        <li><strong>Manage the YouTube account</strong> (youtube.force-ssl): to read comments on my channel’s videos and post a reply I have written or approved.</li>
+      </ul>
+
+      <h2>How it is used</h2>
+      <ul>
+        <li>Only for the purposes above, and only on my own channel.</li>
+        <li>Nothing is uploaded, posted or replied without my approval.</li>
+        <li>The text of a comment may be sent to a text-writing service to draft a suggested reply. I read and edit the draft, and nothing goes to YouTube until I press Send.</li>
+        <li>Information from Google is not sold, not shared for advertising, and not passed to anyone except as described here.</li>
+      </ul>
+
+      <h2>Where it is kept</h2>
+      <p>The sign-in from Google, and the numbers and comments the app reads, are kept on my own private server, in files only I can read. They are not kept anywhere else.</p>
+
+      <h2>Removing access</h2>
+      <p>I can disconnect YouTube in the app at any time, which deletes the saved sign-in. Access can also be removed at any time from the Google Account, under Security, then Your connections to third-party apps and services.</p>
+
+      <h2>Google API Services</h2>
+      <p>The CodeHermit studio app’s use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+      <h2>Changes and questions</h2>
+      <p>If the app starts using information in a new way, this page will be updated first, with a new date at the top. For questions, use the <a href="/contact">contact page</a>.</p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .privacy {
+    padding-block: clamp(64px, 8vw, 104px);
+  }
+
+  .privacy h1 {
+    max-width: 900px;
+    margin-bottom: 14px;
+  }
+
+  .privacy__updated {
+    margin-bottom: 44px;
+    color: var(--muted);
+  }
+
+  .privacy__body {
+    max-width: 760px;
+  }
+
+  .privacy__body h2 {
+    margin: 44px 0 14px;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+  }
+
+  .privacy__body p,
+  .privacy__body li {
+    font-size: 1.08rem;
+    line-height: 1.7;
+  }
+
+  .privacy__body ul {
+    display: grid;
+    gap: 10px;
+    padding-left: 1.3em;
+  }
+
+  .privacy__body a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>
