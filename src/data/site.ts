@@ -79,6 +79,30 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: 'pilotly',
+    title: 'Pilotly',
+    year: '2025',
+    description: 'Audience research for studios and streamers, with in-house models that analyse video.',
+    overview:
+      'Pilotly is a creative research firm for companies that make content: TV shows, films, trailers, promos, games and podcasts. Its own platform screens content securely to audiences in more than 30 markets, captures moment-to-moment sentiment and tune-outs, and adds a content intelligence layer that breaks a video into scenes and moments, identifies characters and describes what is on screen. Clients include Amazon Studios, Audible, Paramount+, Sony and Warner Bros. Discovery.',
+    image: '/images/projects/pilotly.jpg',
+    url: 'https://www.pilot.ly',
+    role: 'Engineering lead, video analysis',
+    storyHeading: 'Audience research for the companies that make what people watch.',
+    contributionHeading: 'Leading the video-analysis work and the models behind it.',
+    contribution:
+      'Led and supervised the engineers building the video-analysis side of the platform and the in-house models it runs on, in Python.',
+    contributionDetails:
+      "Through Punch Group, I led the engineering work on Pilotly's video analysis: supervising the team, reviewing its work and building alongside it. We developed in-house models in Python that analyse video content, so the platform can turn what is on screen into data the research team and its clients can use.",
+    highlights: [
+      'Led and supervised the engineers working on video analysis.',
+      'Built in-house models in Python for analysing video content.',
+      'Worked on a platform used by studios and streamers including Amazon Studios, Sony and Warner Bros. Discovery.',
+    ],
+    tags: ['Python', 'Machine learning', 'Computer vision', 'Video analysis'],
+    featured: true,
+  },
+  {
     slug: 'notjustevent',
     title: 'NotJustEvent',
     year: '2025',
