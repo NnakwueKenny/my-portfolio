@@ -79,49 +79,99 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: 'pilotly',
-    title: 'Pilotly',
-    year: '2025',
-    description: 'Audience research for studios and streamers, with in-house models that analyse video.',
-    overview:
-      'Pilotly is a creative research firm for companies that make content: TV shows, films, trailers, promos, games and podcasts. Its own platform screens content securely to audiences in more than 30 markets, captures moment-to-moment sentiment and tune-outs, and adds a content intelligence layer that breaks a video into scenes and moments, identifies characters and describes what is on screen. Clients include Amazon Studios, Audible, Paramount+, Sony and Warner Bros. Discovery.',
-    image: '/images/projects/pilotly.jpg',
-    url: 'https://www.pilot.ly',
-    role: 'Engineering lead, video analysis',
-    storyHeading: 'Audience research for the companies that make what people watch.',
-    contributionHeading: 'Leading the video-analysis work and the models behind it.',
-    contribution:
-      'Led and supervised the engineers building the video-analysis side of the platform and the in-house models it runs on, in Python.',
-    contributionDetails:
-      "Through Punch Group, I led the engineering work on Pilotly's video analysis: supervising the team, reviewing its work and building alongside it. We developed in-house models in Python that analyse video content, so the platform can turn what is on screen into data the research team and its clients can use.",
-    highlights: [
-      'Led and supervised the engineers working on video analysis.',
-      'Built in-house models in Python for analysing video content.',
-      'Worked on a platform used by studios and streamers including Amazon Studios, Sony and Warner Bros. Discovery.',
-    ],
-    tags: ['Python', 'Machine learning', 'Computer vision', 'Video analysis'],
-    featured: true,
-  },
-  {
     slug: 'notjustevent',
     title: 'NotJustEvent',
     year: '2025',
     description: 'An all-in-one event management and ticketing platform.',
     overview:
-      'NotJustEvent gives organisers one place to create events, sell and validate tickets, manage promotions, and follow payment activity. It also provides the backend foundation needed for attendees to discover events and move through a dependable purchase journey.',
+      'NotJustEvent gives organisers one place to create events, sell and validate tickets, manage promotions, and follow payment activity. Attendees discover events and buy tickets on the web or in the mobile app, through a dependable purchase journey.',
     image: '/images/projects/notjustevent.jpg',
     url: 'https://notjustevent.com',
-    role: 'Lead software engineer',
+    role: 'Co-founder and CTO',
+    contributionHeading: 'Building the whole product as co-founder and CTO.',
     contribution:
-      'Led backend delivery across event creation, ticketing, payments, promo-code workflows, and the APIs powering the product experience.',
+      'Co-founded NotJustEvent and, as CTO, built the whole product: the mobile app, the web app, the backend and the infrastructure it runs on.',
     contributionDetails:
-      'I built the backend platform from the ground up and now lead the engineering team responsible for its continued delivery. My work includes the event and ticketing services, payment integrations, promotional-code behaviour, API design, code review, and the technical decisions supporting a product used by more than 10,000 active users.',
+      'I am a co-founder of NotJustEvent and its chief technology officer. I built the entire product myself: the mobile app, the web app, the backend services and the infrastructure behind them, and I now lead the engineering team that carries it forward. That covers event creation and ticketing, Stripe and Paystack payments, promo codes, API design, code review and every technical decision behind a product used by more than 10,000 active users.',
     highlights: [
-      'Designed and delivered the event-management and ticketing services.',
+      'Co-founded the company and lead its technology as CTO.',
+      'Built the mobile app, the web app and the backend from the ground up.',
+      'Set up the infrastructure on Azure, with Docker in the delivery workflow.',
       'Integrated Stripe and Paystack across the ticket-purchase lifecycle.',
-      'Led a five-person engineering team and introduced Docker into the delivery workflow.',
+      'Lead a five-person engineering team.',
     ],
     tags: ['Next.js', 'Node.js', 'TypeScript', 'MongoDB', 'Azure', 'Docker'],
+    featured: true,
+  },
+  {
+    slug: 'pilotly',
+    title: 'Pilotly',
+    year: '2025',
+    description:
+      'Audience research for studios and streamers, with in-house models that break video into scenes, characters and moments.',
+    overview:
+      'Pilotly is a creative research company for the businesses that make content: studios, streamers, networks, publishers and brands. Before a film, series, trailer, game or podcast is released, Pilotly shows it to real audiences in more than 30 markets and measures how they react, moment by moment: what holds attention, where people tune out, and how they feel about each scene and character. Its own platform handles secure playback, live sentiment tracking, simulated streaming screens and online focus groups, and an analysis layer turns the results into findings research teams can act on quickly. Clients include Netflix, Amazon Studios, Apple TV+, Paramount+, Sony and Warner Bros. Discovery.',
+    image: '/images/projects/pilotly.jpg',
+    url: 'https://www.pilot.ly',
+    role: 'Engineering lead, video analysis',
+    storyHeading: 'Audience research for the companies that make what people watch.',
+    contributionHeading: 'Leading the video analysis and the models behind it.',
+    contribution:
+      "Led the engineering team behind Pilotly's video analysis: in-house Python models that watch a film or episode and turn it into scene-by-scene data.",
+    contributionDetails:
+      "Through Punch Group, I led and supervised the engineers working on Pilotly's video analysis, and built alongside them. We developed in-house models in Python that take a full film or episode and break it into scenes and moments, find and identify the characters on screen, describe what is happening in the picture and the sound, and tag the emotion of each moment. Every result is tied to a timecode, so researchers can line audience reactions up against exactly what was on screen, and search a title by storyline, scene or moment.",
+    highlights: [
+      'Led and supervised the engineers building the video analysis.',
+      'Built in-house Python models that split long-form video into scenes and moments.',
+      'Used face detection to find and name the characters in each scene.',
+      'Generated picture, sound and emotion descriptions for every moment, each tied to a timecode.',
+      'Made the results searchable by storyline, scene and moment for research teams at studios and streamers.',
+    ],
+    tags: ['Python', 'Machine learning', 'Computer vision', 'Face detection', 'Video analysis'],
+    featured: true,
+  },
+  {
+    slug: 'entrecore',
+    title: 'Entrecore',
+    year: '2025',
+    description: 'Organized intelligence platform for business leaders.',
+    overview:
+      'Entrecore helps leadership teams turn fragmented business information into structured, decision-ready intelligence. Rather than leaving important context scattered across tools and documents, the platform creates a clearer system for organising knowledge and bringing relevant information into view.',
+    image: '/images/projects/entrecore.jpg',
+    url: 'https://entrecore.com',
+    role: 'Engineering lead and systems architect',
+    contribution:
+      'Led the engineering direction for a system that organises fragmented business information and turns it into useful, decision-ready intelligence.',
+    contributionDetails:
+      'As engineering lead and systems architect, I defined the technical direction across the product interface, application services, data-processing work, and relational data layer. I also shaped the containerised delivery approach used to run the platform in Microsoft Azure environments.',
+    highlights: [
+      'Defined clear boundaries between the product interface, APIs, and data-processing services.',
+      'Designed the PostgreSQL-backed foundation for structured business information.',
+      'Established Docker-based delivery for services running in Microsoft Azure.',
+    ],
+    tags: ['Next.js', 'Node.js', 'Python', 'PostgreSQL', 'Azure', 'Docker'],
+    featured: true,
+  },
+  {
+    slug: 'yacht-crew-center',
+    title: 'Yacht Crew Center',
+    year: '2025',
+    description: 'Maritime crew management, recruitment, and compliance platform.',
+    overview:
+      'Yacht Crew Center combines crew discovery, recruitment information, certification records, and maritime compliance in a mobile-ready product. It gives crew members and the teams hiring them a shared place to manage the information that determines whether someone is ready for a role.',
+    image: '/images/projects/yacht-crew-center.jpg',
+    url: 'https://yachtcrewcenter.com',
+    role: 'Engineering lead',
+    contribution:
+      'Led delivery of a mobile-ready platform for crew discovery, certification management, and maritime compliance workflows.',
+    contributionDetails:
+      'I led the engineering delivery across the responsive product experience and the services supporting recruitment and compliance. The work focused on keeping detailed crew and certification information usable, maintaining clear workflow states, and establishing a platform structure that could grow with new operational requirements.',
+    highlights: [
+      'Connected crew discovery and recruitment workflows in one responsive experience.',
+      'Structured certification records and maritime compliance information for practical review.',
+      'Guided implementation decisions across the frontend, services, and PostgreSQL data layer.',
+    ],
+    tags: ['Next.js', 'Node.js', 'Python', 'PostgreSQL', 'Azure'],
     featured: true,
   },
   {
@@ -178,51 +228,6 @@ export const projects: Project[] = [
       'pnpm',
       'Netlify',
     ],
-    featured: true,
-  },
-  {
-    slug: 'yacht-crew-center',
-    title: 'Yacht Crew Center',
-    year: '2025',
-    description: 'Maritime crew management, recruitment, and compliance platform.',
-    overview:
-      'Yacht Crew Center combines crew discovery, recruitment information, certification records, and maritime compliance in a mobile-ready product. It gives crew members and the teams hiring them a shared place to manage the information that determines whether someone is ready for a role.',
-    image: '/images/projects/yacht-crew-center.jpg',
-    url: 'https://yachtcrewcenter.com',
-    role: 'Engineering lead',
-    contribution:
-      'Led delivery of a mobile-ready platform for crew discovery, certification management, and maritime compliance workflows.',
-    contributionDetails:
-      'I led the engineering delivery across the responsive product experience and the services supporting recruitment and compliance. The work focused on keeping detailed crew and certification information usable, maintaining clear workflow states, and establishing a platform structure that could grow with new operational requirements.',
-    highlights: [
-      'Connected crew discovery and recruitment workflows in one responsive experience.',
-      'Structured certification records and maritime compliance information for practical review.',
-      'Guided implementation decisions across the frontend, services, and PostgreSQL data layer.',
-    ],
-    tags: ['Next.js', 'Node.js', 'Python', 'PostgreSQL', 'Azure'],
-    featured: true,
-  },
-  {
-    slug: 'entrecore',
-    title: 'Entrecore',
-    year: '2025',
-    description: 'Organized intelligence platform for business leaders.',
-    overview:
-      'Entrecore helps leadership teams turn fragmented business information into structured, decision-ready intelligence. Rather than leaving important context scattered across tools and documents, the platform creates a clearer system for organising knowledge and bringing relevant information into view.',
-    image: '/images/projects/entrecore.jpg',
-    url: 'https://entrecore.com',
-    role: 'Engineering lead and systems architect',
-    contribution:
-      'Led the engineering direction for a system that organises fragmented business information and turns it into useful, decision-ready intelligence.',
-    contributionDetails:
-      'As engineering lead and systems architect, I defined the technical direction across the product interface, application services, data-processing work, and relational data layer. I also shaped the containerised delivery approach used to run the platform in Microsoft Azure environments.',
-    highlights: [
-      'Defined clear boundaries between the product interface, APIs, and data-processing services.',
-      'Designed the PostgreSQL-backed foundation for structured business information.',
-      'Established Docker-based delivery for services running in Microsoft Azure.',
-    ],
-    tags: ['Next.js', 'Node.js', 'Python', 'PostgreSQL', 'Azure', 'Docker'],
-    featured: true,
   },
   {
     slug: 'skybod-carepass',

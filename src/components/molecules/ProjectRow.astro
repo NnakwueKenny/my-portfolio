@@ -9,7 +9,6 @@ interface Props {
 
 const { project, index = 0 } = Astro.props;
 const headingId = `project-${project.slug}`;
-const position = String(index + 1).padStart(2, '0');
 const plateStyle = [
   project.imageRatio && `--plate-ratio: ${project.imageRatio}`,
   project.imagePosition && `--plate-position: ${project.imagePosition}`,
@@ -38,7 +37,6 @@ const plateStyle = [
 
   <div class="project-row__content">
     <div class="project-row__meta">
-      <span class="project-row__index">{position}</span>
       <span>{project.year}</span>
       <span>{project.role}</span>
     </div>
