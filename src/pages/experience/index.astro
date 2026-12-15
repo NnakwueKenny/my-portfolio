@@ -3,11 +3,6 @@ import ExperienceRow from '../../components/molecules/ExperienceRow.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { experiences } from '../../data/site';
 
-const careerHighlights = [
-  { value: '9+ years', label: 'building production software' },
-  { value: '50k+', label: 'daily API requests supported' },
-  { value: '10k+', label: 'active users served' },
-];
 ---
 
 <BaseLayout
@@ -20,17 +15,8 @@ const careerHighlights = [
         <p class="eyebrow">Experience</p>
         <h1>From building features to leading delivery.</h1>
       </div>
-      <p class="page-hero__copy">I’m a senior software engineer with more than eight years building backend, frontend, and infrastructure systems. I currently lead engineering at Techsense Developers while staying close to architecture, code, and delivery.</p>
+      <p class="page-hero__copy">I’ve spent more than nine years building backend, frontend, and infrastructure systems. Today I’m co-founder and CTO of NotJustEvent and Head of Engineering at Techsense Developers, and I stay close to architecture, code, and delivery.</p>
     </div>
-  </section>
-
-  <section class="career-highlights shell" aria-label="Career highlights">
-    {careerHighlights.map((highlight, index) => (
-      <div data-reveal style={`--reveal-delay: ${index * 70}ms`}>
-        <strong>{highlight.value}</strong>
-        <span>{highlight.label}</span>
-      </div>
-    ))}
   </section>
 
   <section class="experience-list shell" aria-label="Professional experience">
@@ -58,24 +44,6 @@ const careerHighlights = [
     padding-bottom: clamp(80px, 11vw, 140px);
   }
 
-  .career-highlights {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-bottom: clamp(72px, 9vw, 112px);
-    border-block: 1px solid var(--line-strong);
-  }
-
-  .career-highlights > div {
-    display: grid;
-    gap: 4px;
-    padding: 24px clamp(16px, 3vw, 34px);
-    border-right: 1px solid var(--line);
-  }
-
-  .career-highlights > div:first-child { padding-left: 0; }
-  .career-highlights > div:last-child { padding-right: 0; border-right: 0; }
-  .career-highlights strong { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 1; }
-  .career-highlights span { color: var(--muted); font-size: 0.83rem; }
 
   .experience-list__heading {
     display: flex;
@@ -112,12 +80,6 @@ const careerHighlights = [
   }
 
   @media (max-width: 820px) {
-    .career-highlights { grid-template-columns: 1fr; }
-    .career-highlights > div,
-    .career-highlights > div:first-child,
-    .career-highlights > div:last-child { padding: 20px 0; border-right: 0; border-bottom: 1px solid var(--line); }
-    .career-highlights > div:last-child { border-bottom: 0; }
-
     .experience-values__grid {
       grid-template-columns: 1fr;
       gap: 30px;
