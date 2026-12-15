@@ -96,9 +96,9 @@ const facts = [
           <p class="case-study__lead">{project.contributionDetails}</p>
 
           <ol class="case-study__highlights" aria-label="Key areas of work">
-            {project.highlights.map((highlight, index) => (
+            {project.highlights.map((highlight) => (
               <li>
-                <span class="case-study__highlight-index">{String(index + 1).padStart(2, '0')}</span>
+                <span class="case-study__highlight-index" aria-hidden="true"></span>
                 <span class="case-study__highlight-text">{highlight}</span>
               </li>
             ))}
@@ -383,8 +383,8 @@ const facts = [
 
   .case-study__highlights li {
     display: grid;
-    grid-template-columns: 34px minmax(0, 1fr);
-    gap: 14px;
+    grid-template-columns: 8px minmax(0, 1fr);
+    gap: 16px;
     padding: 18px 20px;
     background: var(--paper-strong);
     font-size: 0.93rem;
@@ -392,12 +392,11 @@ const facts = [
   }
 
   .case-study__highlight-index {
-    color: var(--accent);
-    font-family: var(--font-display);
-    font-size: 0.86rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    line-height: 1.72;
+    width: 8px;
+    height: 8px;
+    margin-top: 0.62em;
+    border-radius: 50%;
+    background: var(--accent);
   }
 
   .case-study__stack-note {
@@ -498,7 +497,7 @@ const facts = [
     .case-study__chrome-dots i { width: 7px; height: 7px; }
     .case-study__chapter { padding-block: 44px; }
     .case-study__copy h2 { max-width: none; }
-    .case-study__highlights li { grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding: 16px; }
+    .case-study__highlights li { gap: 12px; padding: 16px; }
     .next-project { margin-top: 48px; padding-block: 40px 0; }
     .next-project__inner { grid-template-columns: 1fr; gap: 28px; }
     .next-project__visual { order: -1; }
