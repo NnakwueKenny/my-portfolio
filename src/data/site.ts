@@ -87,15 +87,15 @@ export const projects: Project[] = [
       'NotJustEvent gives organisers one place to create events, sell and validate tickets, manage promotions, and follow payment activity. Attendees discover events and buy tickets on the web or in the mobile app, through a dependable purchase journey.',
     image: '/images/projects/notjustevent.jpg',
     url: 'https://notjustevent.com',
-    role: 'Co-founder and CTO',
+    role: 'Co-founder & CTO',
     contributionHeading: 'Building the whole product as co-founder and CTO.',
     contribution:
       'Co-founded NotJustEvent and, as CTO, built the whole product: the mobile app, the web app, the backend and the infrastructure it runs on.',
     contributionDetails:
-      'I am a co-founder of NotJustEvent and its chief technology officer. I built the entire product myself: the mobile app, the web app, the backend services and the infrastructure behind them, and I now lead the engineering team that carries it forward. That covers event creation and ticketing, Stripe and Paystack payments, promo codes, API design, code review and every technical decision behind a product used by more than 10,000 active users.',
+      'I am a co-founder of NotJustEvent and its chief technology officer. I designed and built the entire product: the mobile app, the web app, the backend services and the infrastructure behind them, and I now lead the engineering team that carries it forward. That covers event creation and ticketing, Stripe and Paystack payments, promo codes, API design, code review and every technical decision behind a product used by more than 10,000 active users.',
     highlights: [
       'Co-founded the company and lead its technology as CTO.',
-      'Built the mobile app, the web app and the backend from the ground up.',
+      'Designed and built the whole product: the mobile app, the web app, the backend and the infrastructure.',
       'Set up the infrastructure on Azure, with Docker in the delivery workflow.',
       'Integrated Stripe and Paystack across the ticket-purchase lifecycle.',
       'Lead a five-person engineering team.',
@@ -338,13 +338,13 @@ export const experiences: Experience[] = [
   },
   {
     company: 'NotJustEvent',
-    title: 'Lead Software Engineer',
+    title: 'Co-founder & CTO',
     period: 'Jul 2023 — Present',
     mode: 'Startup',
     logo: '/images/notjustevent-logo.jpeg',
     current: true,
     summary:
-      'Built the backend platform from scratch, designed event and ticketing microservices, integrated Stripe and Paystack, and lead a five-person engineering team delivering systems used by more than 10,000 active users.',
+      'Co-founded NotJustEvent and, as CTO, own all of its technology: I designed and built the mobile app, the web app, the backend and the infrastructure, set the technical direction, and lead a five-person engineering team serving more than 10,000 active users.',
   },
   {
     company: 'LogRocket',
