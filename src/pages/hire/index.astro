@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { availability, offers } from '../../data/site';
+
+const contactHref = (subject: string) => `/contact?subject=${encodeURIComponent(subject)}`;
+---
+
+<BaseLayout
+  title="Hire me — Kene · CodeHermit"
+  description="Fixed-price engineering help for founders and small teams: a product check-up, two-week build sprints, or a part-time engineering lead."
+>
+  <section class="page-hero shell">
+    <div class="page-hero__grid">
+      <div>
+        <p class="eyebrow">Hire me</p>
+        <h1>Senior engineering help, at a fixed price.</h1>
+      </div>
+      <div>
+        <p class="page-hero__copy">I help founders and small teams ship new products, fix the ones that are struggling, and set up engineering that lasts. Nine years across backend, frontend and infrastructure. I built NotJustEvent end to end as its CTO, and I led the video-analysis engineering for Pilotly.</p>
+        <p class="hire-availability">{availability}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hire-offers shell" aria-label="Ways to work with me">
+    {offers.map((offer, index) => (
+      <article class="hire-offer" data-reveal style={`--reveal-delay: ${index * 70}ms`} id={offer.slug}>
+        <header>
+          <h2>{offer.name}</h2>
+          <p class="hire-offer__price">{offer.price}</p>
+          <p class="hire-offer__timing">{offer.timing}</p>
+        </header>
+        <p class="hire-offer__for">{offer.forWho}</p>
+        <ul>
+          {offer.includes.map((item) => <li>{item}</li>)}
+        </ul>
+        <a class="hire-button" href={contactHref(`${offer.name}: `)}>
+          <span>Ask about this</span>
+          <img src="/icons/arrow-right.svg" alt="" width="17" height="17" />
+        </a>
+      </article>
+    ))}
+  </section>
+
+  <section class="hire-how shell" data-reveal>
+    <p class="eyebrow">How it works</p>
+    <div class="hire-how__grid">
+      <h2>Short call, written scope, then work.</h2>
+      <ol>
+        <li>Send me a message about what you are building. I reply within a day.</li>
+        <li>We have a free 30-minute call to see if I am the right person.</li>
+        <li>I send a written scope with a fixed price and dates.</li>
+        <li>You pay half to start and half on delivery. Monthly work is paid at the start of each month.</li>
+        <li>I invoice in US dollars, pounds or euros by bank transfer, or in naira for clients in Nigeria.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="hire-proof shell" data-reveal>
+    <p>Not sure yet? See what I have built.</p>
+    <a class="hire-button hire-button--secondary" href="/work">
+      <span>See my work</span>
+      <img src="/icons/arrow-right.svg" alt="" width="17" height="17" />
+    </a>
+  </section>
+</BaseLayout>
+
+<style>
+  .hire-availability {
+    margin: 18px 0 0;
+    color: var(--accent);
+    font-family: var(--font-hand);
+    font-size: 1.45rem;
+  }
+
+  .hire-offers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    padding-bottom: var(--section-gap);
+  }
+
+  .hire-offer {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-plate);
+    background: var(--paper-strong);
+    box-shadow: var(--shadow-plate);
+  }
+
+  .hire-offer header { display: grid; gap: 4px; }
+  .hire-offer h2 { margin: 0; font-size: clamp(1.4rem, 1.9vw, 1.7rem); }
+  .hire-offer__price { margin: 6px 0 0; font-size: 1.2rem; font-weight: 700; }
+  .hire-offer__timing { margin: 0; color: var(--muted); }
+  .hire-offer__for { margin: 0; color: var(--muted); }
+
+  .hire-offer ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding-left: 1.1em;
+  }
+
+  .hire-button {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding: 12px 20px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--ink);
+    color: white;
+    text-decoration: none;
+    transition: transform 220ms var(--ease-out);
+  }
+
+  .hire-button img { filter: invert(1); }
+  .hire-button:hover { transform: translateY(-3px); }
+  .hire-button--secondary { background: transparent; color: var(--ink); }
+  .hire-button--secondary img { filter: none; }
+
+  .hire-how {
+    padding-block: clamp(70px, 10vw, 120px);
+    border-block: 1px solid var(--line-strong);
+  }
+
+  .hire-how__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.8fr);
+    gap: 8vw;
+    align-items: start;
+  }
+
+  .hire-how h2 { margin: 0; }
+  .hire-how ol { display: grid; gap: 12px; margin: 0; padding-left: 1.2em; color: var(--muted); font-size: 1.06rem; }
+
+  .hire-proof {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding-block: clamp(56px, 7vw, 90px);
+  }
+
+  .hire-proof p { margin: 0; font-family: var(--font-display); font-size: clamp(1.3rem, 2vw, 1.7rem); }
+
+  @media (max-width: 980px) {
+    .hire-offers { grid-template-columns: 1fr; }
+    .hire-how__grid { grid-template-columns: 1fr; gap: 30px; }
+  }
+</style>
