@@ -35,7 +35,7 @@ import { profile, studioLinks } from '../../data/site';
         <p class="contact-studio__note">Same name everywhere: @iamcodehermit</p>
       </div>
 
-      <p class="contact-note">Based in Nigeria. Available for thoughtful remote collaborations across time zones.</p>
+      <p class="contact-note">Based in Nigeria, working remotely across time zones. Prices and ways to work together are on the <a href="/hire">Hire me</a> page.</p>
     </aside>
 
     <form class="contact-form" method="POST" action="/api/contact" data-contact-form>
@@ -72,6 +72,11 @@ import { profile, studioLinks } from '../../data/site';
     const status = document.querySelector<HTMLElement>('[data-form-status]');
     const button = document.querySelector<HTMLButtonElement>('[data-submit-button]');
     if (!form || !status || !button) return;
+
+    // The Hire me page links here with ?subject=… so the offer is already named.
+    const subject = new URLSearchParams(window.location.search).get('subject');
+    const subjectField = form.querySelector<HTMLInputElement>('input[name="subject"]');
+    if (subject && subjectField && !subjectField.value) subjectField.value = subject.slice(0, 120);
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();

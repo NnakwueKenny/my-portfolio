@@ -392,3 +392,57 @@ export const experiences: Experience[] = [
       'Built customer-facing websites and web applications, worked directly with clients from requirements through revisions, and delivered complete solutions using HTML, CSS, Bootstrap, and JavaScript.',
   },
 ];
+
+/** Paid offers shown on /hire. Prices are in US dollars. */
+export type Offer = {
+  slug: string;
+  name: string;
+  price: string;
+  timing: string;
+  forWho: string;
+  includes: string[];
+};
+
+export const availability = 'Taking on two new clients from January 2027.';
+
+export const offers: Offer[] = [
+  {
+    slug: 'check-up',
+    name: 'Product check-up',
+    price: '$500, fixed',
+    timing: 'Done in 5 working days',
+    forWho: 'For founders whose product is slow, fragile, expensive to run, or hard to change, and who want an honest outside view before spending more.',
+    includes: [
+      'I read your code, architecture, hosting and deployment setup',
+      'A written report: what is risky, what is wasting money, what to fix first',
+      'A 60-minute call to walk through it with you or your team',
+      'You keep the report, whether or not you hire me again',
+    ],
+  },
+  {
+    slug: 'build-sprint',
+    name: 'Build sprint',
+    price: 'From $2,500',
+    timing: 'Two weeks per sprint',
+    forWho: 'For teams that need one clear piece of work shipped: a first version (MVP), a feature, an integration, or a rescue of something half-built.',
+    includes: [
+      'We agree the scope in writing before I start',
+      'I build it and ship it to your production environment',
+      'Progress updates twice a week, with something you can try',
+      'Handover notes so your team can keep going without me',
+    ],
+  },
+  {
+    slug: 'engineering-lead',
+    name: 'Part-time engineering lead',
+    price: 'From $1,800 a month',
+    timing: 'About 10 hours a week',
+    forWho: 'For founders with developers but no senior technical lead, or without a CTO yet.',
+    includes: [
+      'Architecture and technical decisions, written down',
+      'Code reviews and help for your developers when they are stuck',
+      'Help hiring and checking engineers',
+      'Monthly, with two weeks’ notice to stop',
+    ],
+  },
+];
