@@ -2,6 +2,21 @@
   "profile": "https://dev.to/codehermit",
   "articles": [
     {
+      "id": 5281840,
+      "title": "Node.js's 9 December security fixes: what they need, and how to check",
+      "description": "On 9 December the Node.js project released fixes for the 22, 24 and 26 release lines. Four of the...",
+      "url": "https://dev.to/codehermit/nodejss-9-december-security-fixes-what-they-need-and-how-to-check-122a",
+      "publishedAt": "2026-12-16T10:15:32Z",
+      "readingMinutes": 4,
+      "tags": [
+        "node",
+        "security",
+        "javascript",
+        "webdev"
+      ],
+      "cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fy2l4wouke3vnm9fpflzm.jpg"
+    },
+    {
       "id": 5238902,
       "title": "What a database index does, and what it costs",
       "description": "How an index turns a full table scan into a short lookup, how to check the database uses it, and what it costs on every write.",
