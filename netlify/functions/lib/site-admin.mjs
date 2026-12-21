@@ -489,26 +489,30 @@ async function sendMail(payload) {
 
 /* ---------------------------------------------------------------------------
    Email templates
-   Table-based and inline-styled for mail-client support, using the same paper,
-   ink, hairline, and blue accent as the portfolio itself.
+   Table-based and inline-styled for mail-client support, in the same look as
+   the site: white on a quiet grey ground, near-black text, one sans, and the
+   CodeHermit mark. Mail clients that cannot load the site's font fall back to
+   Helvetica or Arial.
 --------------------------------------------------------------------------- */
 
+const SITE_URL = (getEnv("SITE_URL") ?? "https://codehermit.netlify.app").replace(/\/$/, "");
+
 const MAIL = {
-  page: "#f1eee7",
-  card: "#fbfaf7",
-  surface: "#ffffff",
-  ink: "#191817",
-  muted: "#67635f",
-  line: "#ddd9d1",
-  accent: "#1559c5",
-  serif: "Georgia, 'Times New Roman', Times, serif",
-  sans: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+  page: "#f5f5f3",
+  card: "#ffffff",
+  surface: "#f5f5f3",
+  ink: "#0e0e0c",
+  muted: "#6b6b66",
+  line: "#e7e7e3",
+  brand: "#ffb454",
+  sans: "'Hanken Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif",
 };
 
-const LABEL_STYLE = `font-family:${MAIL.sans};font-size:11px;font-weight:700;letter-spacing:0.11em;text-transform:uppercase;color:${MAIL.muted};`;
-const BODY_STYLE = `font-family:${MAIL.sans};font-size:15px;line-height:1.75;color:${MAIL.ink};`;
+const LABEL_STYLE = `font-family:${MAIL.sans};font-size:13px;font-weight:400;line-height:1.5;color:${MAIL.muted};`;
+const BODY_STYLE = `font-family:${MAIL.sans};font-size:16px;line-height:1.6;color:${MAIL.ink};`;
+const LINK_STYLE = `color:${MAIL.ink};font-weight:500;text-decoration:underline;`;
 
-function renderEmailShell({ preheader, tag, eyebrow, heading, intro, content, footer }) {
+function renderEmailShell({ preheader, tag, heading, intro, content, footer }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -517,45 +521,48 @@ function renderEmailShell({ preheader, tag, eyebrow, heading, intro, content, fo
 <meta name="x-apple-disable-message-reformatting" />
 <meta name="color-scheme" content="light" />
 <meta name="supported-color-schemes" content="light" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" />
 <title>${escapeHtml(heading)}</title>
 </head>
 <body style="margin:0;padding:0;width:100%;background:${MAIL.page};">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;mso-hide:all;">${preheader}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${MAIL.page};">
   <tr>
-    <td align="center" style="padding:32px 16px;">
-      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:100%;background:${MAIL.card};border:1px solid ${MAIL.line};border-radius:12px;">
+    <td align="center" style="padding:28px 12px;">
+      <!--[if mso]><table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:${MAIL.card};border-radius:24px;">
 
         <tr>
-          <td style="padding:22px 32px;border-bottom:1px solid ${MAIL.line};">
+          <td style="padding:26px 28px 0;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
               <tr>
-                <td style="font-family:${MAIL.serif};font-size:17px;font-weight:700;letter-spacing:-0.02em;color:${MAIL.ink};">
-                  Kene <span style="color:${MAIL.line};">&middot;</span> <span style="color:${MAIL.accent};">CodeHermit</span>
+                <td width="42" valign="middle">
+                  <img src="${SITE_URL}/images/v3/emblem.png" width="32" height="32" alt="" style="display:block;width:32px;height:32px;border:0;border-radius:16px;" />
                 </td>
-                <td align="right" style="${LABEL_STYLE}">${tag}</td>
+                <td valign="middle" style="font-family:${MAIL.sans};font-size:16px;font-weight:600;letter-spacing:-0.01em;color:${MAIL.ink};">Kene Nnakwue</td>
+                <td align="right" valign="middle" style="${LABEL_STYLE}">${tag}</td>
               </tr>
             </table>
           </td>
         </tr>
 
         <tr>
-          <td style="padding:34px 32px 8px;">
-            <div style="${LABEL_STYLE}padding-bottom:14px;">${eyebrow}</div>
-            <h1 style="margin:0;font-family:${MAIL.serif};font-size:28px;line-height:1.18;letter-spacing:-0.02em;font-weight:700;color:${MAIL.ink};">${escapeHtml(heading)}</h1>
-            ${intro ? `<p style="margin:14px 0 0;font-family:${MAIL.sans};font-size:15px;line-height:1.7;color:${MAIL.muted};">${intro}</p>` : ""}
+          <td style="padding:40px 28px 0;">
+            <h1 style="margin:0;font-family:${MAIL.sans};font-size:30px;line-height:1.12;letter-spacing:-0.03em;font-weight:500;color:${MAIL.ink};">${escapeHtml(heading)}</h1>
+            ${intro ? `<p style="margin:12px 0 0;font-family:${MAIL.sans};font-size:17px;line-height:1.5;color:${MAIL.muted};">${intro}</p>` : ""}
           </td>
         </tr>
 
         <tr>
-          <td style="padding:26px 32px 34px;">${content}</td>
+          <td style="padding:30px 28px 36px;">${content}</td>
         </tr>
 
         <tr>
-          <td style="padding:18px 32px 22px;border-top:1px solid ${MAIL.line};font-family:${MAIL.sans};font-size:12px;line-height:1.7;color:${MAIL.muted};">${footer}</td>
+          <td style="padding:20px 28px 26px;border-top:1px solid ${MAIL.line};${LABEL_STYLE}">${footer}</td>
         </tr>
 
       </table>
+      <!--[if mso]></td></tr></table><![endif]-->
     </td>
   </tr>
 </table>
@@ -563,16 +570,15 @@ function renderEmailShell({ preheader, tag, eyebrow, heading, intro, content, fo
 </html>`;
 }
 
-/** Label/value rows separated by hairlines, in place of stacked rounded cards. */
+/** Label and value rows separated by hairlines. */
 function renderDetailRows(rows) {
   const cells = rows
     .map((row, index) => {
-      const divider = index === 0 ? "" : `border-top:1px solid ${MAIL.line};`;
-      const spacing = index === 0 ? "padding:0 0 13px;" : "padding:13px 0;";
+      const divider = `border-top:1px solid ${MAIL.line};${index === rows.length - 1 ? `border-bottom:1px solid ${MAIL.line};` : ""}`;
       return `
               <tr>
-                <td width="118" valign="top" style="${spacing}${divider}${LABEL_STYLE}line-height:1.6;">${row.label}</td>
-                <td valign="top" style="${spacing}${divider}font-family:${MAIL.sans};font-size:15px;line-height:1.6;color:${MAIL.ink};">${row.value}</td>
+                <td width="118" valign="top" style="padding:14px 0;${divider}${LABEL_STYLE}">${row.label}</td>
+                <td valign="top" style="padding:14px 0;${divider}font-family:${MAIL.sans};font-size:16px;line-height:1.5;color:${MAIL.ink};">${row.value}</td>
               </tr>`;
     })
     .join("");
@@ -580,15 +586,14 @@ function renderDetailRows(rows) {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">${cells}</table>`;
 }
 
-/** Quoted content, marked by an accent rule rather than another nested card. */
+/** Quoted content, set apart on the quiet grey. */
 function renderQuote({ label, title, body }) {
   return `
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
               <tr>
-                <td width="3" style="background:${MAIL.accent};"></td>
-                <td style="padding:16px 20px;background:${MAIL.surface};border:1px solid ${MAIL.line};border-left:0;">
-                  ${label ? `<div style="${LABEL_STYLE}padding-bottom:10px;">${label}</div>` : ""}
-                  ${title ? `<div style="font-family:${MAIL.serif};font-size:18px;line-height:1.35;font-weight:700;color:${MAIL.ink};padding-bottom:10px;">${title}</div>` : ""}
+                <td style="padding:20px 22px;background:${MAIL.surface};border-radius:14px;">
+                  ${label ? `<div style="${LABEL_STYLE}padding-bottom:8px;">${label}</div>` : ""}
+                  ${title ? `<div style="font-family:${MAIL.sans};font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-0.015em;color:${MAIL.ink};padding-bottom:8px;">${title}</div>` : ""}
                   <div style="${BODY_STYLE}">${body}</div>
                 </td>
               </tr>
@@ -599,22 +604,22 @@ function renderButton({ href, label }) {
   return `
             <table role="presentation" cellpadding="0" cellspacing="0" border="0">
               <tr>
-                <td style="background:${MAIL.ink};border-radius:8px;">
-                  <a href="${href}" style="display:inline-block;padding:13px 22px;font-family:${MAIL.sans};font-size:14px;font-weight:700;line-height:1;color:#ffffff;text-decoration:none;">${label}</a>
+                <td style="background:${MAIL.ink};border-radius:999px;">
+                  <a href="${href}" style="display:inline-block;padding:15px 24px;font-family:${MAIL.sans};font-size:15px;font-weight:500;line-height:1;color:#ffffff;text-decoration:none;">${label}</a>
                 </td>
               </tr>
             </table>`;
 }
 
 function renderSignOff() {
-  return `<p style="margin:24px 0 0;${BODY_STYLE}">Best,<br /><span style="font-family:${MAIL.serif};font-size:17px;font-weight:700;color:${MAIL.ink};">Kenechukwu</span></p>`;
+  return `<p style="margin:26px 0 0;${BODY_STYLE}">Best,<br /><span style="font-weight:600;">Kene</span></p>`;
 }
 
 export function buildOwnerNotificationEmail(messageRecord) {
-  const submittedAt = new Date(messageRecord.created_at).toLocaleString("en-US", {
+  const submittedAt = new Date(messageRecord.created_at).toLocaleString("en-GB", {
     dateStyle: "medium",
     timeStyle: "short",
-    timeZone: "UTC",
+    timeZone: "Africa/Lagos",
   });
   const escapedName = escapeHtml(messageRecord.name);
   const escapedEmail = escapeHtml(messageRecord.email);
@@ -625,12 +630,9 @@ export function buildOwnerNotificationEmail(messageRecord) {
   const content = `
             ${renderDetailRows([
               { label: "From", value: escapedName },
-              {
-                label: "Email",
-                value: `<a href="mailto:${escapedEmail}" style="color:${MAIL.accent};font-weight:600;text-decoration:none;">${escapedEmail}</a>`,
-              },
+              { label: "Email", value: `<a href="mailto:${escapedEmail}" style="${LINK_STYLE}">${escapedEmail}</a>` },
               { label: "Subject", value: escapedSubject },
-              { label: "Received", value: `${submittedAt} UTC` },
+              { label: "Received", value: `${submittedAt}, Lagos time` },
             ])}
 
             <div style="padding:26px 0 0;">
@@ -644,24 +646,23 @@ export function buildOwnerNotificationEmail(messageRecord) {
   return {
     subject: `Portfolio contact: ${messageRecord.subject}`,
     text: [
-      "New portfolio inquiry",
+      "New message from the contact form",
       "",
       `Name: ${messageRecord.name}`,
       `Email: ${messageRecord.email}`,
       `Subject: ${messageRecord.subject}`,
-      `Received: ${submittedAt} UTC`,
+      `Received: ${submittedAt}, Lagos time`,
       "",
       "Message:",
       messageRecord.message,
     ].join("\n"),
     html: renderEmailShell({
-      preheader: `${escapedName} — ${escapedSubject}`,
+      preheader: `${escapedName}: ${escapedSubject}`,
       tag: "Contact form",
-      eyebrow: "New enquiry",
       heading: messageRecord.subject,
-      intro: `${escapedName} reached out through your portfolio contact form.`,
+      intro: `${escapedName} wrote to you through the contact form on your site.`,
       content,
-      footer: "Sent automatically from the contact form on your portfolio.",
+      footer: "Sent by the contact form at codehermit.netlify.app.",
     }),
   };
 }
@@ -672,8 +673,8 @@ export function buildContactConfirmationEmail(messageRecord) {
   const escapedMessage = escapeHtml(messageRecord.message).replaceAll("\n", "<br />");
 
   const content = `
-            <p style="margin:0 0 18px;${BODY_STYLE}">Hi ${escapedName},</p>
-            <p style="margin:0 0 24px;${BODY_STYLE}">Thanks for getting in touch. Your message reached my inbox and I will read it properly and reply as soon as I can.</p>
+            <p style="margin:0 0 16px;${BODY_STYLE}">Hi ${escapedName},</p>
+            <p style="margin:0 0 26px;${BODY_STYLE}">Thank you for getting in touch. Your message reached my inbox, and I will read it properly. I usually reply within a day.</p>
             ${renderQuote({ label: "What you sent", title: escapedSubject, body: escapedMessage })}
             ${renderSignOff()}`;
 
@@ -682,8 +683,8 @@ export function buildContactConfirmationEmail(messageRecord) {
     text: [
       `Hi ${messageRecord.name},`,
       "",
-      "Thanks for reaching out through my portfolio.",
-      "I've received your message and I'll get back to you as soon as I can.",
+      "Thank you for getting in touch. Your message reached my inbox, and I will read it properly.",
+      "I usually reply within a day.",
       "",
       `Subject: ${messageRecord.subject}`,
       "",
@@ -691,14 +692,13 @@ export function buildContactConfirmationEmail(messageRecord) {
       messageRecord.message,
       "",
       "Best,",
-      "Kenechukwu",
+      "Kene",
     ].join("\n"),
     html: renderEmailShell({
-      preheader: "Your message reached my inbox. I will reply shortly.",
+      preheader: "Your message reached my inbox. I usually reply within a day.",
       tag: "Confirmation",
-      eyebrow: "Message received",
-      heading: "Thanks for reaching out",
-      intro: "This is a quick confirmation that your message came through.",
+      heading: "Your message arrived.",
+      intro: "This is a short note to confirm it came through.",
       content,
       footer: "You are receiving this because you used the contact form at codehermit.netlify.app.",
     }),
@@ -717,9 +717,7 @@ export function buildReplyEmail({ messageRecord, subject, body }) {
             ${renderSignOff()}
 
             <div style="padding:30px 0 0;">
-              <div style="${LABEL_STYLE}padding-bottom:12px;border-top:1px solid ${MAIL.line};padding-top:22px;">In reply to</div>
-              <div style="font-family:${MAIL.serif};font-size:16px;font-weight:700;line-height:1.4;color:${MAIL.ink};padding-bottom:8px;">${escapedOriginalSubject}</div>
-              <div style="font-family:${MAIL.sans};font-size:14px;line-height:1.7;color:${MAIL.muted};">${escapedOriginalMessage}</div>
+              ${renderQuote({ label: "In reply to", title: escapedOriginalSubject, body: `<span style="color:${MAIL.muted};">${escapedOriginalMessage}</span>` })}
             </div>`;
 
   return {
@@ -728,14 +726,13 @@ export function buildReplyEmail({ messageRecord, subject, body }) {
       body,
       "",
       "Best,",
-      "Kenechukwu",
+      "Kene",
       "",
       `In reply to: ${messageRecord.subject}`,
     ].join("\n"),
     html: renderEmailShell({
       preheader: `A reply about: ${escapedOriginalSubject}`,
       tag: "Reply",
-      eyebrow: "From Kene",
       heading: subject,
       intro: "",
       content,
