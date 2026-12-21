@@ -9,6 +9,7 @@ import { initHeader } from './header';
 import { initReveal } from './reveal';
 import { applyMode, initTheme, storedMode } from './theme';
 import { initTransition } from './transition';
+import { initVault } from './vault';
 
 initTransition();
 
@@ -25,4 +26,5 @@ document.addEventListener('astro:page-load', () => {
   initFrames();
   initDetails();
   initContact();
+  initVault();
 });

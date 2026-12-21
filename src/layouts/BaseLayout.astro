@@ -17,6 +17,8 @@ interface Props {
   image?: string;
   /** The contact panel above the footer: at its usual distance, close under a panel, or left out. */
   closing?: 'spaced' | 'close' | 'none';
+  /** A private page: ask search engines to leave it out. */
+  hidden?: boolean;
 }
 
 const {
@@ -24,6 +26,7 @@ const {
   description = profile.summary,
   image = '/images/kenechukwu-nnakwue-2026.jpg',
   closing = 'spaced',
+  hidden = false,
 } = Astro.props;
 
 const pageTitle = title ? `${title} · ${profile.displayName}` : `${profile.displayName} · ${profile.title}`;
@@ -48,6 +51,7 @@ const person = {
     <meta name="description" content={description} />
     <meta name="author" content={`${profile.fullName} (${profile.brandName})`} />
     <meta name="theme-color" content="#ffffff" />
+    {hidden && <meta name="robots" content="noindex, nofollow, noarchive" />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />

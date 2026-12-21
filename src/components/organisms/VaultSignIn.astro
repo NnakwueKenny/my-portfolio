@@ -1,0 +1,41 @@
+---
+/** The Vault's door: the username and password that open the inbox. */
+import Button from '../atoms/Button.astro';
+import Field from '../atoms/Field.astro';
+---
+
+<form class="sign-in" data-vault-sign-in hidden novalidate>
+  <Field label="Username" name="username" autocomplete="username" scope="vault" />
+  <Field label="Password" name="password" type="password" autocomplete="current-password" scope="vault" />
+  <div class="sign-in__end">
+    <Button type="submit" arrow="forward" data-vault-enter>Sign in</Button>
+    <p class="sign-in__status" role="status" aria-live="polite" data-vault-sign-in-status></p>
+  </div>
+</form>
+
+<style>
+  .sign-in {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-width: 440px;
+  }
+
+  .sign-in[hidden] {
+    display: none;
+  }
+
+  .sign-in__end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 22px;
+    padding-top: 4px;
+  }
+
+  .sign-in__status {
+    font-size: var(--text-ui);
+    line-height: 1.45;
+    color: var(--color-danger);
+  }
+</style>

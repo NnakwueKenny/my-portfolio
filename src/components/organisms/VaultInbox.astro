@@ -1,0 +1,325 @@
+---
+/**
+ * The Vault's inbox: every message sent through the contact form, the chosen message in full,
+ * the replies already sent, and a form to send another. src/scripts/vault.ts fills it from
+ * /api/admin; the two <template>s below are the rows it copies for each message and each reply.
+ */
+import Button from '../atoms/Button.astro';
+import Field from '../atoms/Field.astro';
+import Lede from '../molecules/Lede.astro';
+---
+
+<div class="inbox" data-vault-inbox hidden>
+  <div class="inbox__bar">
+    <Lede>
+      Messages
+      <Fragment slot="soft"><span data-vault-count></span></Fragment>
+    </Lede>
+    <div class="inbox__actions">
+      <Button variant="line" data-vault-refresh>Refresh</Button>
+      <Button variant="line" data-vault-sign-out>Sign out</Button>
+    </div>
+  </div>
+  <p class="inbox__status" role="status" aria-live="polite" data-vault-status></p>
+
+  <p class="inbox__empty" data-vault-empty hidden>No messages yet. When someone writes through the contact form, it appears here.</p>
+
+  <div class="inbox__grid" data-vault-grid>
+    <ul class="inbox__list" data-vault-list aria-label="Messages"></ul>
+
+    <article class="inbox__detail" data-vault-detail>
+      <p class="inbox__state" data-vault-state></p>
+      <h3 class="inbox__subject" data-vault-subject></h3>
+      <dl class="inbox__facts">
+        <div><dt>From</dt><dd data-vault-name></dd></div>
+        <div><dt>Email</dt><dd><a data-vault-email></a></dd></div>
+        <div><dt>Received</dt><dd data-vault-received></dd></div>
+        <div><dt>Last reply</dt><dd data-vault-replied></dd></div>
+      </dl>
+      <p class="inbox__message" data-vault-message></p>
+
+      <div class="inbox__replies" data-vault-replies-block hidden>
+        <h4>Your replies</h4>
+        <ul data-vault-replies></ul>
+      </div>
+
+      <form class="inbox__reply" data-vault-reply-form novalidate>
+        <h4>Reply</h4>
+        <Field label="Subject" name="subject" scope="vault-reply" />
+        <Field label="Message" name="body" multiline rows={7} scope="vault-reply" />
+        <div class="inbox__end">
+          <Button type="submit" arrow="forward" data-vault-send>Send reply</Button>
+          <p class="inbox__note" role="status" aria-live="polite" data-vault-reply-status></p>
+        </div>
+      </form>
+    </article>
+  </div>
+
+  <template data-vault-row>
+    <li>
+      <button class="message" type="button" data-message aria-pressed="false">
+        <span class="message__top"><b data-name></b><time data-date></time></span>
+        <span class="message__subject" data-subject></span>
+        <span class="message__state" data-state></span>
+      </button>
+    </li>
+  </template>
+
+  <template data-vault-reply>
+    <li class="reply">
+      <div class="reply__head"><b data-subject></b><time data-date></time></div>
+      <p data-body></p>
+    </li>
+  </template>
+</div>
+
+<style>
+  .inbox[hidden],
+  .inbox [hidden] {
+    display: none;
+  }
+
+  .inbox__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 32px;
+  }
+
+  .inbox__actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .inbox__status {
+    min-height: 22px;
+    margin: 10px 0 18px;
+    font-size: var(--text-ui);
+    color: var(--color-muted);
+  }
+
+  .inbox__status[data-state='error'],
+  .inbox__note[data-state='error'] {
+    color: var(--color-danger);
+  }
+
+  .inbox__empty {
+    padding: 28px 0;
+    border-top: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+    font-size: var(--text-lead);
+    color: var(--color-muted);
+  }
+
+  .inbox__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+    align-items: start;
+    gap: 40px var(--space-column);
+  }
+
+  .inbox__list {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .message {
+    display: grid;
+    gap: 3px;
+    width: 100%;
+    padding: 16px 14px;
+    border: 0;
+    border-bottom: 1px solid var(--color-line);
+    background: transparent;
+    text-align: left;
+    transition: background-color var(--duration-quick);
+  }
+
+  .message:hover,
+  .message[aria-pressed='true'] {
+    background: var(--color-surface);
+  }
+
+  .message__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .message__top b {
+    overflow: hidden;
+    font-size: var(--text-body);
+    font-weight: var(--weight-semibold);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .message__top time {
+    flex: none;
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted);
+  }
+
+  .message__subject {
+    overflow: hidden;
+    font-size: var(--text-ui);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .message__state,
+  .inbox__state {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13.5px;
+    color: var(--color-muted);
+  }
+
+  /* A message not yet answered carries the amber dot. */
+  .message__state[data-state='new']::before,
+  .inbox__state[data-state='new']::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-brand);
+  }
+
+  .inbox__detail {
+    position: sticky;
+    top: 96px;
+  }
+
+  .inbox__subject {
+    margin-top: 8px;
+    font-size: clamp(24px, 2.6vw, 34px);
+    font-weight: var(--weight-medium);
+    line-height: 1.12;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .inbox__facts {
+    margin: 22px 0 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .inbox__facts div {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .inbox__facts dt {
+    font-size: var(--text-small);
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+
+  .inbox__facts dd {
+    margin: 0;
+    font-size: var(--text-body);
+    overflow-wrap: anywhere;
+  }
+
+  .inbox__facts a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .inbox__message {
+    margin-top: 22px;
+    padding: clamp(20px, 2.4vw, 28px);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    font-size: var(--text-body-large);
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .inbox__detail h4 {
+    margin: 0 0 12px;
+    font-size: 15.5px;
+    font-weight: var(--weight-medium);
+    color: var(--color-muted);
+  }
+
+  .inbox__replies,
+  .inbox__reply {
+    margin-top: 32px;
+  }
+
+  .reply {
+    padding: 16px 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .reply:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .reply__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+
+  .reply__head b {
+    font-size: var(--text-body);
+    font-weight: var(--weight-semibold);
+  }
+
+  .reply__head time {
+    flex: none;
+    font-size: 13.5px;
+    color: var(--color-muted);
+  }
+
+  .reply p {
+    font-size: var(--text-body);
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .inbox__reply {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .inbox__reply h4 {
+    margin-bottom: -6px;
+  }
+
+  .inbox__end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 22px;
+  }
+
+  .inbox__note {
+    font-size: var(--text-ui);
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 900px) {
+    .inbox__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .inbox__detail {
+      position: static;
+    }
+  }
+</style>

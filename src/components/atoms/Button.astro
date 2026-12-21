@@ -3,6 +3,7 @@
  * The site's button. With an href it is a link; without one it is a real button.
  * solid: the main action, with an amber badge that carries the arrow.
  * line: a quieter second action. ink: for use on the amber contact panel.
+ * A script that changes the wording finds it by data-button-label.
  */
 import Icon from './Icon.astro';
 
@@ -21,7 +22,7 @@ const attributes = href ? { href } : { type };
 ---
 
 <Tag class:list={['button', `button--${variant}`, { 'button--badged': arrow }, className]} {...attributes} {...rest}>
-  <span class="button__label"><slot /></span>
+  <span class="button__label" data-button-label><slot /></span>
   {arrow && (
     <span class="button__badge" aria-hidden="true">
       <Icon name={arrow === 'down' ? 'arrow-down' : 'arrow-forward'} size={15} />

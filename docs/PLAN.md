@@ -13,6 +13,8 @@ What is built, what is not, and what comes next. Keep it current: change it in t
 - A favicon at `/favicon.ico`, so a tab showing the CV no longer shows the host's icon.
 - Old `/hire` links go to Contact.
 - `/cv` goes straight to the CV, as a short link to share.
+- The Vault at `/vault`: sign in, read every message sent through the contact form, and reply. It was last on the site in version 1.
+- The contact emails in the site's look.
 - The CV, rebuilt from an editable source (`cv/cv.html`, printed by `npm run cv`) and brought in line with the site: senior software engineer, CodeHermit as Founder from January 2023, LogRocket part-time, Pilotly under Punch Group, and the products from the Work page.
 
 ## Known gaps
