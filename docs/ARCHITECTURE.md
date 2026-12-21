@@ -60,6 +60,14 @@ The `js` class on `<html>` is what enables entrances: without scripts, every ele
 
 The two emails a message produces, and the reply sent from the dashboard, are built in `netlify/functions/lib/site-admin.mjs`. Mail clients cannot read the site's stylesheet, so that file keeps its own short copy of the colours (`MAIL`); change it there when a colour token changes. The emails show the mark from `public/images/v3/emblem.png`, and fall back to Helvetica or Arial where a mail client will not load the site's font.
 
+## The Vault
+
+`/vault` is Kene's private inbox. The page is a static shell with no messages in it: `src/scripts/vault.ts` asks `/api/admin/session` whether the reader is signed in, shows the sign-in form or the inbox, and fetches messages from `/api/admin/messages` only then. Replies go through `/api/admin/reply`, which sends the email and records it.
+
+The lock is on the server, in `netlify/functions/admin.mjs`: the username and password are the `ADMIN_USERNAME` and `ADMIN_PASSWORD` settings in Netlify, and a sign-in is a signed cookie that lasts a day. Hiding the page is not what protects it; the page is unlinked and marked `noindex` only so it stays out of sight.
+
+Messages are written by strangers, so the script puts every word on the page as text, never as markup. The rows for a message and a reply are `<template>` elements inside `VaultInbox`, so they are styled like any other part of the component.
+
 ## Earlier versions
 
 `legacy/portfolio-v1` and `legacy/portfolio-v2` hold the earlier sites. Nothing builds or reads them.

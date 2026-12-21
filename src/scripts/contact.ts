@@ -6,7 +6,7 @@ export function initContact() {
   const status = document.querySelector<HTMLElement>('[data-contact-status]');
   const button = document.querySelector<HTMLButtonElement>('[data-contact-submit]');
   if (!form || !status || !button) return;
-  const label = button.querySelector<HTMLElement>('.button__label') ?? button;
+  const label = button.querySelector<HTMLElement>('[data-button-label]') ?? button;
 
   const say = (text: string, state: 'idle' | 'error' | 'success' = 'idle') => {
     status.textContent = text;
@@ -14,17 +14,17 @@ export function initContact() {
   };
 
   form.addEventListener('input', (event) => {
-    (event.target as HTMLElement).closest('.field')?.classList.remove('is-invalid');
+    (event.target as HTMLElement).closest('[data-field]')?.classList.remove('is-invalid');
   });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     let missing = 0;
-    form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.field__input').forEach((field) => {
+    form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-field-input]').forEach((field) => {
       const value = field.value.trim();
       const invalid = !value || (field.type === 'email' && !EMAIL.test(value));
-      field.closest('.field')?.classList.toggle('is-invalid', invalid);
+      field.closest('[data-field]')?.classList.toggle('is-invalid', invalid);
       if (invalid) missing += 1;
     });
     if (missing) return say(`Fill in the highlighted ${missing === 1 ? 'field' : 'fields'} and try again.`, 'error');

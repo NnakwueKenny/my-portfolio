@@ -1,23 +1,26 @@
 ---
-/** One labelled form field. multiline makes it a text area. */
+/** One labelled form field. multiline makes it a text area. Scripts find it by data-field and data-field-input. */
 interface Props {
   label: string;
   name: string;
-  type?: 'text' | 'email';
+  type?: 'text' | 'email' | 'password';
   autocomplete?: string;
   multiline?: boolean;
+  rows?: number;
+  /** A prefix for the field's id, for a page that has two fields of the same name. */
+  scope?: string;
 }
 
-const { label, name, type = 'text', autocomplete, multiline = false } = Astro.props;
-const id = `field-${name}`;
+const { label, name, type = 'text', autocomplete, multiline = false, rows = 6, scope = 'field' } = Astro.props;
+const id = `${scope}-${name}`;
 ---
 
-<label class="field" for={id}>
+<label class="field" for={id} data-field>
   <span class="field__label">{label}</span>
   {multiline ? (
-    <textarea class="field__input field__input--area" id={id} name={name} rows="6" required />
+    <textarea class="field__input field__input--area" id={id} name={name} rows={rows} required data-field-input />
   ) : (
-    <input class="field__input" id={id} name={name} type={type} autocomplete={autocomplete} required />
+    <input class="field__input" id={id} name={name} type={type} autocomplete={autocomplete} required data-field-input />
   )}
 </label>
 

@@ -1,0 +1,47 @@
+---
+/**
+ * The Vault: Kene's private inbox for messages sent through the contact form.
+ * It is not linked from anywhere and asks search engines to stay out. The page itself holds
+ * no messages; they come from /api/admin only after the server has checked the sign-in.
+ */
+import Kicker from '../../components/atoms/Kicker.astro';
+import Lede from '../../components/molecules/Lede.astro';
+import PageHead from '../../components/molecules/PageHead.astro';
+import VaultInbox from '../../components/organisms/VaultInbox.astro';
+import VaultSignIn from '../../components/organisms/VaultSignIn.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Vault" description="A private page." closing="none" hidden>
+  <div data-vault>
+    <PageHead>
+      <Kicker class="load">Vault</Kicker>
+      <Lede as="h1" size="display" class="load">
+        Your inbox.
+        <Fragment slot="soft">Every message sent through the contact form, kept in one place to read and answer.</Fragment>
+      </Lede>
+    </PageHead>
+
+    <div class="shell vault">
+      <p class="vault__checking" data-vault-checking>Checking your sign-in…</p>
+      <VaultSignIn />
+      <VaultInbox />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .vault {
+    min-height: 40vh;
+    padding-bottom: clamp(56px, 7vw, 104px);
+  }
+
+  .vault__checking {
+    font-size: var(--text-lead);
+    color: var(--color-muted);
+  }
+
+  .vault__checking[hidden] {
+    display: none;
+  }
+</style>

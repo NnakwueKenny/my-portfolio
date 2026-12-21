@@ -21,7 +21,7 @@ export function initDetails() {
     const address = line.querySelector<HTMLElement>('[data-email]');
     const button = line.querySelector<HTMLButtonElement>('[data-copy-email]');
     if (!address || !button) return;
-    const label = button.querySelector<HTMLElement>('.button__label') ?? button;
+    const label = button.querySelector<HTMLElement>('[data-button-label]') ?? button;
     const rest = () => window.setTimeout(() => (label.textContent = 'Copy address'), 2000);
 
     button.addEventListener('click', async () => {
