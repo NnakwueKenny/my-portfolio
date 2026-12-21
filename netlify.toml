@@ -75,6 +75,17 @@
   to = "/contact/"
   status = 301
 
+# A short address for the CV. cv/cv.html in the repository is its source, not a page.
+[[redirects]]
+  from = "/cv"
+  to = "/Kenechukwu_Nnakwue_CV_2026.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/cv/*"
+  to = "/Kenechukwu_Nnakwue_CV_2026.pdf"
+  status = 301
+
 [[redirects]]
   from = "/Kene_CV.pdf"
   to = "/Kenechukwu_Nnakwue_CV_2026.pdf"

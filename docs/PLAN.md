@@ -12,6 +12,7 @@ What is built, what is not, and what comes next. Keep it current: change it in t
 - Writing kept in step with DEV every six hours by the existing workflow.
 - A favicon at `/favicon.ico`, so a tab showing the CV no longer shows the host's icon.
 - Old `/hire` links go to Contact.
+- `/cv` goes straight to the CV, as a short link to share.
 - The CV, rebuilt from an editable source (`cv/cv.html`, printed by `npm run cv`) and brought in line with the site: senior software engineer, CodeHermit as Founder from January 2023, LogRocket part-time, Pilotly under Punch Group, and the products from the Work page.
 
 ## Known gaps
