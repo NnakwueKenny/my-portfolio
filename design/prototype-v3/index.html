@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kene Nnakwue portfolio prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@700&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#home" aria-label="Kene Nnakwue, home"><img src="../../public/images/v3/emblem.svg" alt="" width="30" height="30"><span>Kene Nnakwue</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="top-end">
+      <button class="lamp" id="mode" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="3.6" r="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 6.2 17 9.4H7z" fill="currentColor"/><rect x="7.9" y="10.6" width="8.2" height="10.4" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="flame" d="M12 12.9c1.5 1.7 2.1 2.9 2.1 4a2.1 2.1 0 0 1-4.2 0c0-1.1.6-2.3 2.1-4z"/></svg>
+      </button>
+      <a class="btn btn-solid cv" href="https://codehermit.netlify.app/Kenechukwu_Nnakwue_CV_2026.pdf">Download CV <i class="tip" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v9M4 8.5 8 12l4-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="#home">Home</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://codehermit.netlify.app/Kenechukwu_Nnakwue_CV_2026.pdf">Download CV</a>
+  </nav>
+</div>
+
+<main>
+<section class="view" data-view="home">
+  <div class="hero wrap">
+    <div class="hero-text">
+      <p class="kicker ld">Senior software engineer <span class="sep">·</span> Lagos, Nigeria <span class="sep">·</span> <span class="lagos">remote</span></p>
+      <h1 class="ld">Hello, I’m Kene. I build whole products and lead the teams that keep them running. <span class="soft">Nine years across backend, frontend and infrastructure, today as co-founder and CTO of <img class="inline-logo" src="../../public/images/v3/logo-notjustevent.jpg" alt="">NotJustEvent.</span></h1>
+      <div class="hero-act ld">
+        <a class="btn btn-solid" href="#work">See the work <i class="tip" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h9M8.5 4 12 8l-3.5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+        <a class="btn btn-line" href="#contact">Get in touch</a>
+        <span class="hero-links"><a class="ul" href="https://github.com/NnakwueKenny">GitHub</a><a class="ul" href="https://www.linkedin.com/in/kenechukwu-nnakwue-a854081b5">LinkedIn</a></span>
+      </div>
+    </div>
+    <div class="disc ld">
+      <div class="disc-in"><img src="../../public/images/v3/kene.webp" alt="Kenechukwu Nnakwue" width="1100" height="1196"></div>
+      <div class="disc-top" aria-hidden="true"><img src="../../public/images/v3/kene.webp" alt="" width="1100" height="1196"></div>
+    </div>
+  </div>
+
+  <div class="wrap rv">
+    <div class="teams"><p>Teams I’ve built with</p><ul><li><img src="../../public/images/v3/logo-notjustevent.jpg" alt="" width="28" height="28"><span>NotJustEvent</span></li><li><img src="../../public/images/v3/logo-techsense.jpg" alt="" width="28" height="28"><span>Techsense Developers</span></li><li><img src="../../public/images/v3/logo-punch.jpg" alt="" width="28" height="28"><span>Punch Group</span></li><li><img src="../../public/images/v3/logo-yoris.jpg" alt="" width="28" height="28"><span>Yoris Africa</span></li><li><img src="../../public/images/v3/logo-logrocket.jpg" alt="" width="28" height="28"><span>LogRocket</span></li><li><img src="../../public/images/v3/logo-stemlab.jpg" alt="" width="28" height="28"><span>STLEMLab</span></li></ul></div>
+  </div>
+
+  <div class="wrap block">
+    <div class="sec-head rv">
+      <h2>Selected work <span class="soft">Three of nine products I built or led.</span></h2>
+      <a class="go" href="#work">All work <svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="tiles">
+    <article class="tile full rv" data-p="nje" data-dev="desktop" data-devs="desktop,tablet,phone" style="--c:#B51749;--on:#FFFFFF">
+      <div class="stage">
+        <div class="stage-top">
+          <a class="url" href="https://notjustevent.com">notjustevent.com<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="devices" role="group" aria-label="Preview size for NotJustEvent"></div>
+        </div>
+        <div class="floor"><div class="frame"><div class="screen"><img alt="NotJustEvent website" decoding="async"></div></div></div>
+      </div>
+      <div class="cap">
+        <div class="cap-a"><h3><a href="#notjustevent">NotJustEvent</a></h3><p>Co-founder &amp; CTO <span class="sep">·</span> 2023 to now</p></div>
+        <p class="cap-b">An event and ticketing platform with more than 10,000 active users. I designed and built all of it: the mobile app, the web app, the backend and the infrastructure on Azure. I lead the five engineers who carry it forward.</p>
+        <div class="cap-c"><p>Next.js, Node.js, TypeScript, MongoDB, Azure, Docker. Payments with Stripe and Paystack.</p><a class="go" href="#notjustevent">Read the case study <svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </article>
+    <article class="tile rv" data-p="pilotly" data-dev="desktop" data-devs="desktop,tablet,phone" style="--c:#17171A;--on:#FFFFFF;--paper:#F6F4EF">
+      <div class="stage">
+        <div class="stage-top">
+          <a class="url" href="https://www.pilot.ly">pilot.ly<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="devices" role="group" aria-label="Preview size for Pilotly"></div>
+        </div>
+        <div class="floor"><div class="frame"><div class="screen"><img alt="Pilotly website" decoding="async"></div></div></div>
+      </div>
+      <div class="cap">
+        <div class="cap-a"><h3><a href="#pilotly">Pilotly</a></h3><p>Engineering lead, video analysis <span class="sep">·</span> 2025</p></div>
+        <p class="cap-b">Audience research for studios and streamers. I led the engineers behind its video analysis and built alongside them: in-house Python models that break a film into scenes, name the characters on screen and tag the emotion of each moment, all tied to a timecode.</p>
+        <div class="cap-c"><p>Python, machine learning, computer vision. The frame shows Pilotly’s public site; my work sits behind it.</p><a class="go" href="#pilotly">Read the case study <svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </article>
+    <article class="tile rv" data-p="entrecore" data-dev="desktop" data-devs="desktop,tablet,phone" style="--c:#2147E5;--on:#FFFFFF">
+      <div class="stage">
+        <div class="stage-top">
+          <a class="url" href="https://entrecore.com">entrecore.com<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="devices" role="group" aria-label="Preview size for Entrecore"></div>
+        </div>
+        <div class="floor"><div class="frame"><div class="screen"><img alt="Entrecore website" decoding="async"></div></div></div>
+      </div>
+      <div class="cap">
+        <div class="cap-a"><h3><a href="#entrecore">Entrecore</a></h3><p>Engineering lead and systems architect <span class="sep">·</span> 2025</p></div>
+        <p class="cap-b">Turns a company’s scattered information into structured, decision-ready intelligence. I set the technical direction across the interface, the services, the data processing and the PostgreSQL layer, and shaped how it ships in containers on Azure.</p>
+        <div class="cap-c"><p>Next.js, Node.js, Python, PostgreSQL, Azure, Docker.</p><a class="go" href="#entrecore">Read the case study <svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </article>
+    </div>
+    <div class="after rv"><a class="btn btn-solid" href="#work">See all nine projects <i class="tip" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h9M8.5 4 12 8l-3.5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
+  </div>
+
+  <div class="wrap block exp">
+    <div class="exp-l rv">
+      <h2>Experience</h2>
+      <p>I started with client websites in 2017 and have led engineering teams since 2023. I still write the code: architecture, review, and the hard parts of the build.</p>
+      <a class="go" href="#experience">Full experience <svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <ol class="exp-r"><li class="rv"><img src="../../public/images/v3/logo-techsense.jpg" alt=""><div><b>Head of Engineering</b><span>Techsense Developers, part-time</span></div><time>Nov 2025 to now</time></li><li class="rv"><img src="../../public/images/v3/logo-notjustevent.jpg" alt=""><div><b>Co-founder &amp; CTO</b><span>NotJustEvent, Lagos</span></div><time>Jul 2023 to now</time></li><li class="rv"><img class="round" src="../../public/images/v3/emblem.svg" alt=""><div><b>Founder</b><span>CodeHermit, independent</span></div><time>Jan 2023 to now</time></li><li class="rv"><img src="../../public/images/v3/logo-logrocket.jpg" alt=""><div><b>Content advisory board member</b><span>LogRocket, part-time</span></div><time>Jan 2022 to now</time></li><li class="rv"><img src="../../public/images/v3/logo-punch.jpg" alt=""><div><b>Software engineering lead</b><span>Punch Group, Miami</span></div><time>Jan to Jul 2025</time></li><li class="rv"><img src="../../public/images/v3/logo-yoris.jpg" alt=""><div><b>Software engineering lead</b><span>Yoris Africa, remote</span></div><time>Jan 2023 to Jan 2025</time></li><li class="rv"><img src="../../public/images/v3/logo-stemlab.jpg" alt=""><div><b>Full-stack web developer</b><span>STLEMLab NG, Kano</span></div><time>Oct 2021 to Dec 2022</time></li><li class="rv"><i class="nologo" aria-hidden="true"></i><div><b>Web developer</b><span>Freelance, Upwork and direct clients</span></div><time>Jul 2017 to Oct 2021</time></li></ol>
+  </div>
+
+  <div class="wrap block">
+  <div class="hermit rv">
+    <div class="hermit-l">
+      <div class="mark"><img src="../../public/images/v3/emblem.svg" alt="" width="56" height="56"><span class="word">codehermit<i aria-hidden="true"></i></span></div>
+      <h2>Tech explained in plain words.</h2>
+      <p>CodeHermit is where I write and make short videos about code, AI and computers. It is the name most people know me by.</p>
+      <div class="chips"><a href="https://www.youtube.com/@iamcodehermit">YouTube</a><a href="https://www.instagram.com/iamcodehermit">Instagram</a><a href="https://x.com/iamcodehermit">X</a><a href="https://dev.to/codehermit">DEV</a></div>
+    </div>
+    <div class="hermit-r">
+      <p class="lbl">Latest writing</p>
+      <a class="post" href="https://dev.to/codehermit/nodejss-9-december-security-fixes-what-they-need-and-how-to-check-122a"><time>16 Dec 2026</time><span>Node.js’s 9 December security fixes: what they need, and how to check</span><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="post" href="https://dev.to/codehermit/what-a-database-index-does-and-what-it-costs-4bfa"><time>11 Dec 2026</time><span>What a database index does, and what it costs</span><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="ul" href="#writing">All writing</a>
+    </div>
+  </div>
+  </div>
+</section>
+<section class="view" data-view="work" hidden>
+  <div class="wrap page-head">
+    <p class="kicker ld">Work</p>
+    <h1 class="ld">Nine products I built or led. <span class="soft">Each frame holds the live site: switch the device, and keep scrolling to move through the page.</span></h1>
+  </div>
+  <div class="wrap">
+    <div class="tiles">
+    <article class="tile full rv" data-p="nje" data-dev="desktop" data-devs="desktop,tablet,phone" style="--c:#B51749;--on:#FFFFFF">
+      <div class="stage">
+        <div class="stage-top">
+          <a class="url" href="https://notjustevent.com">notjustevent.com<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="devices" role="group" aria-label="Preview size for NotJustEvent"></div>
+        </div>
+        <div class="floor"><div class="frame"><div class="screen"><img alt="NotJustEvent website" decoding="async"></div></div></div>
+      </div>
+      <div class="cap">
+        <div class="cap-a"><h3><a href="#notjustevent">NotJustEvent</a></h3><p>Co-founder &amp; CTO <span class="sep">·</span> 2023 to now</p></div>
+        <p class="cap-b">An event and ticketing platform with more than 10,000 active users. I designed and built all of it: the mobile app, the web app, the backend and the infrastructure on Azure. I lead the five engineers who carry it forward.</p>
+        <div class="cap-c"><p>Next.js, Node.js, TypeScript, MongoDB, Azure, Docker. Payments with Stripe and Paystack.</p><a class="go" href="#notjustevent">Read the case study <svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </article>
+    <article class="tile rv" data-p="pilotly" data-dev="desktop" data-devs="desktop,tablet,phone" style="--c:#17171A;--on:#FFFFFF;--paper:#F6F4EF">
+      <div class="stage">
+        <div class="stage-top">
+          <a class="url" href="https://www.pilot.ly">pilot.ly<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="devices" role="group" aria-label="Preview size for Pilotly"></div>
+        </div>
+        <div class="floor"><div class="frame"><div class="screen"><img alt="Pilotly website" decoding="async"></div></div></div>
+      </div>
+      <div class="cap">
+        <div class="cap-a"><h3><a href="#pilotly">Pilotly</a></h3><p>Engineering lead, video analysis <span class="sep">·</span> 2025</p></div>
+        <p class="cap-b">Audience research for studios and streamers. I led the engineers behind its video analysis and built alongside them: in-house Python models that break a film into scenes, name the characters on screen and tag the emotion of each moment, all tied to a timecode.</p>
+        <div class="cap-c"><p>Python, machine learning, computer vision. The frame shows Pilotly’s public site; my work sits behind it.</p><a class="go" href="#pilotly">Read the case study <svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </article>
+    <article class="tile rv" data-p="entrecore" data-dev="desktop" data-devs="desktop,tablet,phone" style="--c:#2147E5;--on:#FFFFFF">
+      <div class="stage">
+        <div class="stage-top">
+          <a class="url" href="https://entrecore.com">entrecore.com<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="devices" role="group" aria-label="Preview size for Entrecore"></div>
+        </div>
+        <div class="floor"><div class="frame"><div class="screen"><img alt="Entrecore website" decoding="async"></div></div></div>
+      </div>
+      <div class="cap">
+        <div class="cap-a"><h3><a href="#entrecore">Entrecore</a></h3><p>Engineering lead and systems architect <span class="sep">·</span> 2025</p></div>
+        <p class="cap-b">Turns a company’s scattered information into structured, decision-ready intelligence. I set the technical direction across the interface, the services, the data processing and the PostgreSQL layer, and shaped how it ships in containers on Azure.</p>
+        <div class="cap-c"><p>Next.js, Node.js, Python, PostgreSQL, Azure, Docker.</p><a class="go" href="#entrecore">Read the case study <svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </article>
+    <article class="tile full rv" data-p="flamepay" data-dev="desktop" data-devs="desktop,tablet,phone" style="--c:#F1E4CB;--on:#0E0E0C">
+      <div class="stage">
+        <div class="stage-top">
+          <a class="url" href="https://flamepay.netlify.app">flamepay.netlify.app<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="devices" role="group" aria-label="Preview size for FlamePay"></div>
+        </div>
+        <div class="floor"><div class="frame"><div class="screen"><img alt="FlamePay website" decoding="async"></div></div></div>
+      </div>
+      <div class="cap">
+        <div class="cap-a"><h3><a href="#flamepay">FlamePay</a></h3><p>Technical founder <span class="sep">·</span> 2026</p></div>
+        <p class="cap-b">Prepaid cooking gas for Nigerian households: pay for a refill ahead of time, then redeem it at a verified partner station. I shaped the product rules and built the system, from the customer and station apps to the admin, the payments and the ledger every transaction is recorded in.</p>
+        <div class="cap-c"><p>React Native, Expo, Next.js, FastAPI, PostgreSQL, Redis, Celery, Docker, Paystack.</p><a class="go" href="#flamepay">Read the case study <svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </article>
+    <article class="tile rv" data-p="ycc" data-dev="desktop" data-devs="desktop,tablet,phone" style="--c:#06111F;--on:#FFFFFF">
+      <div class="stage">
+        <div class="stage-top">
+          <a class="url" href="https://yachtcrewcenter.com">yachtcrewcenter.com<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="devices" role="group" aria-label="Preview size for Yacht Crew Center"></div>
+        </div>
+        <div class="floor"><div class="frame"><div class="screen"><img alt="Yacht Crew Center website" decoding="async"></div></div></div>
+      </div>
+      <div class="cap">
+        <div class="cap-a"><h3><a href="#yacht-crew-center">Yacht Crew Center</a></h3><p>Engineering lead <span class="sep">·</span> 2025</p></div>
+        <p class="cap-b">Crew discovery, recruitment, certification records and maritime compliance in one product. I led delivery across the responsive product and the services behind recruitment and compliance.</p>
+        <div class="cap-c"><p>Next.js, Node.js, Python, PostgreSQL, Azure.</p><a class="go" href="#yacht-crew-center">Read the case study <svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </article>
+    <article class="tile rv" data-p="skybod" data-dev="desktop" data-devs="desktop,tablet,phone" style="--c:#2E7D32;--on:#FFFFFF">
+      <div class="stage">
+        <div class="stage-top">
+          <a class="url" href="https://skybodcarepass.com">skybodcarepass.com<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="devices" role="group" aria-label="Preview size for Skybod CarePass"></div>
+        </div>
+        <div class="floor"><div class="frame"><div class="screen"><img alt="Skybod CarePass website" decoding="async"></div></div></div>
+      </div>
+      <div class="cap">
+        <div class="cap-a"><h3><a href="#skybod-carepass">Skybod CarePass</a></h3><p>Product architecture and full-stack engineering <span class="sep">·</span> 2026</p></div>
+        <p class="cap-b">Job discovery and workforce compliance in one product for the UK care industry. I led the product architecture and the full-stack build, from carer profiles and verification states to the provider side.</p>
+        <div class="cap-c"><p>Next.js, NestJS, TypeScript, MongoDB, Docker.</p><a class="go" href="#skybod-carepass">Read the case study <svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </article>
+    <article class="tile full rv" data-p="naijagrocer" data-dev="desktop" data-devs="desktop" style="--c:#DE8A35;--on:#0E0E0C">
+      <div class="stage">
+        <div class="stage-top">
+          <a class="url" href="https://naijagrocer.com">naijagrocer.com<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="devices" role="group" aria-label="Preview size for NaijaGrocer"></div>
+        </div>
+        <div class="floor"><div class="frame"><div class="screen"><img alt="NaijaGrocer website" decoding="async"></div></div></div>
+      </div>
+      <div class="cap">
+        <div class="cap-a"><h3><a href="#naijagrocer">NaijaGrocer</a></h3><p>Product engineering and technical delivery <span class="sep">·</span> 2025</p></div>
+        <p class="cap-b">Recurring household food shopping as a service: curated food packs, subscriptions, wallet instalments and scheduled delivery. I built the product experience and connected payments, stock and delivery behind it.</p>
+        <div class="cap-c"><p>Next.js, NestJS, TypeScript, PostgreSQL, Paystack.</p><a class="go" href="#naijagrocer">Read the case study <svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </article>
+    <article class="tile rv" data-p="credway" data-dev="desktop" data-devs="desktop,tablet,phone" style="--c:#0A3FD6;--on:#FFFFFF">
+      <div class="stage">
+        <div class="stage-top">
+          <a class="url" href="https://credway.com.ng">credway.com.ng<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="devices" role="group" aria-label="Preview size for Credway"></div>
+        </div>
+        <div class="floor"><div class="frame"><div class="screen"><img alt="Credway website" decoding="async"></div></div></div>
+      </div>
+      <div class="cap">
+        <div class="cap-a"><h3><a href="#credway">Credway</a></h3><p>Product design and frontend engineering <span class="sep">·</span> 2026</p></div>
+        <p class="cap-b">A website that explains a trust-dependent service without burying visitors in logistics language. I designed it and built it, from the information architecture to delivery on Netlify.</p>
+        <div class="cap-c"><p>Next.js, React, TypeScript, Tailwind CSS, Netlify.</p><a class="go" href="#credway">Read the case study <svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </article>
+    <article class="tile rv" data-p="yoris" data-dev="desktop" data-devs="desktop,tablet" style="--c:#62A8C0;--on:#0E0E0C">
+      <div class="stage">
+        <div class="stage-top">
+          <a class="url" href="https://yoris.africa">yoris.africa<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="devices" role="group" aria-label="Preview size for Yoris Africa"></div>
+        </div>
+        <div class="floor"><div class="frame"><div class="screen"><img alt="Yoris Africa website" decoding="async"></div></div></div>
+      </div>
+      <div class="cap">
+        <div class="cap-a"><h3><a href="#yoris-africa">Yoris Africa</a></h3><p>Software engineering lead <span class="sep">·</span> 2024</p></div>
+        <p class="cap-b">The platform behind a logistics business. I built TypeScript APIs serving more than 50,000 requests a day, introduced RabbitMQ-based services, rebuilt the admin in React and made deployments repeatable with Docker.</p>
+        <div class="cap-c"><p>React, TypeScript, Node.js, MongoDB, RabbitMQ, Docker.</p><a class="go" href="#yoris-africa">Read the case study <svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </article>
+    </div>
+  </div>
+  <div class="wrap block">
+    <div class="sec-head rv"><h2>Open source <span class="soft">Tools I build in the open.</span></h2></div>
+    <div class="oss">
+      <a class="oss-c rv" href="https://github.com/NnakwueKenny"><h3>Linqsy <svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h3><p>File sharing over your local network. Start it from the command line, and nearby devices join in a browser with a QR code or a link.</p><span>TypeScript, Node.js, Fastify, WebSockets, React. Published on npm.</span></a>
+      <a class="oss-c rv" href="https://github.com/NnakwueKenny"><h3>BriefProbe <svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h3><p>Research tooling that finds contradictions, missing decisions and already-settled decisions in a software brief, and checks its claims against the codebase.</p><span>Python, LLM evaluation, agent-based code search.</span></a>
+    </div>
+  </div>
+</section>
+<section class="view" data-view="notjustevent" data-nav="work" hidden>
+  <div class="wrap page-head">
+    <a class="back ld" href="#work"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 6h-9M5 2.5 1.5 6 5 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> All work</a>
+    <p class="kicker ld">Co-founder &amp; CTO <span class="sep">·</span> 2023 to now</p>
+    <h1 class="ld">NotJustEvent. <span class="soft">An all-in-one event management and ticketing platform.</span></h1>
+  </div>
+  <div class="wrap">
+    <article class="tile full rv" data-p="nje" data-dev="desktop" data-devs="desktop,tablet,phone" style="--c:#B51749;--on:#FFFFFF">
+      <div class="stage">
+        <div class="stage-top">
+          <a class="url" href="https://notjustevent.com">notjustevent.com<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="devices" role="group" aria-label="Preview size for NotJustEvent"></div>
+        </div>
+        <div class="floor"><div class="frame"><div class="screen"><img alt="NotJustEvent website" decoding="async"></div></div></div>
+      </div>
+    </article>
+  </div>
+  <div class="wrap case">
+    <div class="row rv"><h2>The product</h2><p>NotJustEvent gives organisers one place to create events, sell and validate tickets, manage promotions and follow payment activity. Attendees discover events and buy tickets on the web or in the mobile app, through a purchase journey they can depend on.</p></div>
+    <div class="row rv"><h2>My part</h2><p>I am a co-founder of NotJustEvent and its chief technology officer. I designed and built the entire product: the mobile app, the web app, the backend services and the infrastructure behind them, and I now lead the engineering team that carries it forward. That covers event creation and ticketing, Stripe and Paystack payments, promo codes, API design, code review and every technical decision behind a product used by more than 10,000 active users.</p></div>
+    <div class="row rv"><h2>What I did</h2><ul class="marks"><li>Co-founded the company and lead its technology as CTO.</li><li>Designed and built the whole product: the mobile app, the web app, the backend and the infrastructure.</li><li>Set up the infrastructure on Azure, with Docker in the delivery workflow.</li><li>Integrated Stripe and Paystack across the ticket-purchase lifecycle.</li><li>Lead a five-person engineering team.</li></ul></div>
+    <div class="row rv"><h2>Built with</h2><ul class="tags"><li>Next.js</li><li>Node.js</li><li>TypeScript</li><li>MongoDB</li><li>Azure</li><li>Docker</li></ul></div>
+    <div class="row rv"><h2>Live</h2><p><a class="ul" href="https://notjustevent.com">notjustevent.com</a></p></div>
+  </div>
+  <div class="wrap">
+    <a class="next rv" href="#pilotly" style="--c:#17171A;--on:#FFFFFF"><span>Next project</span><b>Pilotly</b><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+<section class="view" data-view="pilotly" data-nav="work" hidden>
+  <div class="wrap page-head">
+    <a class="back ld" href="#work"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 6h-9M5 2.5 1.5 6 5 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> All work</a>
+    <p class="kicker ld">Engineering lead, video analysis <span class="sep">·</span> 2025</p>
+    <h1 class="ld">Pilotly. <span class="soft">Audience research for studios and streamers, with in-house models that break video into scenes, characters and moments.</span></h1>
+  </div>
+  <div class="wrap">
+    <article class="tile full rv" data-p="pilotly" data-dev="desktop" data-devs="desktop,tablet,phone" style="--c:#17171A;--on:#FFFFFF;--paper:#F6F4EF">
+      <div class="stage">
+        <div class="stage-top">
+          <a class="url" href="https://www.pilot.ly">pilot.ly<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="devices" role="group" aria-label="Preview size for Pilotly"></div>
+        </div>
+        <div class="floor"><div class="frame"><div class="screen"><img alt="Pilotly website" decoding="async"></div></div></div>
+      </div>
+    </article>
+  </div>
+  <div class="wrap case">
+    <div class="row rv"><h2>The product</h2><p>Pilotly is a creative research company for the businesses that make content: studios, streamers, networks, publishers and brands. Before a film, series, trailer, game or podcast is released, Pilotly shows it to real audiences in more than 30 markets and measures how they react, moment by moment. Clients include Netflix, Amazon Studios, Apple TV+, Paramount+, Sony and Warner Bros. Discovery.</p></div>
+    <div class="row rv"><h2>My part</h2><p>Through Punch Group, I led and supervised the engineers working on Pilotly’s video analysis, and built alongside them. We developed in-house models in Python that take a full film or episode and break it into scenes and moments, find and identify the characters on screen, describe what is happening in the picture and the sound, and tag the emotion of each moment. Every result is tied to a timecode, so researchers can line audience reactions up against exactly what was on screen.</p></div>
+    <div class="row rv"><h2>What I did</h2><ul class="marks"><li>Led and supervised the engineers building the video analysis.</li><li>Built in-house Python models that split long-form video into scenes and moments.</li><li>Used face detection to find and name the characters in each scene.</li><li>Generated picture, sound and emotion descriptions for every moment, each tied to a timecode.</li><li>Made the results searchable by storyline, scene and moment for research teams.</li></ul></div>
+    <div class="row rv"><h2>Built with</h2><ul class="tags"><li>Python</li><li>Machine learning</li><li>Computer vision</li><li>Face detection</li><li>Video analysis</li></ul></div>
+    <div class="row rv"><h2>Live</h2><p><a class="ul" href="https://www.pilot.ly">pilot.ly</a></p></div>
+  </div>
+  <div class="wrap">
+    <a class="next rv" href="#entrecore" style="--c:#2147E5;--on:#FFFFFF"><span>Next project</span><b>Entrecore</b><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+<section class="view" data-view="entrecore" data-nav="work" hidden>
+  <div class="wrap page-head">
+    <a class="back ld" href="#work"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 6h-9M5 2.5 1.5 6 5 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> All work</a>
+    <p class="kicker ld">Engineering lead and systems architect <span class="sep">·</span> 2025</p>
+    <h1 class="ld">Entrecore. <span class="soft">Organised intelligence for business leaders.</span></h1>
+  </div>
+  <div class="wrap">
+    <article class="tile full rv" data-p="entrecore" data-dev="desktop" data-devs="desktop,tablet,phone" style="--c:#2147E5;--on:#FFFFFF">
+      <div class="stage">
+        <div class="stage-top">
+          <a class="url" href="https://entrecore.com">entrecore.com<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="devices" role="group" aria-label="Preview size for Entrecore"></div>
+        </div>
+        <div class="floor"><div class="frame"><div class="screen"><img alt="Entrecore website" decoding="async"></div></div></div>
+      </div>
+    </article>
+  </div>
+  <div class="wrap case">
+    <div class="row rv"><h2>The product</h2><p>Entrecore helps leadership teams turn fragmented business information into structured, decision-ready intelligence. Rather than leaving important context scattered across tools and documents, the platform creates a clearer system for organising knowledge and bringing relevant information into view.</p></div>
+    <div class="row rv"><h2>My part</h2><p>As engineering lead and systems architect, I defined the technical direction across the product interface, application services, data-processing work and relational data layer. I also shaped the containerised delivery approach used to run the platform in Microsoft Azure environments.</p></div>
+    <div class="row rv"><h2>What I did</h2><ul class="marks"><li>Defined clear boundaries between the product interface, the APIs and the data-processing services.</li><li>Designed the PostgreSQL-backed foundation for structured business information.</li><li>Established Docker-based delivery for services running in Microsoft Azure.</li></ul></div>
+    <div class="row rv"><h2>Built with</h2><ul class="tags"><li>Next.js</li><li>Node.js</li><li>Python</li><li>PostgreSQL</li><li>Azure</li><li>Docker</li></ul></div>
+    <div class="row rv"><h2>Live</h2><p><a class="ul" href="https://entrecore.com">entrecore.com</a></p></div>
+  </div>
+  <div class="wrap">
+    <a class="next rv" href="#flamepay" style="--c:#F1E4CB;--on:#0E0E0C"><span>Next project</span><b>FlamePay</b><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+<section class="view" data-view="flamepay" data-nav="work" hidden>
+  <div class="wrap page-head">
+    <a class="back ld" href="#work"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 6h-9M5 2.5 1.5 6 5 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> All work</a>
+    <p class="kicker ld">Technical founder <span class="sep">·</span> 2026</p>
+    <h1 class="ld">FlamePay. <span class="soft">Prepaid cooking gas for Nigerian households and verified partner stations.</span></h1>
+  </div>
+  <div class="wrap">
+    <article class="tile full rv" data-p="flamepay" data-dev="desktop" data-devs="desktop,tablet,phone" style="--c:#F1E4CB;--on:#0E0E0C">
+      <div class="stage">
+        <div class="stage-top">
+          <a class="url" href="https://flamepay.netlify.app">flamepay.netlify.app<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="devices" role="group" aria-label="Preview size for FlamePay"></div>
+        </div>
+        <div class="floor"><div class="frame"><div class="screen"><img alt="FlamePay website" decoding="async"></div></div></div>
+      </div>
+    </article>
+  </div>
+  <div class="wrap case">
+    <div class="row rv"><h2>The product</h2><p>FlamePay is a mobile-first LPG prepayment and redemption platform. Station Lock lets a customer buy a fixed gas quantity at one chosen station for a clear 10-day window, while Flexible Naira keeps the value in naira until the customer picks an available station at redemption. Customer, station and administrative products share one traceable operational system.</p></div>
+    <div class="row rv"><h2>My part</h2><p>I shaped FlamePay from product rules and interaction design through system architecture and implementation. The work spans React Native and Expo applications for customers and station teams, Next.js public and administrative surfaces, FastAPI services, a PostgreSQL source-of-truth ledger, Celery and Redis background processing, Paystack payment flows and a containerised deployment foundation.</p></div>
+    <div class="row rv"><h2>What I did</h2><ul class="marks"><li>Built the customer and station journeys for sign-in, Station Lock, Flexible Naira, vouchers, partial redemption and transaction records.</li><li>Designed traceable payment, ledger, settlement, notification and administrative workflows, with idempotent value-changing operations.</li><li>Delivered the public website on Netlify and a Docker-based deployment foundation for the API, worker, scheduler, PostgreSQL and Redis.</li></ul></div>
+    <div class="row rv"><h2>Built with</h2><ul class="tags"><li>React Native</li><li>Expo</li><li>Next.js</li><li>TypeScript</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Redis</li><li>Celery</li><li>Docker</li><li>Paystack</li><li>Playwright</li></ul></div>
+    <div class="row rv"><h2>Live</h2><p><a class="ul" href="https://flamepay.netlify.app">flamepay.netlify.app</a></p></div>
+  </div>
+  <div class="wrap">
+    <a class="next rv" href="#yacht-crew-center" style="--c:#06111F;--on:#FFFFFF"><span>Next project</span><b>Yacht Crew Center</b><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+<section class="view" data-view="yacht-crew-center" data-nav="work" hidden>
+  <div class="wrap page-head">
+    <a class="back ld" href="#work"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 6h-9M5 2.5 1.5 6 5 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> All work</a>
+    <p class="kicker ld">Engineering lead <span class="sep">·</span> 2025</p>
+    <h1 class="ld">Yacht Crew Center. <span class="soft">Maritime crew management, recruitment and compliance.</span></h1>
+  </div>
+  <div class="wrap">
+    <article class="tile full rv" data-p="ycc" data-dev="desktop" data-devs="desktop,tablet,phone" style="--c:#06111F;--on:#FFFFFF">
+      <div class="stage">
+        <div class="stage-top">
+          <a class="url" href="https://yachtcrewcenter.com">yachtcrewcenter.com<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="devices" role="group" aria-label="Preview size for Yacht Crew Center"></div>
+        </div>
+        <div class="floor"><div class="frame"><div class="screen"><img alt="Yacht Crew Center website" decoding="async"></div></div></div>
+      </div>
+    </article>
+  </div>
+  <div class="wrap case">
+    <div class="row rv"><h2>The product</h2><p>Yacht Crew Center combines crew discovery, recruitment information, certification records and maritime compliance in a mobile-ready product. It gives crew members and the teams hiring them a shared place to manage the information that decides whether someone is ready for a role.</p></div>
+    <div class="row rv"><h2>My part</h2><p>I led the engineering delivery across the responsive product experience and the services supporting recruitment and compliance. The work focused on keeping detailed crew and certification information usable, maintaining clear workflow states, and establishing a platform structure that could grow with new operational requirements.</p></div>
+    <div class="row rv"><h2>What I did</h2><ul class="marks"><li>Connected crew discovery and recruitment workflows in one responsive experience.</li><li>Structured certification records and maritime compliance information for practical review.</li><li>Guided implementation decisions across the frontend, the services and the PostgreSQL data layer.</li></ul></div>
+    <div class="row rv"><h2>Built with</h2><ul class="tags"><li>Next.js</li><li>Node.js</li><li>Python</li><li>PostgreSQL</li><li>Azure</li></ul></div>
+    <div class="row rv"><h2>Live</h2><p><a class="ul" href="https://yachtcrewcenter.com">yachtcrewcenter.com</a></p></div>
+  </div>
+  <div class="wrap">
+    <a class="next rv" href="#skybod-carepass" style="--c:#2E7D32;--on:#FFFFFF"><span>Next project</span><b>Skybod CarePass</b><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+<section class="view" data-view="skybod-carepass" data-nav="work" hidden>
+  <div class="wrap page-head">
+    <a class="back ld" href="#work"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 6h-9M5 2.5 1.5 6 5 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> All work</a>
+    <p class="kicker ld">Product architecture and full-stack engineering <span class="sep">·</span> 2026</p>
+    <h1 class="ld">Skybod CarePass. <span class="soft">Compliance and jobs marketplace for the UK care industry.</span></h1>
+  </div>
+  <div class="wrap">
+    <article class="tile full rv" data-p="skybod" data-dev="desktop" data-devs="desktop,tablet,phone" style="--c:#2E7D32;--on:#FFFFFF">
+      <div class="stage">
+        <div class="stage-top">
+          <a class="url" href="https://skybodcarepass.com">skybodcarepass.com<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="devices" role="group" aria-label="Preview size for Skybod CarePass"></div>
+        </div>
+        <div class="floor"><div class="frame"><div class="screen"><img alt="Skybod CarePass website" decoding="async"></div></div></div>
+      </div>
+    </article>
+  </div>
+  <div class="wrap case">
+    <div class="row rv"><h2>The product</h2><p>Skybod CarePass brings job discovery and workforce compliance into one product for the UK care industry. Care professionals keep the information that shows they are ready for work, while providers find suitable people and review the records behind a hiring decision.</p></div>
+    <div class="row rv"><h2>My part</h2><p>I led the product architecture and full-stack implementation, turning separate job and compliance requirements into a coherent set of user journeys. The work covered the web experience, service boundaries, document and verification states, data modelling and a containerised development and delivery workflow.</p></div>
+    <div class="row rv"><h2>What I did</h2><ul class="marks"><li>Structured carer profiles, compliance records and verification states around real product workflows.</li><li>Connected provider discovery and care-professional job journeys in one platform.</li><li>Built the frontend and backend foundations and containerised the services with Docker.</li></ul></div>
+    <div class="row rv"><h2>Built with</h2><ul class="tags"><li>Next.js</li><li>NestJS</li><li>TypeScript</li><li>MongoDB</li><li>Docker</li></ul></div>
+    <div class="row rv"><h2>Live</h2><p><a class="ul" href="https://skybodcarepass.com">skybodcarepass.com</a></p></div>
+  </div>
+  <div class="wrap">
+    <a class="next rv" href="#naijagrocer" style="--c:#DE8A35;--on:#0E0E0C"><span>Next project</span><b>NaijaGrocer</b><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+<section class="view" data-view="naijagrocer" data-nav="work" hidden>
+  <div class="wrap page-head">
+    <a class="back ld" href="#work"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 6h-9M5 2.5 1.5 6 5 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> All work</a>
+    <p class="kicker ld">Product engineering and technical delivery <span class="sep">·</span> 2025</p>
+    <h1 class="ld">NaijaGrocer. <span class="soft">Food packs on subscription and grocery delivery across Nigeria.</span></h1>
+  </div>
+  <div class="wrap">
+    <article class="tile full rv" data-p="naijagrocer" data-dev="desktop" data-devs="desktop" style="--c:#DE8A35;--on:#0E0E0C">
+      <div class="stage">
+        <div class="stage-top">
+          <a class="url" href="https://naijagrocer.com">naijagrocer.com<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="devices" role="group" aria-label="Preview size for NaijaGrocer"></div>
+        </div>
+        <div class="floor"><div class="frame"><div class="screen"><img alt="NaijaGrocer website" decoding="async"></div></div></div>
+      </div>
+    </article>
+  </div>
+  <div class="wrap case">
+    <div class="row rv"><h2>The product</h2><p>NaijaGrocer turns recurring household food shopping into a more manageable digital service. Customers choose curated food packs, subscribe to repeat orders, spread payments through wallet instalments and arrange delivery without losing sight of the order or the payment.</p></div>
+    <div class="row rv"><h2>My part</h2><p>I worked across product engineering and technical delivery, translating a multi-part commercial model into clear customer and operational flows. The implementation connects subscriptions, wallets, referrals, payments, stock and delivery scheduling while keeping the buying experience understandable on small screens.</p></div>
+    <div class="row rv"><h2>What I did</h2><ul class="marks"><li>Implemented the food-pack, subscription, wallet-instalment and referral journeys.</li><li>Integrated Paystack and handled the payment states around customer orders.</li><li>Connected inventory and delivery scheduling to the customer-facing flow.</li></ul></div>
+    <div class="row rv"><h2>Built with</h2><ul class="tags"><li>Next.js</li><li>NestJS</li><li>TypeScript</li><li>PostgreSQL</li><li>Paystack</li></ul></div>
+    <div class="row rv"><h2>Live</h2><p><a class="ul" href="https://naijagrocer.com">naijagrocer.com</a></p></div>
+  </div>
+  <div class="wrap">
+    <a class="next rv" href="#credway" style="--c:#0A3FD6;--on:#FFFFFF"><span>Next project</span><b>Credway</b><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+<section class="view" data-view="credway" data-nav="work" hidden>
+  <div class="wrap page-head">
+    <a class="back ld" href="#work"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 6h-9M5 2.5 1.5 6 5 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> All work</a>
+    <p class="kicker ld">Product design and frontend engineering <span class="sep">·</span> 2026</p>
+    <h1 class="ld">Credway. <span class="soft">Website for a Nigerian moving and storage company.</span></h1>
+  </div>
+  <div class="wrap">
+    <article class="tile full rv" data-p="credway" data-dev="desktop" data-devs="desktop,tablet,phone" style="--c:#0A3FD6;--on:#FFFFFF">
+      <div class="stage">
+        <div class="stage-top">
+          <a class="url" href="https://credway.com.ng">credway.com.ng<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="devices" role="group" aria-label="Preview size for Credway"></div>
+        </div>
+        <div class="floor"><div class="frame"><div class="screen"><img alt="Credway website" decoding="async"></div></div></div>
+      </div>
+    </article>
+  </div>
+  <div class="wrap case">
+    <div class="row rv"><h2>The product</h2><p>Credway needed a website that could explain a trust-dependent service plainly. The finished experience gives moving, storage and related services a clear hierarchy, reinforces the company’s local positioning and service commitments, and keeps a direct enquiry path close to every decision.</p></div>
+    <div class="row rv"><h2>My part</h2><p>I shaped the experience from information architecture through frontend delivery. That included defining reusable page patterns, balancing photography with concise service content, building the responsive implementation and preparing the site for fast, dependable static delivery on Netlify.</p></div>
+    <div class="row rv"><h2>What I did</h2><ul class="marks"><li>Translated the service catalogue into a clear navigation and page hierarchy.</li><li>Built reusable responsive sections instead of one-off landing-page blocks.</li><li>Created focused enquiry journeys and prepared the production delivery setup.</li></ul></div>
+    <div class="row rv"><h2>Built with</h2><ul class="tags"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Netlify</li></ul></div>
+    <div class="row rv"><h2>Live</h2><p><a class="ul" href="https://credway.com.ng">credway.com.ng</a></p></div>
+  </div>
+  <div class="wrap">
+    <a class="next rv" href="#yoris-africa" style="--c:#62A8C0;--on:#0E0E0C"><span>Next project</span><b>Yoris Africa</b><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+<section class="view" data-view="yoris-africa" data-nav="work" hidden>
+  <div class="wrap page-head">
+    <a class="back ld" href="#work"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 6h-9M5 2.5 1.5 6 5 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> All work</a>
+    <p class="kicker ld">Software engineering lead <span class="sep">·</span> 2024</p>
+    <h1 class="ld">Yoris Africa. <span class="soft">Digital product platform for a logistics company.</span></h1>
+  </div>
+  <div class="wrap">
+    <article class="tile full rv" data-p="yoris" data-dev="desktop" data-devs="desktop,tablet" style="--c:#62A8C0;--on:#0E0E0C">
+      <div class="stage">
+        <div class="stage-top">
+          <a class="url" href="https://yoris.africa">yoris.africa<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="devices" role="group" aria-label="Preview size for Yoris Africa"></div>
+        </div>
+        <div class="floor"><div class="frame"><div class="screen"><img alt="Yoris Africa website" decoding="async"></div></div></div>
+      </div>
+    </article>
+  </div>
+  <div class="wrap case">
+    <div class="row rv"><h2>The product</h2><p>Yoris Africa’s digital platform supports the operational activity behind a logistics business. It combines customer-facing and administrative capabilities with the APIs and asynchronous services needed to keep high-volume requests and internal workflows moving reliably.</p></div>
+    <div class="row rv"><h2>My part</h2><p>I worked across backend systems, internal product tooling and technical delivery. I built TypeScript APIs serving more than 50,000 daily requests, introduced RabbitMQ-based service workflows, rebuilt key parts of the React administration experience, and used Docker to make deployments faster and more repeatable.</p></div>
+    <div class="row rv"><h2>What I did</h2><ul class="marks"><li>Built and maintained TypeScript APIs handling more than 50,000 daily requests.</li><li>Introduced RabbitMQ-based services for asynchronous operational workflows.</li><li>Improved the React administration product and containerised delivery with Docker.</li></ul></div>
+    <div class="row rv"><h2>Built with</h2><ul class="tags"><li>React</li><li>TypeScript</li><li>Node.js</li><li>MongoDB</li><li>RabbitMQ</li><li>Docker</li></ul></div>
+    <div class="row rv"><h2>Live</h2><p><a class="ul" href="https://yoris.africa">yoris.africa</a></p></div>
+  </div>
+  <div class="wrap">
+    <a class="next rv" href="#notjustevent" style="--c:#B51749;--on:#FFFFFF"><span>Next project</span><b>NotJustEvent</b><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+<section class="view" data-view="experience" hidden>
+  <div class="wrap page-head">
+    <p class="kicker ld">Experience</p>
+    <h1 class="ld">From building features to leading delivery. <span class="soft">More than nine years across backend, frontend and infrastructure, and still close to the architecture, the code and the release.</span></h1>
+    <div class="hero-act ld"><a class="btn btn-solid" href="https://codehermit.netlify.app/Kenechukwu_Nnakwue_CV_2026.pdf">Download CV <i class="tip" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v9M4 8.5 8 12l4-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
+  </div>
+  <div class="wrap"><ol class="exp-r wide"><li class="rv"><img src="../../public/images/v3/logo-techsense.jpg" alt=""><div><b>Head of Engineering</b><span>Techsense Developers, part-time</span><p>Lead the engineering team, set technical direction, oversee scalable frontend and backend systems, and establish practical standards for code review, documentation, CI/CD, release quality and technical debt.</p></div><time>Nov 2025 to now</time></li><li class="rv"><img src="../../public/images/v3/logo-notjustevent.jpg" alt=""><div><b>Co-founder &amp; CTO</b><span>NotJustEvent, Lagos</span><p>Co-founded NotJustEvent and own all of its technology: I designed and built the mobile app, the web app, the backend and the infrastructure, set the technical direction, and lead a five-person engineering team serving more than 10,000 active users.</p></div><time>Jul 2023 to now</time></li><li class="rv"><img class="round" src="../../public/images/v3/emblem.svg" alt=""><div><b>Founder</b><span>CodeHermit, independent</span><p>Write and make short videos about code, AI and how computers work, and built the software behind the studio: it scripts, renders, schedules and posts every video, and reads back how each one did.</p></div><time>Jan 2023 to now</time></li><li class="rv"><img src="../../public/images/v3/logo-logrocket.jpg" alt=""><div><b>Content advisory board member</b><span>LogRocket, part-time</span><p>Review developer-focused articles and videos, give actionable technical feedback, and contribute industry insight to editorial strategy and content direction.</p></div><time>Jan 2022 to now</time></li><li class="rv"><img src="../../public/images/v3/logo-punch.jpg" alt=""><div><b>Software engineering lead</b><span>Punch Group, Miami</span><p>Led cross-functional technical execution from solution design through delivery, improved production features, reviewed architecture and code, and worked with product and design to strengthen maintainability and release quality.</p></div><time>Jan to Jul 2025</time></li><li class="rv"><img src="../../public/images/v3/logo-yoris.jpg" alt=""><div><b>Software engineering lead</b><span>Yoris Africa, remote</span><p>Built TypeScript APIs serving more than 50,000 daily requests, designed RabbitMQ-based services, improved the React administration experience, and reduced deployment time through Docker-based delivery.</p></div><time>Jan 2023 to Jan 2025</time></li><li class="rv"><img src="../../public/images/v3/logo-stemlab.jpg" alt=""><div><b>Full-stack web developer</b><span>STLEMLab NG, Kano</span><p>Led client web products from requirements through launch using React and Node.js, mentored junior developers, and introduced ESLint and pull-request review workflows.</p></div><time>Oct 2021 to Dec 2022</time></li><li class="rv"><i class="nologo" aria-hidden="true"></i><div><b>Web developer</b><span>Freelance, Upwork and direct clients</span><p>Built customer-facing websites and web applications, worked directly with clients from requirements through revisions, and delivered complete solutions using HTML, CSS, Bootstrap and JavaScript.</p></div><time>Jul 2017 to Oct 2021</time></li></ol></div>
+  <div class="wrap block">
+    <div class="sec-head rv"><h2>Technical range <span class="soft">What I use in production.</span></h2></div>
+    <div class="case flush"><div class="row rv"><h2>Engineering leadership</h2><p>Technical direction, software architecture, team mentoring, architecture and code reviews, technical debt, product development</p></div><div class="row rv"><h2>Languages</h2><p>TypeScript, JavaScript, Python, SQL, PHP</p></div><div class="row rv"><h2>Backend and frontend</h2><p>Node.js, Express.js, NestJS, FastAPI, Django, Laravel, React, Next.js, React Native, Angular, Vue</p></div><div class="row rv"><h2>Architecture and data</h2><p>Microservices, event-driven systems, REST APIs, monorepos, RabbitMQ, Redis, PostgreSQL, MongoDB</p></div><div class="row rv"><h2>Infrastructure and delivery</h2><p>Docker, GitHub Actions, CI/CD, Linux, AWS, Azure</p></div><div class="row rv"><h2>Integrations and AI</h2><p>Stripe, Paystack, third-party APIs, LLM evaluation, agent-based code search</p></div></div>
+  </div>
+  <div class="wrap block">
+    <div class="sec-head rv"><h2>Education</h2></div>
+    <div class="case flush"><div class="row rv"><h2>2019</h2><p>Bachelor’s degree in Computer Science, Federal University Otuoke, Nigeria.</p></div></div>
+  </div>
+</section>
+<section class="view" data-view="writing" hidden>
+  <div class="wrap page-head">
+    <p class="kicker ld">Writing</p>
+    <h1 class="ld">Tech explained in plain words. <span class="soft">I write and make short videos as CodeHermit, about code, AI and how computers work.</span></h1>
+  </div>
+  <div class="wrap"><div class="arts"><a class="art rv" href="https://dev.to/codehermit/nodejss-9-december-security-fixes-what-they-need-and-how-to-check-122a"><time>16 Dec 2026</time><h3>Node.js’s 9 December security fixes: what they need, and how to check</h3><p>On 9 December the Node.js project released fixes for the 22, 24 and 26 release lines.</p><span class="go">Read on DEV <svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="art rv" href="https://dev.to/codehermit/what-a-database-index-does-and-what-it-costs-4bfa"><time>11 Dec 2026</time><h3>What a database index does, and what it costs</h3><p>How an index turns a full table scan into a short lookup, how to check the database uses it, and what it costs on every write.</p><span class="go">Read on DEV <svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div>
+  <div class="wrap block">
+    <div class="hermit rv">
+      <div class="hermit-l">
+        <div class="mark"><img src="../../public/images/v3/emblem.svg" alt="" width="56" height="56"><span class="word">codehermit<i aria-hidden="true"></i></span></div>
+        <h2>The studio behind the videos.</h2>
+        <p>CodeHermit is where I teach in public. I also built the software behind it: it scripts, renders, schedules and posts every video, and reads back how each one did.</p>
+      </div>
+      <ul class="chan"><li class="rv"><a href="https://www.youtube.com/@iamcodehermit"><b>YouTube</b><span>Short explainers and longer walk-throughs</span><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="rv"><a href="https://www.instagram.com/iamcodehermit"><b>Instagram</b><span>Reels about code, AI and computers</span><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="rv"><a href="https://x.com/iamcodehermit"><b>X</b><span>Quick notes and updates</span><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="rv"><a href="https://dev.to/codehermit"><b>DEV</b><span>Articles and longer write-ups</span><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li class="rv"><a href="https://www.facebook.com/iamcodehermit"><b>Facebook</b><span>Videos and posts from the studio</span><svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+    </div>
+  </div>
+  <div class="wrap block">
+    <div class="case flush"><div class="row rv"><h2>Also</h2><p>Since 2022 I have sat on LogRocket’s content advisory board, reviewing developer articles and videos for technical accuracy.</p></div></div>
+  </div>
+</section>
+<section class="view" data-view="about" hidden>
+  <div class="wrap page-head about-head">
+    <div>
+      <p class="kicker ld">About</p>
+      <h1 class="ld">I’m Kene. <span class="soft">My name is Kenechukwu Nnakwue. Most people call me Kene; online, I’m CodeHermit.</span></h1>
+    </div>
+    <div class="disc ld">
+      <div class="disc-in"><img src="../../public/images/v3/kene.webp" alt="Kenechukwu Nnakwue" width="1100" height="1196"></div>
+      <div class="disc-top" aria-hidden="true"><img src="../../public/images/v3/kene.webp" alt="" width="1100" height="1196"></div>
+    </div>
+  </div>
+  <div class="wrap case">
+    <div class="row rv"><h2>Now</h2><p>I’m a senior software engineer based in Lagos, Nigeria. I’m co-founder and CTO of NotJustEvent and Head of Engineering at Techsense Developers, where I lead technical direction without stepping away from implementation.</p></div>
+    <div class="row rv"><h2>How I work</h2><div><p>I like difficult product problems and clear engineering decisions. For more than nine years I’ve built web products, APIs, integrations and delivery infrastructure across logistics, events, commerce, care and business operations.</p><p>My work now combines hands-on engineering with architecture, technical direction, code review, mentoring, CI/CD and the practical habits that help teams ship dependable software.</p></div></div>
+    <div class="row rv"><h2>Architecture</h2><p>Turning product requirements into systems that are clear to build, scale and operate.</p></div>
+    <div class="row rv"><h2>Engineering</h2><p>Working across frontend applications, APIs, data, integrations, infrastructure and delivery pipelines.</p></div>
+    <div class="row rv"><h2>Leadership</h2><p>Setting direction, reviewing decisions, mentoring engineers and improving how teams work together.</p></div>
+    <div class="row rv"><h2>In the open</h2><p>I build open-source tooling, including BriefProbe and Linqsy, and review developer education content as a member of LogRocket’s content advisory board.</p></div>
+    <div class="row rv"><h2>Outside work</h2><p>Gaming, films, football and fitness. Those are the things I usually make time for when I’m away from engineering.</p></div>
+  </div>
+</section>
+<section class="view" data-view="contact" hidden>
+  <div class="wrap page-head">
+    <p class="kicker ld">Contact</p>
+    <h1 class="ld">Tell me what you’re working on. <span class="soft">I usually reply within a day.</span></h1>
+  </div>
+  <div class="wrap contact-grid">
+    <form class="form rv" id="contactForm" novalidate>
+      <div class="f2">
+        <label class="field"><span>Name</span><input id="cf-name" name="name" type="text" autocomplete="name" required></label>
+        <label class="field"><span>Email</span><input id="cf-email" name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label class="field"><span>Subject</span><input id="cf-subject" name="subject" type="text" required></label>
+      <label class="field"><span>Message</span><textarea id="cf-message" name="message" rows="6" required></textarea></label>
+      <div class="form-end">
+        <button class="btn btn-solid" type="submit">Send message <i class="tip" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h9M8.5 4 12 8l-3.5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+    <aside class="aside rv">
+      <div><h2>Or write directly</h2><div class="mail"><a class="email" href="mailto:nnakwuekenny@gmail.com">nnakwuekenny@gmail.com</a><button class="btn btn-line copy" type="button">Copy address</button></div></div>
+      <div><h2>Elsewhere</h2><ul class="links"><li><a class="ul" href="https://github.com/NnakwueKenny">GitHub</a><span>Code and open-source work</span></li><li><a class="ul" href="https://www.linkedin.com/in/kenechukwu-nnakwue-a854081b5">LinkedIn</a><span>Professional background</span></li><li><a class="ul" href="#writing">CodeHermit</a><span>Videos and articles</span></li></ul></div>
+      <div><h2>Where</h2><p>Lagos, Nigeria, working remotely across time zones. It is <span class="lagos">UTC+1</span> for me right now.</p></div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<div class="wrap closing">
+  <div class="talk rv">
+    <h2>Have a product that needs a senior engineer? <span>Write to me.</span></h2>
+    <div class="mail">
+      <a class="email" href="mailto:nnakwuekenny@gmail.com">nnakwuekenny@gmail.com</a>
+      <button class="btn btn-ink copy" type="button">Copy address</button>
+    </div>
+    <p class="talk-n">I usually reply within a day.</p>
+  </div>
+</div>
+
+<footer class="foot wrap">
+  <span>© 2026 Kenechukwu Nnakwue</span>
+  <span class="foot-l"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#about">About</a><a href="https://github.com/NnakwueKenny">GitHub</a><a href="https://www.linkedin.com/in/kenechukwu-nnakwue-a854081b5">LinkedIn</a></span>
+</footer>
+
+<div class="curtain" aria-hidden="true"><img src="../../public/images/v3/emblem.svg" alt="" width="64" height="64"></div>
+
+<script src="site.js"></script>
+</body>
+</html>
