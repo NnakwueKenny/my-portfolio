@@ -1,0 +1,52 @@
+---
+import Kicker from '../../components/atoms/Kicker.astro';
+import ArticleCard from '../../components/molecules/ArticleCard.astro';
+import DetailRow from '../../components/molecules/DetailRow.astro';
+import Lede from '../../components/molecules/Lede.astro';
+import PageHead from '../../components/molecules/PageHead.astro';
+import HermitPanel from '../../components/organisms/HermitPanel.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { articles, publishedOn } from '../../data/writing';
+---
+
+<BaseLayout title="Writing" description="Tech explained in plain words: articles and short videos by Kene Nnakwue, published as CodeHermit.">
+  <PageHead>
+    <Kicker class="load">Writing</Kicker>
+    <Lede as="h1" size="display" class="load">
+      Tech explained in plain words.
+      <Fragment slot="soft">I write and make short videos as CodeHermit, about code, AI and how computers work.</Fragment>
+    </Lede>
+  </PageHead>
+
+  <div class="shell">
+    <div class="articles">
+      {articles.map((article) => (
+        <ArticleCard href={article.url} date={publishedOn(article)} title={article.title} description={article.description} />
+      ))}
+    </div>
+  </div>
+
+  <section class="shell section">
+    <HermitPanel variant="studio" />
+  </section>
+
+  <section class="shell section">
+    <DetailRow label="Also">
+      <p>Since 2022 I have sat on LogRocket’s content advisory board, reviewing developer articles and videos for technical accuracy.</p>
+    </DetailRow>
+  </section>
+</BaseLayout>
+
+<style>
+  .articles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-grid);
+  }
+
+  @media (max-width: 900px) {
+    .articles {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

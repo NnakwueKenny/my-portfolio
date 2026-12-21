@@ -1,0 +1,23 @@
+---
+/** The top of an inner page: an optional way back, the kicker, the heading, and anything that follows it. */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<header class:list={['page-head', 'shell', className]}>
+  <slot />
+</header>
+
+<style>
+  .page-head {
+    padding-top: var(--space-page-top);
+    padding-bottom: var(--space-page-bottom);
+  }
+
+  .page-head :global(.kicker) {
+    margin-bottom: 18px;
+  }
+</style>

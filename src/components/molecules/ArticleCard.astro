@@ -1,0 +1,69 @@
+---
+/** An article on the Writing page: date, title, what it covers, and the way to read it on DEV. */
+import Icon from '../atoms/Icon.astro';
+
+interface Props {
+  href: string;
+  date: string;
+  title: string;
+  description: string;
+}
+
+const { href, date, title, description } = Astro.props;
+---
+
+<a class="article reveal" href={href}>
+  <time class="article__date">{date}</time>
+  <h3 class="article__title">{title}</h3>
+  <p class="article__text">{description}</p>
+  <span class="article__more">Read on DEV <Icon name="arrow-up-right" /></span>
+</a>
+
+<style>
+  .article {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: clamp(24px, 3vw, 40px);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    transition:
+      background-color var(--duration-base),
+      translate 0.5s var(--ease-out),
+      opacity var(--duration-slow) var(--ease-out),
+      transform var(--duration-slow) var(--ease-out);
+  }
+
+  .article:hover {
+    translate: 0 -4px;
+  }
+
+  .article__date {
+    font-size: var(--text-small);
+    color: var(--color-muted);
+  }
+
+  .article__title {
+    font-size: clamp(22px, 2.3vw, 30px);
+    font-weight: var(--weight-medium);
+    line-height: 1.16;
+    letter-spacing: -0.026em;
+    text-wrap: balance;
+  }
+
+  .article__text {
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+
+  .article__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: var(--tap);
+    font-size: var(--text-ui);
+    font-weight: var(--weight-medium);
+  }
+</style>

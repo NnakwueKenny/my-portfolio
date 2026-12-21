@@ -1,0 +1,119 @@
+/*
+ * Design tokens: every colour, size, radius and timing the site uses is named here.
+ * Components read these names and never write a raw value of their own.
+ * Light is the first view; [data-mode="dark"] on <html> swaps the colours and nothing else.
+ */
+:root {
+  /* Colour: ground and text */
+  --color-bg: #ffffff;
+  --color-surface: #f5f5f3;
+  --color-ink: #0e0e0c;
+  --color-muted: #6b6b66;
+  /* The quieter second half of a two-tone heading. Large text only. */
+  --color-soft: #8c8c86;
+  --color-line: #e7e7e3;
+
+  /* Colour: brand. Amber is the only brand colour; every other colour comes from a project. */
+  --color-brand: #ffb454;
+  --color-on-brand: #0e0e0c;
+  --color-night: #0b0e14;
+  --color-danger: #c2410c;
+
+  /* Colour: the solid button */
+  --color-solid: #0e0e0c;
+  --color-on-solid: #ffffff;
+
+  /* Colour: the CodeHermit panel */
+  --panel-hermit-bg: #0b0e14;
+  --panel-hermit-ink: #e6eaf2;
+  --panel-hermit-muted: #a3acbd;
+  --panel-hermit-line: #252c3c;
+  --panel-hermit-accent: #ffb454;
+
+  /* Colour: the contact panel */
+  --panel-talk-bg: #ffb454;
+  --panel-talk-ink: #0e0e0c;
+  --panel-talk-soft: rgb(14 14 12 / 0.5);
+  --panel-talk-note: rgb(14 14 12 / 0.78);
+  --panel-talk-button: #0e0e0c;
+  --panel-talk-on-button: #ffffff;
+
+  /* Type */
+  --font-sans: 'Hanken Grotesk Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --text-display: clamp(31px, 4.3vw, 56px);
+  --text-callout: clamp(30px, 4.5vw, 60px);
+  --text-title: clamp(27px, 3.3vw, 44px);
+  --text-heading: 20px;
+  --text-lead: 19px;
+  --text-body-large: 17.5px;
+  --text-body: 16.5px;
+  --text-ui: 15px;
+  --text-small: 14.5px;
+  --leading-tight: 1.07;
+  --leading-body: 1.52;
+  --tracking-display: -0.036em;
+  --tracking-title: -0.032em;
+  --tracking-heading: -0.018em;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Space */
+  --shell: 1288px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --space-section: clamp(84px, 10vw, 152px);
+  --space-page-top: clamp(36px, 6vw, 88px);
+  --space-page-bottom: clamp(36px, 5vw, 64px);
+  --space-column: clamp(32px, 7vw, 112px);
+  --space-grid: clamp(16px, 2vw, 28px);
+  --header-height: 68px;
+
+  /* Shape */
+  --radius-small: 7px;
+  --radius-logo: 12px;
+  --radius-field: 14px;
+  --radius-card: 24px;
+  --radius-panel: 28px;
+  --radius-pill: 999px;
+  --control-height: 46px;
+  --tap: 44px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --duration-quick: 0.25s;
+  --duration-base: 0.45s;
+  --duration-slow: 1s;
+
+  --shadow-frame: 0 30px 70px -28px rgb(0 0 0 / 0.5);
+
+  color-scheme: light;
+}
+
+:root[data-mode='dark'] {
+  --color-bg: #0c0c0b;
+  --color-surface: #181817;
+  --color-ink: #f3f3f0;
+  --color-muted: #a4a49e;
+  --color-soft: #77776f;
+  --color-line: #2a2a27;
+  --color-solid: #f3f3f0;
+  --color-on-solid: #0e0e0c;
+
+  /* In the dark the CodeHermit panel takes the amber, so the brand colour stays bold. */
+  --panel-hermit-bg: #ffb454;
+  --panel-hermit-ink: #0e0e0c;
+  --panel-hermit-muted: rgb(14 14 12 / 0.76);
+  --panel-hermit-line: rgb(14 14 12 / 0.22);
+  --panel-hermit-accent: #0e0e0c;
+
+  --panel-talk-bg: #181817;
+  --panel-talk-ink: #f3f3f0;
+  --panel-talk-soft: #77776f;
+  --panel-talk-note: #a4a49e;
+  --panel-talk-button: #ffb454;
+  --panel-talk-on-button: #0e0e0c;
+
+  color-scheme: dark;
+}

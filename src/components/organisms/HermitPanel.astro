@@ -1,0 +1,132 @@
+---
+/**
+ * The CodeHermit panel: night-coloured in the light, amber in the dark.
+ * latest shows the newest articles; studio shows where CodeHermit publishes.
+ */
+import TextLink from '../atoms/TextLink.astro';
+import ChannelRow from '../molecules/ChannelRow.astro';
+import HermitMark from '../molecules/HermitMark.astro';
+import Lede from '../molecules/Lede.astro';
+import PostRow from '../molecules/PostRow.astro';
+import { channels } from '../../data/site';
+import { articles, publishedOn } from '../../data/writing';
+
+interface Props {
+  variant?: 'latest' | 'studio';
+}
+
+const { variant = 'latest' } = Astro.props;
+const latest = articles.slice(0, 2);
+---
+
+<div class="hermit reveal">
+  <div class="hermit__about">
+    <div class="hermit__mark"><HermitMark /></div>
+    {variant === 'latest' ? (
+      <Fragment>
+        <Lede>Tech explained in plain words.</Lede>
+        <p class="hermit__text">CodeHermit is where I write and make short videos about code, AI and computers. It is the name most people know me by.</p>
+        <div class="hermit__chips">
+          {channels.slice(0, 4).map((channel) => <a href={channel.href}>{channel.name}</a>)}
+        </div>
+      </Fragment>
+    ) : (
+      <Fragment>
+        <Lede>The studio behind the videos.</Lede>
+        <p class="hermit__text">CodeHermit is where I teach in public. I also built the software behind it: it scripts, renders, schedules and posts every video, and reads back how each one did.</p>
+      </Fragment>
+    )}
+  </div>
+  {variant === 'latest' ? (
+    <div class="hermit__side">
+      <p class="hermit__label">Latest writing</p>
+      {latest.map((article) => <PostRow href={article.url} date={publishedOn(article)} title={article.title} />)}
+      <p class="hermit__all"><TextLink href="/writing/">All writing</TextLink></p>
+    </div>
+  ) : (
+    <ul class="hermit__side">
+      {channels.map((channel) => <ChannelRow {...channel} />)}
+    </ul>
+  )}
+</div>
+
+<style>
+  .hermit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 44px clamp(32px, 6vw, 96px);
+    padding: clamp(28px, 5vw, 68px);
+    border-radius: var(--radius-panel);
+    background: var(--panel-hermit-bg);
+    color: var(--panel-hermit-ink);
+    transition:
+      background-color var(--duration-base),
+      color var(--duration-base),
+      opacity var(--duration-slow) var(--ease-out),
+      transform var(--duration-slow) var(--ease-out);
+  }
+
+  .hermit__mark {
+    margin-bottom: clamp(28px, 4vw, 52px);
+  }
+
+  .hermit__text {
+    max-width: 38ch;
+    margin: 16px 0 26px;
+    font-size: var(--text-body-large);
+    line-height: var(--leading-body);
+    color: var(--panel-hermit-muted);
+  }
+
+  .hermit__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hermit__chips a {
+    display: inline-flex;
+    align-items: center;
+    height: var(--tap);
+    padding: 0 18px;
+    border: 1px solid var(--panel-hermit-line);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    transition:
+      background-color var(--duration-quick),
+      color var(--duration-quick),
+      border-color var(--duration-quick);
+  }
+
+  .hermit__chips a:hover {
+    border-color: var(--panel-hermit-ink);
+    background: var(--panel-hermit-ink);
+    color: var(--panel-hermit-bg);
+  }
+
+  .hermit__side {
+    align-self: end;
+  }
+
+  .hermit__label {
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: var(--panel-hermit-muted);
+  }
+
+  .hermit__all {
+    margin-top: 24px;
+    font-size: var(--text-ui);
+  }
+
+  @media (max-width: 900px) {
+    .hermit {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hermit__side {
+      align-self: start;
+    }
+  }
+</style>

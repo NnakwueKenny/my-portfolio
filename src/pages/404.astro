@@ -1,0 +1,24 @@
+---
+import Button from '../components/atoms/Button.astro';
+import Kicker from '../components/atoms/Kicker.astro';
+import Lede from '../components/molecules/Lede.astro';
+import PageHead from '../components/molecules/PageHead.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="The page you asked for could not be found." closing="none">
+  <PageHead class="plain-page">
+    <Kicker class="load">404</Kicker>
+    <Lede as="h1" size="display" class="load">
+      This page doesn’t exist.
+      <Fragment slot="soft">It may have moved, or the link may have been mistyped.</Fragment>
+    </Lede>
+    <div class="load" style="margin-top: 32px"><Button href="/" arrow="forward">Return home</Button></div>
+  </PageHead>
+</BaseLayout>
+
+<style>
+  :global(.plain-page) {
+    min-height: 56vh;
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+import Button from '../../components/atoms/Button.astro';
+import Kicker from '../../components/atoms/Kicker.astro';
+import DetailRow from '../../components/molecules/DetailRow.astro';
+import Lede from '../../components/molecules/Lede.astro';
+import PageHead from '../../components/molecules/PageHead.astro';
+import SectionHead from '../../components/molecules/SectionHead.astro';
+import ExperienceList from '../../components/organisms/ExperienceList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { education, profile, skills } from '../../data/site';
+---
+
+<BaseLayout title="Experience" description="More than nine years across backend, frontend and infrastructure: every role, what it involved, and the tools used in production.">
+  <PageHead>
+    <Kicker class="load">Experience</Kicker>
+    <Lede as="h1" size="display" class="load">
+      From building features to leading delivery.
+      <Fragment slot="soft">More than nine years across backend, frontend and infrastructure, and still close to the architecture, the code and the release.</Fragment>
+    </Lede>
+    <div class="actions load">
+      <Button href={profile.resume} arrow="down">Download CV</Button>
+    </div>
+  </PageHead>
+
+  <div class="shell">
+    <ExperienceList detailed />
+  </div>
+
+  <section class="shell section">
+    <SectionHead>
+      <Lede>
+        Technical range
+        <Fragment slot="soft">What I use in production.</Fragment>
+      </Lede>
+    </SectionHead>
+    <div>
+      {skills.map((skill) => <DetailRow label={skill.area}><p>{skill.items}</p></DetailRow>)}
+    </div>
+  </section>
+
+  <section class="shell section">
+    <SectionHead><Lede>Education</Lede></SectionHead>
+    <div>
+      {education.map((entry) => <DetailRow label={entry.year}><p>{entry.line}</p></DetailRow>)}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .actions {
+    margin-top: clamp(28px, 3vw, 40px);
+  }
+</style>

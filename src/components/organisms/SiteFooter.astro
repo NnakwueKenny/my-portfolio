@@ -1,0 +1,44 @@
+---
+/** The last line of every page: the year and name, the pages, and the two professional profiles. */
+import { navigation, profile } from '../../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer shell">
+  <span>© {year} {profile.fullName}</span>
+  <span class="footer__links">
+    {navigation.slice(0, 4).map((item) => <a href={item.href}>{item.label}</a>)}
+    <a href={profile.github}>GitHub</a>
+    <a href={profile.linkedin}>LinkedIn</a>
+    <a href="/privacy/">Privacy</a>
+  </span>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 32px;
+    padding-top: 30px;
+    padding-bottom: 44px;
+    font-size: var(--text-small);
+    color: var(--color-muted);
+  }
+
+  .footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+  }
+
+  .footer__links a {
+    padding: 4px 0;
+    transition: color 0.2s;
+  }
+
+  .footer__links a:hover {
+    color: var(--color-ink);
+  }
+</style>

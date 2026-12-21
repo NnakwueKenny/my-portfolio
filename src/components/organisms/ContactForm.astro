@@ -1,0 +1,64 @@
+---
+/**
+ * The contact form. It posts to /api/contact (netlify/functions/contact.mjs), which saves the
+ * message, tells Kene, and sends the writer a confirmation. src/scripts/contact.ts sends it
+ * without leaving the page; with scripts off the form still posts and lands on /contact/success/.
+ */
+import Button from '../atoms/Button.astro';
+import Field from '../atoms/Field.astro';
+---
+
+<form class="form reveal" method="POST" action="/api/contact" data-contact-form novalidate>
+  <p class="visually-hidden">
+    <label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+  <div class="form__pair">
+    <Field label="Name" name="name" autocomplete="name" />
+    <Field label="Email" name="email" type="email" autocomplete="email" />
+  </div>
+  <Field label="Subject" name="subject" />
+  <Field label="Message" name="message" multiline />
+  <div class="form__end">
+    <Button type="submit" arrow="forward" data-contact-submit>Send message</Button>
+    <p class="form__status" role="status" aria-live="polite" data-contact-status></p>
+  </div>
+</form>
+
+<style>
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .form__pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .form__end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 22px;
+    padding-top: 4px;
+  }
+
+  .form__status {
+    max-width: 46ch;
+    font-size: var(--text-ui);
+    line-height: 1.45;
+    color: var(--color-muted);
+  }
+
+  .form__status[data-state='error'] {
+    color: var(--color-danger);
+  }
+
+  @media (max-width: 560px) {
+    .form__pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

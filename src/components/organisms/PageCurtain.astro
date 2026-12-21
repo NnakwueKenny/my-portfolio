@@ -1,0 +1,61 @@
+---
+/**
+ * The move between pages: a sheet of the brand amber rises over the old page, the new page is
+ * put in place underneath, and the sheet carries on up and away (see src/scripts/transition.ts).
+ * It is kept across pages so it can stay on screen while one page replaces another.
+ */
+import Emblem from '../atoms/Emblem.astro';
+---
+
+<div class="curtain" data-curtain aria-hidden="true" transition:persist="page-curtain">
+  <Emblem size={64} />
+</div>
+
+<style>
+  .curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    visibility: hidden;
+    background: var(--color-brand);
+    transform: translateY(101%);
+    pointer-events: none;
+  }
+
+  .curtain :global(img) {
+    opacity: 0;
+    transform: scale(0.8);
+    transition:
+      opacity 0.3s ease,
+      transform 0.5s var(--ease-out);
+  }
+
+  .curtain.is-rising,
+  .curtain.is-leaving {
+    visibility: visible;
+  }
+
+  .curtain.is-rising {
+    transform: none;
+    transition: transform 0.5s var(--ease-in-out);
+  }
+
+  .curtain.is-rising :global(img) {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.12s;
+  }
+
+  .curtain.is-leaving {
+    transform: translateY(-101%);
+    transition: transform 0.6s var(--ease-in-out);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .curtain {
+      display: none;
+    }
+  }
+</style>

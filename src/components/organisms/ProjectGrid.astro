@@ -1,0 +1,29 @@
+---
+/** The two-column grid of project tiles. Wide projects take a full row; the rest sit side by side. */
+import ProjectTile from './ProjectTile.astro';
+import type { Project } from '../../data/site';
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+---
+
+<div class="grid">
+  {projects.map((project) => <ProjectTile project={project} wide={project.wide} />)}
+</div>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(44px, 5vw, 72px) var(--space-grid);
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

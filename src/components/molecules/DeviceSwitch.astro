@@ -1,0 +1,62 @@
+---
+/**
+ * The desktop, tablet and phone buttons on a project frame. It shows only the widths a project
+ * has captures for, and nothing at all when there is one. Colours come from the stage it sits on.
+ */
+import Icon from '../atoms/Icon.astro';
+import type { Device } from '../../data/site';
+
+interface Props {
+  devices: Device[];
+  label: string;
+}
+
+const { devices, label } = Astro.props;
+const names: Record<Device, string> = { desktop: 'Desktop', tablet: 'Tablet', phone: 'Phone' };
+---
+
+{devices.length > 1 && (
+  <div class="devices" role="group" aria-label={label}>
+    {devices.map((device, index) => (
+      <button class="devices__button" type="button" data-device={device} aria-label={names[device]} aria-pressed={index === 0 ? 'true' : 'false'}>
+        <Icon name={device} size={18} />
+      </button>
+    ))}
+  </div>
+)}
+
+<style>
+  .devices {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--on-stage) 15%, transparent);
+  }
+
+  .devices__button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 40px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--on-stage);
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
+
+  .devices__button[aria-pressed='true'] {
+    background: var(--on-stage);
+    color: var(--stage);
+  }
+
+  @media (max-width: 900px) {
+    .devices__button {
+      width: 46px;
+      height: var(--tap);
+    }
+  }
+</style>

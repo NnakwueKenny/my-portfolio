@@ -1,0 +1,173 @@
+---
+import ArrowLink from '../components/atoms/ArrowLink.astro';
+import Button from '../components/atoms/Button.astro';
+import Kicker from '../components/atoms/Kicker.astro';
+import Separator from '../components/atoms/Separator.astro';
+import TextLink from '../components/atoms/TextLink.astro';
+import Lede from '../components/molecules/Lede.astro';
+import Portrait from '../components/molecules/Portrait.astro';
+import SectionHead from '../components/molecules/SectionHead.astro';
+import TeamList from '../components/molecules/TeamList.astro';
+import ExperienceList from '../components/organisms/ExperienceList.astro';
+import HermitPanel from '../components/organisms/HermitPanel.astro';
+import ProjectGrid from '../components/organisms/ProjectGrid.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile, projects } from '../data/site';
+
+const featured = projects.filter((project) => project.featured);
+---
+
+<BaseLayout closing="close">
+  <section class="hero shell">
+    <div class="hero__text">
+      <Kicker class="load">
+        {profile.title} <Separator /> {profile.location} <Separator /> <span data-lagos-time>remote</span>
+      </Kicker>
+      <Lede as="h1" size="display" class="load">
+        Hello, I’m Kene. I build whole products and lead the teams that keep them running.
+        <Fragment slot="soft">
+          Nine years across backend, frontend and infrastructure, today as co-founder and CTO of
+          <span class="hero__mention"><img class="hero__logo" src="/images/v3/logo-notjustevent.jpg" alt="" />NotJustEvent.</span>
+        </Fragment>
+      </Lede>
+      <div class="hero__actions load">
+        <Button href="/work/" arrow="forward">See the work</Button>
+        <Button href="/contact/" variant="line">Get in touch</Button>
+        <span class="hero__links">
+          <TextLink href={profile.github}>GitHub</TextLink>
+          <TextLink href={profile.linkedin}>LinkedIn</TextLink>
+        </span>
+      </div>
+    </div>
+    <Portrait class="load" />
+  </section>
+
+  <div class="shell reveal">
+    <TeamList />
+  </div>
+
+  <section class="shell section">
+    <SectionHead>
+      <Lede>
+        Selected work
+        <Fragment slot="soft">Three of {projects.length === 9 ? 'nine' : projects.length} products I built or led.</Fragment>
+      </Lede>
+      <ArrowLink slot="aside" href="/work/">All work</ArrowLink>
+    </SectionHead>
+    <ProjectGrid projects={featured} />
+    <div class="more reveal">
+      <Button href="/work/" arrow="forward">See all nine projects</Button>
+    </div>
+  </section>
+
+  <section class="shell section experience">
+    <div class="experience__intro reveal">
+      <Lede>Experience</Lede>
+      <p>I started with client websites in 2017 and have led engineering teams since 2023. I still write the code: architecture, review, and the hard parts of the build.</p>
+      <ArrowLink href="/experience/">Full experience</ArrowLink>
+    </div>
+    <ExperienceList />
+  </section>
+
+  <section class="shell section">
+    <HermitPanel />
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(28px, 5vw, 80px);
+    padding-top: clamp(40px, 6.5vw, 96px);
+    padding-bottom: clamp(44px, 6vw, 84px);
+  }
+
+  .hero :global(.kicker) {
+    margin-bottom: 22px;
+  }
+
+  .hero__mention {
+    white-space: nowrap;
+  }
+
+  .hero__logo {
+    display: inline-block;
+    width: 0.78em;
+    height: 0.78em;
+    margin-right: 0.18em;
+    border-radius: 0.2em;
+    vertical-align: -0.05em;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: clamp(28px, 3vw, 40px);
+  }
+
+  .hero__links {
+    display: inline-flex;
+    gap: 22px;
+    margin-left: 14px;
+    padding: 10px 0 4px;
+    font-size: var(--text-small);
+  }
+
+  .more {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(40px, 5vw, 64px);
+  }
+
+  .experience {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+    gap: 32px var(--space-column);
+  }
+
+  .experience__intro {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+  }
+
+  .experience__intro p {
+    max-width: 34ch;
+    margin: 18px 0 22px;
+    font-size: var(--text-body-large);
+    line-height: var(--leading-body);
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 900px) {
+    .hero,
+    .experience {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero {
+      align-items: start;
+      gap: 26px;
+    }
+
+    .hero :global(.portrait) {
+      order: -1;
+      margin-top: 10px;
+    }
+
+    .experience__intro {
+      position: static;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero__links {
+      width: 100%;
+      margin-left: 0;
+    }
+  }
+</style>

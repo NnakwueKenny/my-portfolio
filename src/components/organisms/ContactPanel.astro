@@ -1,0 +1,40 @@
+---
+/** The closing panel on every page but Contact: one question, the address, and how soon to expect a reply. */
+import EmailLine from '../molecules/EmailLine.astro';
+import Lede from '../molecules/Lede.astro';
+import { profile } from '../../data/site';
+---
+
+<div class="talk reveal">
+  <Lede size="callout">
+    Have a product that needs a senior engineer?
+    <Fragment slot="soft">Write to me.</Fragment>
+  </Lede>
+  <div class="talk__mail"><EmailLine button="ink" /></div>
+  <p class="talk__note">{profile.replyTime}</p>
+</div>
+
+<style>
+  .talk {
+    --lede-soft: var(--panel-talk-soft);
+    padding: clamp(32px, 7vw, 96px) clamp(28px, 5vw, 68px);
+    border-radius: var(--radius-panel);
+    background: var(--panel-talk-bg);
+    color: var(--panel-talk-ink);
+    transition:
+      background-color var(--duration-base),
+      color var(--duration-base),
+      opacity var(--duration-slow) var(--ease-out),
+      transform var(--duration-slow) var(--ease-out);
+  }
+
+  .talk__mail {
+    margin-top: clamp(30px, 4.5vw, 56px);
+  }
+
+  .talk__note {
+    margin-top: 16px;
+    font-size: var(--text-ui);
+    color: var(--panel-talk-note);
+  }
+</style>

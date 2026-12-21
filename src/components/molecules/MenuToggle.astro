@@ -1,0 +1,58 @@
+---
+/** The menu button on small screens: two lines that cross when the menu is open. */
+---
+
+<button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+  <span></span><span></span>
+</button>
+
+<style>
+  .menu-toggle {
+    position: relative;
+    display: none;
+    width: var(--tap);
+    height: var(--tap);
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    background: transparent;
+    transition: border-color var(--duration-quick);
+  }
+
+  .menu-toggle:hover {
+    border-color: var(--color-ink);
+  }
+
+  .menu-toggle span {
+    position: absolute;
+    left: 13px;
+    right: 13px;
+    top: 50%;
+    height: 1.6px;
+    margin-top: -0.8px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .menu-toggle span:first-child {
+    transform: translateY(-3.5px);
+  }
+
+  .menu-toggle span:last-child {
+    transform: translateY(3.5px);
+  }
+
+  .menu-toggle[aria-expanded='true'] span:first-child {
+    transform: rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded='true'] span:last-child {
+    transform: rotate(-45deg);
+  }
+
+  @media (max-width: 900px) {
+    .menu-toggle {
+      display: block;
+    }
+  }
+</style>

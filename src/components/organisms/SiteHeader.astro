@@ -1,0 +1,125 @@
+---
+/** The bar at the top of every page: the mark and name, the pages, the lantern, the CV, and the menu button on small screens. */
+import Button from '../atoms/Button.astro';
+import Emblem from '../atoms/Emblem.astro';
+import MenuToggle from '../molecules/MenuToggle.astro';
+import ThemeToggle from '../molecules/ThemeToggle.astro';
+import { navigation, profile } from '../../data/site';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || path.startsWith(href);
+---
+
+<header class="header" data-header>
+  <div class="header__in shell">
+    <a class="header__brand" href="/" aria-label={`${profile.displayName}, home`}>
+      <Emblem size={30} />
+      <span>{profile.displayName}</span>
+    </a>
+    <nav class="header__nav" aria-label="Main">
+      {navigation.map((item) => (
+        <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+      ))}
+    </nav>
+    <div class="header__end">
+      <ThemeToggle />
+      <Button class="header__cv" href={profile.resume} arrow="down">Download CV</Button>
+      <MenuToggle />
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid transparent;
+    background: color-mix(in srgb, var(--color-bg) 84%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
+    transition:
+      transform 0.5s var(--ease-out),
+      border-color 0.3s,
+      background-color var(--duration-base);
+  }
+
+  .header.is-scrolled {
+    border-color: var(--color-line);
+  }
+
+  .header.is-hidden {
+    transform: translateY(-101%);
+  }
+
+  .header__in {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+    height: var(--header-height);
+  }
+
+  .header__brand {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 10px;
+    min-height: var(--tap);
+    font-size: 15.5px;
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.01em;
+  }
+
+  .header__brand :global(img) {
+    transition: transform 0.6s var(--ease-out);
+  }
+
+  .header__brand:hover :global(img) {
+    transform: rotate(-14deg);
+  }
+
+  .header__nav {
+    display: flex;
+    gap: 30px;
+    font-size: var(--text-small);
+    color: var(--color-muted);
+  }
+
+  .header__nav a {
+    padding: 12px 0;
+    transition: color 0.2s;
+  }
+
+  .header__nav a:hover {
+    color: var(--color-ink);
+  }
+
+  .header__nav a[aria-current='page'] {
+    background: linear-gradient(var(--color-brand), var(--color-brand)) 0 calc(100% - 5px) / 100% 2px no-repeat;
+    color: var(--color-ink);
+  }
+
+  .header__end {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    gap: 8px;
+  }
+
+  .header__end :global(.header__cv) {
+    height: var(--tap);
+    font-size: var(--text-small);
+  }
+
+  @media (max-width: 900px) {
+    .header__in {
+      grid-template-columns: 1fr auto;
+    }
+
+    .header__nav,
+    .header__end :global(.header__cv) {
+      display: none;
+    }
+  }
+</style>

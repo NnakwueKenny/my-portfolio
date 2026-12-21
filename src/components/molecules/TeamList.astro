@@ -1,0 +1,58 @@
+---
+/** The companies Kene has worked with, each with its mark. */
+import { teams } from '../../data/site';
+---
+
+<div class="teams">
+  <p class="teams__label">Teams I’ve built with</p>
+  <ul class="teams__list">
+    {teams.map((team) => (
+      <li class="teams__item">
+        <img src={`/images/v3/logo-${team.logo}.jpg`} alt="" width="28" height="28" />
+        <span>{team.name}</span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .teams {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 44px;
+    padding: 26px 0;
+    border-top: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .teams__label {
+    font-size: var(--text-small);
+    color: var(--color-muted);
+  }
+
+  .teams__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 36px;
+  }
+
+  .teams__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15.5px;
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+  }
+
+  .teams__item img {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-small);
+    background: #ffffff;
+    object-fit: cover;
+  }
+</style>

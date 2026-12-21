@@ -1,0 +1,59 @@
+---
+/** An open-source tool: its name, what it does, and what it is built with. */
+import Icon from '../atoms/Icon.astro';
+
+interface Props {
+  name: string;
+  href: string;
+  line: string;
+  stack: string;
+}
+
+const { name, href, line, stack } = Astro.props;
+---
+
+<a class="tool reveal" href={href}>
+  <h3 class="tool__name">{name} <Icon name="arrow-up-right" /></h3>
+  <p class="tool__line">{line}</p>
+  <span class="tool__stack">{stack}</span>
+</a>
+
+<style>
+  .tool {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: clamp(24px, 3vw, 40px);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    transition:
+      background-color var(--duration-base),
+      translate 0.5s var(--ease-out),
+      opacity var(--duration-slow) var(--ease-out),
+      transform var(--duration-slow) var(--ease-out);
+  }
+
+  .tool:hover {
+    translate: 0 -4px;
+  }
+
+  .tool__name {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.02em;
+  }
+
+  .tool__line {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .tool__stack {
+    font-size: var(--text-small);
+    color: var(--color-muted);
+  }
+</style>

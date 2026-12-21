@@ -1,0 +1,17 @@
+---
+/** The small line above a page heading that says where you are or who this is. */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<p class:list={['kicker', className]}><slot /></p>
+
+<style>
+  .kicker {
+    font-size: var(--text-small);
+    color: var(--color-muted);
+  }
+</style>

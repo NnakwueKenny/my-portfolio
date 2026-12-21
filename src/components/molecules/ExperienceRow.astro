@@ -1,0 +1,103 @@
+---
+/** One role: the company's mark, the title, where, and when. detailed adds what the role involved. */
+import Emblem from '../atoms/Emblem.astro';
+import type { Experience } from '../../data/site';
+
+interface Props {
+  experience: Experience;
+  detailed?: boolean;
+}
+
+const { experience, detailed = false } = Astro.props;
+const { logo, role, company, mode, period, summary } = experience;
+---
+
+<li class:list={['experience', 'reveal', { 'experience--detailed': detailed }]}>
+  {logo === 'emblem' ? (
+    <Emblem size={46} />
+  ) : logo ? (
+    <img class="experience__logo" src={`/images/v3/logo-${logo}.jpg`} alt="" width="46" height="46" loading="lazy" />
+  ) : (
+    <span class="experience__logo experience__logo--none" aria-hidden="true" />
+  )}
+  <div class="experience__body">
+    <b class="experience__role">{role}</b>
+    <span class="experience__where">{company}{mode && `, ${mode}`}</span>
+    {detailed && <p class="experience__summary">{summary}</p>}
+  </div>
+  <time class="experience__period">{period}</time>
+</li>
+
+<style>
+  .experience {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 16px;
+    padding: 18px 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .experience:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .experience--detailed {
+    align-items: start;
+    padding: 26px 0;
+  }
+
+  .experience__logo {
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-logo);
+    background: #ffffff;
+    object-fit: cover;
+  }
+
+  .experience__logo--none {
+    display: block;
+    background: var(--color-surface);
+  }
+
+  .experience__role {
+    display: block;
+    font-size: var(--text-body-large);
+    font-weight: var(--weight-medium);
+    letter-spacing: -0.012em;
+  }
+
+  .experience__where {
+    font-size: var(--text-ui);
+    color: var(--color-muted);
+  }
+
+  .experience__summary {
+    max-width: 62ch;
+    margin-top: 10px;
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+  }
+
+  .experience__period {
+    font-size: var(--text-small);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--color-muted);
+  }
+
+  .experience--detailed .experience__period {
+    padding-top: 3px;
+  }
+
+  @media (max-width: 560px) {
+    .experience {
+      grid-template-columns: 46px minmax(0, 1fr);
+    }
+
+    .experience__period {
+      grid-column: 2;
+    }
+  }
+</style>

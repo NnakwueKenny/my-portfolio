@@ -1,0 +1,75 @@
+---
+import ArrowLink from '../../components/atoms/ArrowLink.astro';
+import Kicker from '../../components/atoms/Kicker.astro';
+import Separator from '../../components/atoms/Separator.astro';
+import Tag from '../../components/atoms/Tag.astro';
+import TextLink from '../../components/atoms/TextLink.astro';
+import DetailRow from '../../components/molecules/DetailRow.astro';
+import Lede from '../../components/molecules/Lede.astro';
+import MarkList from '../../components/molecules/MarkList.astro';
+import NextProject from '../../components/molecules/NextProject.astro';
+import PageHead from '../../components/molecules/PageHead.astro';
+import ProjectFrame from '../../components/organisms/ProjectFrame.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projects, type Project } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: { project, next: projects[(index + 1) % projects.length] },
+  }));
+}
+
+interface Props {
+  project: Project;
+  next: Project;
+}
+
+const { project, next } = Astro.props;
+const host = project.url.replace('https://', '').replace('www.', '').replace(/\/$/, '');
+---
+
+<BaseLayout title={project.title} description={`${project.line} ${project.role}, ${project.period}.`}>
+  <PageHead>
+    <div class="back load"><ArrowLink href="/work/" direction="back">All work</ArrowLink></div>
+    <Kicker class="load">{project.role} <Separator /> {project.period}</Kicker>
+    <Lede as="h1" size="display" class="load">
+      {project.title}.
+      <Fragment slot="soft">{project.line}</Fragment>
+    </Lede>
+  </PageHead>
+
+  <div class="shell reveal">
+    <ProjectFrame project={project} />
+  </div>
+
+  <div class="shell details">
+    <DetailRow label="The product"><p>{project.overview}</p></DetailRow>
+    <DetailRow label="My part"><p>{project.part}</p></DetailRow>
+    <DetailRow label="What I did"><MarkList items={project.points} /></DetailRow>
+    <DetailRow label="Built with">
+      <ul class="tags">{project.tags.map((tag) => <Tag>{tag}</Tag>)}</ul>
+    </DetailRow>
+    <DetailRow label="Live"><p><TextLink href={project.url}>{host}</TextLink></p></DetailRow>
+  </div>
+
+  <div class="shell">
+    <NextProject project={next} />
+  </div>
+</BaseLayout>
+
+<style>
+  .back {
+    margin-bottom: 6px;
+  }
+
+  .details {
+    padding-top: clamp(52px, 6vw, 92px);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>

@@ -1,0 +1,61 @@
+---
+import Kicker from '../../components/atoms/Kicker.astro';
+import DetailRow from '../../components/molecules/DetailRow.astro';
+import Lede from '../../components/molecules/Lede.astro';
+import PageHead from '../../components/molecules/PageHead.astro';
+import Portrait from '../../components/molecules/Portrait.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About" description="Kenechukwu Nnakwue, known as Kene and online as CodeHermit: a senior software engineer in Lagos who builds whole products and leads the teams that run them.">
+  <PageHead class="about-head">
+    <div>
+      <Kicker class="load">About</Kicker>
+      <Lede as="h1" size="display" class="load">
+        I’m Kene.
+        <Fragment slot="soft">My name is Kenechukwu Nnakwue. Most people call me Kene; online, I’m CodeHermit.</Fragment>
+      </Lede>
+    </div>
+    <Portrait class="load" />
+  </PageHead>
+
+  <div class="shell">
+    <DetailRow label="Now">
+      <p>I’m a senior software engineer based in Lagos, Nigeria. I’m co-founder and CTO of NotJustEvent and Head of Engineering at Techsense Developers, where I lead technical direction without stepping away from implementation.</p>
+    </DetailRow>
+    <DetailRow label="How I work">
+      <p>I like difficult product problems and clear engineering decisions. For more than nine years I’ve built web products, APIs, integrations and delivery infrastructure across logistics, events, commerce, care and business operations.</p>
+      <p>My work now combines hands-on engineering with architecture, technical direction, code review, mentoring, CI/CD and the practical habits that help teams ship dependable software.</p>
+    </DetailRow>
+    <DetailRow label="Architecture"><p>Turning product requirements into systems that are clear to build, scale and operate.</p></DetailRow>
+    <DetailRow label="Engineering"><p>Working across frontend applications, APIs, data, integrations, infrastructure and delivery pipelines.</p></DetailRow>
+    <DetailRow label="Leadership"><p>Setting direction, reviewing decisions, mentoring engineers and improving how teams work together.</p></DetailRow>
+    <DetailRow label="In the open">
+      <p>I build open-source tooling, including BriefProbe and Linqsy, and review developer education content as a member of LogRocket’s content advisory board.</p>
+    </DetailRow>
+    <DetailRow label="Outside work">
+      <p>Gaming, films, football and fitness. Those are the things I usually make time for when I’m away from engineering.</p>
+    </DetailRow>
+  </div>
+</BaseLayout>
+
+<style>
+  :global(.about-head) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(28px, 5vw, 80px);
+  }
+
+  @media (max-width: 900px) {
+    :global(.about-head) {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: 26px;
+    }
+
+    :global(.about-head .portrait) {
+      order: -1;
+    }
+  }
+</style>

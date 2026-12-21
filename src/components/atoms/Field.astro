@@ -1,0 +1,68 @@
+---
+/** One labelled form field. multiline makes it a text area. */
+interface Props {
+  label: string;
+  name: string;
+  type?: 'text' | 'email';
+  autocomplete?: string;
+  multiline?: boolean;
+}
+
+const { label, name, type = 'text', autocomplete, multiline = false } = Astro.props;
+const id = `field-${name}`;
+---
+
+<label class="field" for={id}>
+  <span class="field__label">{label}</span>
+  {multiline ? (
+    <textarea class="field__input field__input--area" id={id} name={name} rows="6" required />
+  ) : (
+    <input class="field__input" id={id} name={name} type={type} autocomplete={autocomplete} required />
+  )}
+</label>
+
+<style>
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .field__label {
+    font-size: var(--text-small);
+    color: var(--color-muted);
+  }
+
+  .field__input {
+    width: 100%;
+    padding: 15px 17px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-field);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: var(--text-body-large);
+    line-height: 1.45;
+    transition:
+      border-color var(--duration-quick),
+      background-color var(--duration-base);
+  }
+
+  .field__input--area {
+    min-height: 170px;
+    resize: vertical;
+  }
+
+  .field__input:hover {
+    border-color: var(--color-line);
+  }
+
+  .field__input:focus {
+    border-color: var(--color-ink);
+    outline: none;
+  }
+
+  .field.is-invalid .field__input {
+    border-color: var(--color-danger);
+  }
+</style>

@@ -1,0 +1,90 @@
+---
+/**
+ * Kene in the amber disc, the same shape as the CodeHermit mark. The photo is drawn twice:
+ * once clipped to the circle, and once for the top half only, so the hair rises above the disc
+ * while the circle trims the shoulders.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const src = '/images/v3/kene.webp';
+---
+
+<div class:list={['portrait', className]}>
+  <div class="portrait__disc"><img src={src} alt="Kenechukwu Nnakwue" width="1100" height="1196" /></div>
+  <div class="portrait__rise" aria-hidden="true"><img src={src} alt="" width="1100" height="1196" /></div>
+</div>
+
+<style>
+  .portrait {
+    --d: clamp(210px, 27vw, 372px);
+    position: relative;
+    flex: none;
+    width: var(--d);
+    height: var(--d);
+  }
+
+  .portrait::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--color-brand);
+  }
+
+  .portrait__disc {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+
+  .portrait__rise {
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    top: -30%;
+    height: 80%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .portrait img {
+    position: absolute;
+    left: calc(var(--d) * -0.06);
+    top: calc(var(--d) * -0.115);
+    width: calc(var(--d) * 1.12);
+    max-width: none;
+    height: auto;
+  }
+
+  .portrait__rise img {
+    left: calc(var(--d) * 0.04);
+    top: calc(var(--d) * 0.185);
+  }
+
+  :global(html.js) .portrait.load {
+    animation-name: pop;
+    animation-duration: 1.15s;
+    animation-delay: 180ms;
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.82) translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .portrait {
+      --d: 132px;
+    }
+  }
+</style>

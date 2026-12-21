@@ -1,0 +1,25 @@
+---
+import Button from '../../components/atoms/Button.astro';
+import Kicker from '../../components/atoms/Kicker.astro';
+import Lede from '../../components/molecules/Lede.astro';
+import PageHead from '../../components/molecules/PageHead.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { profile } from '../../data/site';
+---
+
+<BaseLayout title="Message sent" description="Your message has been sent." closing="none">
+  <PageHead class="plain-page">
+    <Kicker class="load">Message sent</Kicker>
+    <Lede as="h1" size="display" class="load">
+      Thank you.
+      <Fragment slot="soft">Your message made it through. {profile.replyTime}</Fragment>
+    </Lede>
+    <div class="load" style="margin-top: 32px"><Button href="/" arrow="forward">Return home</Button></div>
+  </PageHead>
+</BaseLayout>
+
+<style>
+  :global(.plain-page) {
+    min-height: 56vh;
+  }
+</style>

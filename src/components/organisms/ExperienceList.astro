@@ -1,0 +1,15 @@
+---
+/** Every role, most recent first. detailed adds what each role involved. */
+import ExperienceRow from '../molecules/ExperienceRow.astro';
+import { experiences } from '../../data/site';
+
+interface Props {
+  detailed?: boolean;
+}
+
+const { detailed = false } = Astro.props;
+---
+
+<ol class="experience-list">
+  {experiences.map((experience) => <ExperienceRow experience={experience} detailed={detailed} />)}
+</ol>

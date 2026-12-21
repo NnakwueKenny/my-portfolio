@@ -1,0 +1,52 @@
+---
+/** A labelled row: a short label on the left, the content on the right. Rows stack into a ruled list. */
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div class="detail reveal">
+  <h2 class="detail__label">{label}</h2>
+  <div class="detail__body"><slot /></div>
+</div>
+
+<style>
+  .detail {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+    gap: 8px var(--space-column);
+    padding: 28px 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .detail:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .detail__label {
+    font-size: 15.5px;
+    font-weight: var(--weight-medium);
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+
+  .detail__body {
+    max-width: 62ch;
+    font-size: var(--text-lead);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .detail__body :global(p + p) {
+    margin-top: 14px;
+  }
+
+  @media (max-width: 900px) {
+    .detail {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+    }
+  }
+</style>

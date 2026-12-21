@@ -1,0 +1,57 @@
+---
+/** One place CodeHermit publishes: its name, what goes there, and an arrow out. */
+import Icon from '../atoms/Icon.astro';
+
+interface Props {
+  name: string;
+  href: string;
+  note: string;
+}
+
+const { name, href, note } = Astro.props;
+---
+
+<li class="channel reveal">
+  <a class="channel__link" href={href}>
+    <b class="channel__name">{name}</b>
+    <span class="channel__note">{note}</span>
+    <Icon name="arrow-up-right" size={13} />
+  </a>
+</li>
+
+<style>
+  .channel__link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2px 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--panel-hermit-line);
+  }
+
+  .channel:last-child .channel__link {
+    border-bottom: 1px solid var(--panel-hermit-line);
+  }
+
+  .channel__name {
+    font-size: var(--text-lead);
+    font-weight: var(--weight-medium);
+    letter-spacing: -0.015em;
+  }
+
+  .channel__note {
+    grid-column: 1;
+    font-size: var(--text-small);
+    color: var(--panel-hermit-muted);
+  }
+
+  .channel__link :global(svg) {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  .channel__link:hover :global(svg) {
+    transform: translate(3px, -3px);
+  }
+</style>

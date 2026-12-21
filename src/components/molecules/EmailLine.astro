@@ -1,0 +1,47 @@
+---
+/**
+ * The email address as a link, with a button that copies it. Many readers have no mail app
+ * wired to a mailto link, so the address is always shown and always copyable.
+ */
+import Button from '../atoms/Button.astro';
+import { profile } from '../../data/site';
+
+interface Props {
+  size?: 'large' | 'small';
+  button?: 'solid' | 'line' | 'ink';
+}
+
+const { size = 'large', button = 'line' } = Astro.props;
+---
+
+<div class:list={['email-line', `email-line--${size}`]} data-email-line>
+  <a class="email-line__address" href={`mailto:${profile.email}`} data-email>{profile.email}</a>
+  <Button variant={button} data-copy-email>Copy address</Button>
+</div>
+
+<style>
+  .email-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 22px;
+  }
+
+  .email-line__address {
+    padding-bottom: 3px;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
+    font-size: clamp(20px, 3vw, 38px);
+    font-weight: var(--weight-medium);
+    letter-spacing: -0.028em;
+    overflow-wrap: anywhere;
+  }
+
+  .email-line--small {
+    gap: 14px;
+  }
+
+  .email-line--small .email-line__address {
+    background-size: 100% 1px;
+    font-size: clamp(19px, 1.7vw, 23px);
+  }
+</style>

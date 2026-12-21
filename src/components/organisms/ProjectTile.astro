@@ -1,0 +1,28 @@
+---
+/** A project in the work grid: its frame, and the caption under it. wide takes the full row. */
+import ProjectCaption from '../molecules/ProjectCaption.astro';
+import ProjectFrame from './ProjectFrame.astro';
+import type { Project } from '../../data/site';
+
+interface Props {
+  project: Project;
+  wide?: boolean;
+}
+
+const { project, wide = false } = Astro.props;
+---
+
+<article class:list={['tile', 'reveal', { 'tile--wide': wide }]}>
+  <ProjectFrame project={project} size={wide ? 'wide' : 'half'} />
+  <ProjectCaption project={project} wide={wide} />
+</article>
+
+<style>
+  .tile {
+    min-width: 0;
+  }
+
+  .tile--wide {
+    grid-column: 1 / -1;
+  }
+</style>
