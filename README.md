@@ -31,9 +31,11 @@ Then open http://localhost:4321. The contact form needs Netlify's functions, whi
 | `npm run check` | Type-checks the Astro files |
 | `npm run writing` | Reads the latest articles from DEV into `src/data/writing.json` |
 | `npm run captures` | Takes the pictures of the live project sites (see `scripts/capture.mjs`) |
+| `npm run cv` | Prints the CV from `cv/cv.html` to the PDF the site links to |
 
 ## Change something
 
 - Wording, a role, a project or a link: `src/data/site.ts`.
 - A colour, a size or a timing: `src/styles/tokens.css`.
 - A project's pictures: `npm run captures -- <key>`.
+- The CV: `cv/cv.html`, then `npm run cv`.

@@ -27,6 +27,7 @@ This is Kene Nnakwue's portfolio: an Astro site, deployed by Netlify from `main`
 - `src/layouts/BaseLayout.astro` is the frame around every page. `src/pages/` holds the pages; a page arranges organisms and molecules and adds only the layout that is its own.
 - `src/scripts/` holds the behaviour, one file per job, started from `main.ts`.
 - `public/images/v3/` holds this version's pictures. `scripts/capture.mjs` takes the pictures of the live project sites.
+- `cv/cv.html` is the CV's source; `npm run cv` prints it to `public/Kenechukwu_Nnakwue_CV_2026.pdf`. When a role, a date or a fact changes in `site.ts`, change it in the CV too, and the other way round.
 - `netlify/functions/` holds the contact form's server side. `design/prototype-v3/` is the approved design the site was built from. `legacy/` holds versions 1 and 2, kept for reference and never built.
 - `docs/PLAN.md` says what is built and what comes next, `docs/ARCHITECTURE.md` how it is built and why, and `docs/DECISIONS.md` what was decided about the design and the reasons.
 
