@@ -12,6 +12,7 @@ What is built, what is not, and what comes next. Keep it current: change it in t
 - Writing kept in step with DEV every six hours by the existing workflow.
 - A favicon at `/favicon.ico`, so a tab showing the CV no longer shows the host's icon.
 - Old `/hire` links go to Contact.
+- The CV, rebuilt from an editable source (`cv/cv.html`, printed by `npm run cv`) and brought in line with the site: senior software engineer, CodeHermit as Founder from January 2023, LogRocket part-time, Pilotly under Punch Group, and the products from the Work page.
 
 ## Known gaps
 
@@ -20,11 +21,8 @@ What is built, what is not, and what comes next. Keep it current: change it in t
 - **NotJustEvent** was captured with the "This weekend" block left out, because no events were listed that day. When events are live, remove `leaveOut` from its entry in `scripts/capture.mjs` and take it again.
 - **Pilotly** animates as it scrolls, so its pictures are single screens, not whole pages.
 - **Linqsy and BriefProbe** link to the GitHub profile. Point each at its own repository in `src/data/site.ts` once they are public.
-- **The CV** (`public/Kenechukwu_Nnakwue_CV_2026.pdf`) is unchanged from version 2. It says "Software Engineering Leader" where the site says senior software engineer, carries NotJustEvent figures the site dropped, and does not list CodeHermit or mark LogRocket part-time.
 
 ## Next
 
-1. Kene reviews version 3 on its branch, then it is merged to `main`.
-2. Revise the CV to match the site.
-3. Close the gaps above as the sites come back.
-4. A social preview image in the new look, in place of the portrait photo.
+1. Close the gaps above as the sites come back.
+2. A social preview image in the new look, in place of the portrait photo.
