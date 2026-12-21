@@ -58,6 +58,8 @@ The `js` class on `<html>` is what enables entrances: without scripts, every ele
 
 `ContactForm` posts to `/api/contact`, served by `netlify/functions/contact.mjs`, which stores the message, notifies Kene and sends the writer a confirmation. `src/scripts/contact.ts` sends it in place and reports the result; with scripts off the form posts normally and the function redirects to `/contact/success/`. The hidden `bot-field` is the spam trap the function checks.
 
+The two emails a message produces, and the reply sent from the dashboard, are built in `netlify/functions/lib/site-admin.mjs`. Mail clients cannot read the site's stylesheet, so that file keeps its own short copy of the colours (`MAIL`); change it there when a colour token changes. The emails show the mark from `public/images/v3/emblem.png`, and fall back to Helvetica or Arial where a mail client will not load the site's font.
+
 ## Earlier versions
 
 `legacy/portfolio-v1` and `legacy/portfolio-v2` hold the earlier sites. Nothing builds or reads them.
