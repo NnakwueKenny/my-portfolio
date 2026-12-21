@@ -1,24 +1,50 @@
 ---
-import ProjectRow from '../../components/molecules/ProjectRow.astro';
+import Kicker from '../../components/atoms/Kicker.astro';
+import Lede from '../../components/molecules/Lede.astro';
+import OpenSourceCard from '../../components/molecules/OpenSourceCard.astro';
+import PageHead from '../../components/molecules/PageHead.astro';
+import SectionHead from '../../components/molecules/SectionHead.astro';
+import ProjectGrid from '../../components/organisms/ProjectGrid.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { projects } from '../../data/site';
+import { openSource, projects } from '../../data/site';
 ---
 
-<BaseLayout
-  title="Selected work — Kene · CodeHermit"
-  description="Selected products and engineering work by Kenechukwu Nnakwue, Senior Software Engineer."
->
-  <section class="page-hero shell">
-    <div class="page-hero__grid">
-      <div>
-        <p class="eyebrow">Selected work</p>
-        <h1>Products I’ve helped shape and ship.</h1>
-      </div>
-      <p class="page-hero__copy">A selection of production work across architecture, frontend and backend engineering, integrations, cloud delivery, and technical leadership.</p>
+<BaseLayout title="Work" description="Nine products Kene Nnakwue built or led, each shown as the live site at desktop, tablet and phone widths.">
+  <PageHead>
+    <Kicker class="load">Work</Kicker>
+    <Lede as="h1" size="display" class="load">
+      Nine products I built or led.
+      <Fragment slot="soft">Each frame holds the live site: switch the device, and keep scrolling to move through the page.</Fragment>
+    </Lede>
+  </PageHead>
+
+  <div class="shell">
+    <ProjectGrid projects={projects} />
+  </div>
+
+  <section class="shell section">
+    <SectionHead>
+      <Lede>
+        Open source
+        <Fragment slot="soft">Tools I build in the open.</Fragment>
+      </Lede>
+    </SectionHead>
+    <div class="tools">
+      {openSource.map((tool) => <OpenSourceCard {...tool} />)}
     </div>
   </section>
-
-  <section class="work-list shell" aria-label="Projects">
-    {projects.map((project, index) => <ProjectRow project={project} index={index} />)}
-  </section>
 </BaseLayout>
+
+<style>
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-grid);
+  }
+
+  @media (max-width: 900px) {
+    .tools {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

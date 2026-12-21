@@ -64,6 +64,17 @@
   to = "/work/:splat"
   status = 301
 
+# The Hire me page was retired with version 3; old links land on Contact.
+[[redirects]]
+  from = "/hire"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/hire/*"
+  to = "/contact/"
+  status = 301
+
 [[redirects]]
   from = "/Kene_CV.pdf"
   to = "/Kenechukwu_Nnakwue_CV_2026.pdf"

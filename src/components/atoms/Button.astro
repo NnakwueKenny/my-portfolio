@@ -1,0 +1,112 @@
+---
+/**
+ * The site's button. With an href it is a link; without one it is a real button.
+ * solid: the main action, with an amber badge that carries the arrow.
+ * line: a quieter second action. ink: for use on the amber contact panel.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  href?: string;
+  variant?: 'solid' | 'line' | 'ink';
+  arrow?: 'forward' | 'down';
+  type?: 'button' | 'submit';
+  class?: string;
+  [attribute: string]: unknown;
+}
+
+const { href, variant = 'solid', arrow, type = 'button', class: className, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const attributes = href ? { href } : { type };
+---
+
+<Tag class:list={['button', `button--${variant}`, { 'button--badged': arrow }, className]} {...attributes} {...rest}>
+  <span class="button__label"><slot /></span>
+  {arrow && (
+    <span class="button__badge" aria-hidden="true">
+      <Icon name={arrow === 'down' ? 'arrow-down' : 'arrow-forward'} size={15} />
+    </span>
+  )}
+</Tag>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: var(--control-height);
+    padding: 0 20px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-ui);
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+    transition:
+      transform 0.35s var(--ease-out),
+      background-color var(--duration-quick),
+      border-color var(--duration-quick);
+  }
+
+  .button:active {
+    transform: scale(0.97);
+  }
+
+  .button--solid {
+    background: var(--color-solid);
+    color: var(--color-on-solid);
+  }
+
+  .button--badged {
+    padding-right: 7px;
+  }
+
+  .button--line {
+    border: 1px solid var(--color-line);
+    background: transparent;
+  }
+
+  .button--line:hover {
+    border-color: var(--color-ink);
+  }
+
+  .button--ink {
+    background: var(--panel-talk-button);
+    color: var(--panel-talk-on-button);
+  }
+
+  .button__badge {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--color-brand);
+    color: var(--color-on-brand);
+  }
+
+  .button:hover .button__badge :global(svg) {
+    animation: through 0.5s var(--ease-out);
+  }
+
+  @keyframes through {
+    0% {
+      transform: none;
+    }
+    45% {
+      transform: translateY(26px);
+    }
+    46% {
+      transform: translateY(-26px);
+    }
+    100% {
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button:hover .button__badge :global(svg) {
+      animation: none;
+    }
+  }
+</style>

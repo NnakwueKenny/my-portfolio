@@ -1,34 +1,24 @@
 ---
-import ActionLink from '../components/atoms/ActionLink.astro';
+import Button from '../components/atoms/Button.astro';
+import Kicker from '../components/atoms/Kicker.astro';
+import Lede from '../components/molecules/Lede.astro';
+import PageHead from '../components/molecules/PageHead.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Page not found — Kene · CodeHermit" description="The page you requested could not be found.">
-  <section class="not-found shell">
-    <p class="eyebrow">404</p>
-    <h1>This route doesn’t lead anywhere useful.</h1>
-    <p>The page may have moved, or the link may have been mistyped.</p>
-    <ActionLink href="/">Return home</ActionLink>
-  </section>
+<BaseLayout title="Page not found" description="The page you asked for could not be found." closing="none">
+  <PageHead class="plain-page">
+    <Kicker class="load">404</Kicker>
+    <Lede as="h1" size="display" class="load">
+      This page doesn’t exist.
+      <Fragment slot="soft">It may have moved, or the link may have been mistyped.</Fragment>
+    </Lede>
+    <div class="load" style="margin-top: 32px"><Button href="/" arrow="forward">Return home</Button></div>
+  </PageHead>
 </BaseLayout>
 
 <style>
-  .not-found {
-    display: grid;
-    min-height: 72svh;
-    justify-items: start;
-    align-content: center;
-    padding-block: 90px;
-  }
-
-  .not-found h1 {
-    max-width: 980px;
-    margin-bottom: 30px;
-  }
-
-  .not-found > p:not(.eyebrow) {
-    margin-bottom: 30px;
-    color: var(--muted);
-    font-size: 1.18rem;
+  :global(.plain-page) {
+    min-height: 56vh;
   }
 </style>

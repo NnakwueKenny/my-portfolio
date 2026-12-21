@@ -1,118 +1,99 @@
 ---
+/** The frame around every page: the document head, header, menu, the closing contact panel, footer and the page transition. */
+import '@fontsource-variable/hanken-grotesk';
+import '@fontsource/jetbrains-mono/700.css';
+import '../styles/base.css';
 import { ClientRouter } from 'astro:transitions';
+import ContactPanel from '../components/organisms/ContactPanel.astro';
+import PageCurtain from '../components/organisms/PageCurtain.astro';
 import SiteFooter from '../components/organisms/SiteFooter.astro';
 import SiteHeader from '../components/organisms/SiteHeader.astro';
-import { activeDesign } from '../config/design';
-import { profile, studioLinks } from '../data/site';
-import '../styles/global.css';
+import SiteMenu from '../components/organisms/SiteMenu.astro';
+import { channels, profile } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /** The contact panel above the footer: at its usual distance, close under a panel, or left out. */
+  closing?: 'spaced' | 'close' | 'none';
 }
 
 const {
-  title = `${profile.familiarName} · ${profile.brandName} — ${profile.title}`,
+  title,
   description = profile.summary,
   image = '/images/kenechukwu-nnakwue-2026.jpg',
+  closing = 'spaced',
 } = Astro.props;
 
+const pageTitle = title ? `${title} · ${profile.displayName}` : `${profile.displayName} · ${profile.title}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 const socialImage = new URL(image, Astro.site ?? Astro.url.origin);
-const personSchema = {
+const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: profile.fullName,
   alternateName: [profile.familiarName, profile.brandName],
   jobTitle: profile.title,
   url: Astro.site?.toString() ?? Astro.url.origin,
-  sameAs: [profile.github, profile.linkedin, ...studioLinks.map((link) => link.href)],
+  sameAs: [profile.github, profile.linkedin, ...channels.map((channel) => channel.href)],
 };
 ---
 
 <!doctype html>
-<html lang="en" data-design={activeDesign.id}>
+<html lang="en" data-mode="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="author" content={`${profile.fullName} (${profile.brandName})`} />
-    <meta name="theme-color" content={activeDesign.themeColor} />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImage} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/kene-codehermit-favicon.png" type="image/png" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/kene-codehermit-favicon.png" />
-    <link rel="preload" href="/fonts/fraunces-variable.ttf" as="font" type="font/ttf" crossorigin="anonymous" />
-    <link rel="preload" href="/fonts/instrument-sans-400.ttf" as="font" type="font/ttf" crossorigin="anonymous" />
-    <link rel="preload" href="/fonts/caveat-variable.ttf" as="font" type="font/ttf" crossorigin="anonymous" />
-    <title>{title}</title>
-    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <title>{pageTitle}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('kn-mode') === 'dark') document.documentElement.dataset.mode = 'dark';
+      } catch (error) {}
+    </script>
     <ClientRouter />
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader />
-    <main id="main-content">
+    <SiteMenu />
+    <main id="main">
       <slot />
     </main>
+    {closing !== 'none' && (
+      <div class:list={['closing', 'shell', `closing--${closing}`]}>
+        <ContactPanel />
+      </div>
+    )}
     <SiteFooter />
-
+    <PageCurtain />
     <script>
-      const initialisePage = () => {
-        if (!window.location.hash) {
-          requestAnimationFrame(() => window.scrollTo(0, 0));
-        }
-
-        const header = document.querySelector<HTMLElement>('[data-site-header]');
-        const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
-        const nav = document.querySelector<HTMLElement>('[data-site-nav]');
-
-        const closeMenu = () => {
-          menuButton?.setAttribute('aria-expanded', 'false');
-          menuButton?.setAttribute('aria-label', 'Open navigation');
-          nav?.classList.remove('is-open');
-          document.body.classList.remove('menu-open');
-        };
-
-        menuButton?.addEventListener('click', () => {
-          const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
-          menuButton.setAttribute('aria-expanded', String(!isOpen));
-          menuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
-          nav?.classList.toggle('is-open', !isOpen);
-          document.body.classList.toggle('menu-open', !isOpen);
-        });
-
-        nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
-
-        const updateHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 12);
-        updateHeader();
-        window.addEventListener('scroll', updateHeader, { passive: true });
-
-        const revealItems = document.querySelectorAll<HTMLElement>('[data-reveal]');
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          revealItems.forEach((item) => item.classList.add('is-visible'));
-        } else {
-          const observer = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
-              });
-            },
-            { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
-          );
-          revealItems.forEach((item) => observer.observe(item));
-        }
-      };
-
-      document.addEventListener('astro:page-load', initialisePage);
+      import '../scripts/main.ts';
     </script>
   </body>
 </html>
+
+<style>
+  .closing--spaced {
+    padding-top: clamp(64px, 8vw, 120px);
+  }
+
+  .closing--close {
+    padding-top: var(--space-grid);
+  }
+</style>

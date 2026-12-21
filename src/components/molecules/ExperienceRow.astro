@@ -1,27 +1,103 @@
 ---
+/** One role: the company's mark, the title, where, and when. detailed adds what the role involved. */
+import Emblem from '../atoms/Emblem.astro';
 import type { Experience } from '../../data/site';
 
 interface Props {
   experience: Experience;
-  index?: number;
+  detailed?: boolean;
 }
 
-const { experience, index = 0 } = Astro.props;
+const { experience, detailed = false } = Astro.props;
+const { logo, role, company, mode, period, summary } = experience;
 ---
 
-<article class="experience-row" data-reveal style={`--reveal-delay: ${Math.min(index * 70, 280)}ms`}>
-  <div class="experience-row__period">
-    <span>{experience.period}</span>
-    <span>{experience.mode}</span>
+<li class:list={['experience', 'reveal', { 'experience--detailed': detailed }]}>
+  {logo === 'emblem' ? (
+    <Emblem size={46} />
+  ) : logo ? (
+    <img class="experience__logo" src={`/images/v3/logo-${logo}.jpg`} alt="" width="46" height="46" loading="lazy" />
+  ) : (
+    <span class="experience__logo experience__logo--none" aria-hidden="true" />
+  )}
+  <div class="experience__body">
+    <b class="experience__role">{role}</b>
+    <span class="experience__where">{company}{mode && `, ${mode}`}</span>
+    {detailed && <p class="experience__summary">{summary}</p>}
   </div>
-  <div class="experience-row__main">
-    <div class="experience-row__heading">
-      {experience.logo && <img src={experience.logo} alt="" width="44" height="44" loading="lazy" />}
-      <div>
-        <h3>{experience.title}</h3>
-        <p>{experience.company}{experience.current && <span class="current-label">Current</span>}</p>
-      </div>
-    </div>
-    <p class="experience-row__summary">{experience.summary}</p>
-  </div>
-</article>
+  <time class="experience__period">{period}</time>
+</li>
+
+<style>
+  .experience {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 16px;
+    padding: 18px 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .experience:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .experience--detailed {
+    align-items: start;
+    padding: 26px 0;
+  }
+
+  .experience__logo {
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-logo);
+    background: #ffffff;
+    object-fit: cover;
+  }
+
+  .experience__logo--none {
+    display: block;
+    background: var(--color-surface);
+  }
+
+  .experience__role {
+    display: block;
+    font-size: var(--text-body-large);
+    font-weight: var(--weight-medium);
+    letter-spacing: -0.012em;
+  }
+
+  .experience__where {
+    font-size: var(--text-ui);
+    color: var(--color-muted);
+  }
+
+  .experience__summary {
+    max-width: 62ch;
+    margin-top: 10px;
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+  }
+
+  .experience__period {
+    font-size: var(--text-small);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--color-muted);
+  }
+
+  .experience--detailed .experience__period {
+    padding-top: 3px;
+  }
+
+  @media (max-width: 560px) {
+    .experience {
+      grid-template-columns: 46px minmax(0, 1fr);
+    }
+
+    .experience__period {
+      grid-column: 2;
+    }
+  }
+</style>

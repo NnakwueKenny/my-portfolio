@@ -1,24 +1,44 @@
 ---
-import { profile, studioLinks } from '../../data/site';
+/** The last line of every page: the year and name, the pages, and the two professional profiles. */
+import { navigation, profile } from '../../data/site';
 
 const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer">
-  <div class="shell">
-    <div class="site-footer__cta" data-reveal>
-      <p class="section-label">Get in touch</p>
-      <h2>Need an experienced engineer or technical lead?</h2>
-      <a class="action-link action-link--primary" href="/contact">Contact Kene</a>
-    </div>
-
-    <div class="site-footer__bottom">
-      <p>© {year} {profile.fullName} · {profile.brandName}</p>
-      <nav aria-label="Social links">
-        <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
-        <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-        {studioLinks.map((link) => <a href={link.href} target="_blank" rel="noreferrer">{link.name}</a>)}
-      </nav>
-    </div>
-  </div>
+<footer class="footer shell">
+  <span>© {year} {profile.fullName}</span>
+  <span class="footer__links">
+    {navigation.slice(0, 4).map((item) => <a href={item.href}>{item.label}</a>)}
+    <a href={profile.github}>GitHub</a>
+    <a href={profile.linkedin}>LinkedIn</a>
+    <a href="/privacy/">Privacy</a>
+  </span>
 </footer>
+
+<style>
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 32px;
+    padding-top: 30px;
+    padding-bottom: 44px;
+    font-size: var(--text-small);
+    color: var(--color-muted);
+  }
+
+  .footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+  }
+
+  .footer__links a {
+    padding: 4px 0;
+    transition: color 0.2s;
+  }
+
+  .footer__links a:hover {
+    color: var(--color-ink);
+  }
+</style>

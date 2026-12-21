@@ -1,0 +1,34 @@
+---
+/** A list of plain statements, each marked with an amber dot. */
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="marks">
+  {items.map((item) => <li class="marks__item">{item}</li>)}
+</ul>
+
+<style>
+  .marks__item {
+    position: relative;
+    padding: 0 0 12px 26px;
+  }
+
+  .marks__item:last-child {
+    padding-bottom: 0;
+  }
+
+  .marks__item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.58em;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-brand);
+  }
+</style>

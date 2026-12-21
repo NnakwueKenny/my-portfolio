@@ -1,0 +1,19 @@
+---
+/** The heading row of a section: the heading on the left, and an optional link on the right. */
+---
+
+<div class="section-head reveal">
+  <slot />
+  <slot name="aside" />
+</div>
+
+<style>
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 48px;
+    margin-bottom: clamp(24px, 3vw, 40px);
+  }
+</style>

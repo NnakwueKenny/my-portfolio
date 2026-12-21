@@ -1,0 +1,86 @@
+---
+/** The words under a project frame: its name and role, what it is and what Kene did, and the way into the case study. */
+import ArrowLink from '../atoms/ArrowLink.astro';
+import Separator from '../atoms/Separator.astro';
+import type { Project } from '../../data/site';
+
+interface Props {
+  project: Project;
+  wide?: boolean;
+}
+
+const { project, wide = false } = Astro.props;
+const href = `/work/${project.slug}/`;
+---
+
+<div class:list={['caption', { 'caption--wide': wide }]}>
+  <div class="caption__name">
+    <h3><a href={href}>{project.title}</a></h3>
+    <p>{project.role} <Separator /> {project.period}</p>
+  </div>
+  <p class="caption__summary">{project.summary}</p>
+  <div class="caption__more">
+    <p>{project.stack}</p>
+    <ArrowLink href={href}>Read the case study</ArrowLink>
+  </div>
+</div>
+
+<style>
+  .caption {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px clamp(24px, 4vw, 56px);
+    padding: 20px 4px 0;
+  }
+
+  .caption--wide {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr) minmax(0, 1fr);
+  }
+
+  .caption__name h3 {
+    font-size: var(--text-heading);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .caption__name h3 a {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size var(--duration-base) var(--ease-out);
+  }
+
+  .caption__name h3 a:hover {
+    background-size: 100% 1px;
+  }
+
+  .caption__name p {
+    margin-top: 3px;
+    font-size: var(--text-small);
+    color: var(--color-muted);
+  }
+
+  .caption__summary {
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    text-wrap: pretty;
+  }
+
+  .caption__more {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    font-size: var(--text-small);
+    line-height: 1.55;
+    color: var(--color-muted);
+  }
+
+  .caption__more :global(a) {
+    color: var(--color-ink);
+  }
+
+  @media (max-width: 900px) {
+    .caption--wide {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

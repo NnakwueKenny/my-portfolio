@@ -1,0 +1,53 @@
+---
+/** The CodeHermit signature: the emblem beside the wordmark with its blinking cursor. */
+import Emblem from '../atoms/Emblem.astro';
+---
+
+<div class="hermit-mark">
+  <span class="hermit-mark__ring"><Emblem size={56} /></span>
+  <span class="hermit-mark__word">codehermit<i aria-hidden="true"></i></span>
+</div>
+
+<style>
+  .hermit-mark {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .hermit-mark__ring {
+    display: inline-flex;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--color-night);
+  }
+
+  .hermit-mark__word {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .hermit-mark__word i {
+    width: 0.5em;
+    height: 1.05em;
+    margin-left: 0.14em;
+    border-radius: 2px;
+    background: var(--panel-hermit-accent);
+    animation: blink 1.15s steps(1) infinite;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hermit-mark__word i {
+      animation: none;
+    }
+  }
+</style>

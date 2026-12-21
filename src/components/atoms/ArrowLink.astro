@@ -1,0 +1,57 @@
+---
+/** A link that leads somewhere: a label with a small arrow that moves on hover. back points left and sits quieter. */
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  direction?: 'forward' | 'back' | 'out';
+  class?: string;
+}
+
+const { href, direction = 'forward', class: className } = Astro.props;
+---
+
+<a class:list={['arrow-link', `arrow-link--${direction}`, className]} href={href}>
+  {direction === 'back' && <Icon name="arrow-left" />}
+  <span><slot /></span>
+  {direction === 'forward' && <Icon name="arrow-right" />}
+  {direction === 'out' && <Icon name="arrow-up-right" />}
+</a>
+
+<style>
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: var(--tap);
+    font-size: var(--text-ui);
+    font-weight: var(--weight-medium);
+  }
+
+  .arrow-link :global(svg) {
+    transition: transform 0.4s var(--ease-out);
+  }
+
+  .arrow-link--forward:hover :global(svg) {
+    transform: translateX(4px);
+  }
+
+  .arrow-link--out:hover :global(svg) {
+    transform: translate(2px, -2px);
+  }
+
+  .arrow-link--back {
+    font-size: var(--text-small);
+    font-weight: var(--weight-regular);
+    color: var(--color-muted);
+    transition: color var(--duration-quick);
+  }
+
+  .arrow-link--back:hover {
+    color: var(--color-ink);
+  }
+
+  .arrow-link--back:hover :global(svg) {
+    transform: translateX(-4px);
+  }
+</style>

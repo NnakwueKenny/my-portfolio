@@ -1,0 +1,49 @@
+---
+/**
+ * A two-tone heading: the opening words in full ink, the rest in the quieter tone.
+ * Put the opening in the default slot and the rest in the "soft" slot.
+ */
+interface Props {
+  as?: 'h1' | 'h2';
+  size?: 'display' | 'title' | 'callout';
+  class?: string;
+}
+
+const { as: Tag = 'h2', size = 'title', class: className } = Astro.props;
+---
+
+<Tag class:list={['lede', `lede--${size}`, className]}>
+  <slot />{Astro.slots.has('soft') && <Fragment>{' '}<span class="lede__soft"><slot name="soft" /></span></Fragment>}
+</Tag>
+
+<style>
+  .lede {
+    font-weight: var(--weight-medium);
+    text-wrap: pretty;
+  }
+
+  .lede--display {
+    max-width: 16.6em;
+    font-size: var(--text-display);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .lede--title {
+    font-size: var(--text-title);
+    line-height: 1.08;
+    letter-spacing: var(--tracking-title);
+    text-wrap: balance;
+  }
+
+  .lede--callout {
+    max-width: 15em;
+    font-size: var(--text-callout);
+    line-height: 1.05;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .lede__soft {
+    color: var(--lede-soft, var(--color-soft));
+  }
+</style>
