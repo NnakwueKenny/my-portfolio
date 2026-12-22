@@ -48,6 +48,8 @@ Pictures are used, not live embeds, because the sites forbid being framed, an em
 
 Astro's `ClientRouter` fetches the next page and swaps it in without a full reload. `PageCurtain` is kept across the swap; `src/scripts/transition.ts` raises it over the old page while the next one loads and carries it away once the new page is in place. Astro's own cross-fade is turned off in `base.css`.
 
+The sheet must never be left over a page. It rises only for a move to another page of the site, not for a file such as the CV; it comes down if the move fails or has not finished after eight seconds; and it is cleared when the browser leaves the page or brings it back from history. The CV opens in a new tab, so reading it never takes the reader off the page they were on.
+
 Because the router does not reload the page, every script that binds to elements runs again on `astro:page-load` (see `main.ts`), and listeners on `window` are added once. The router also replaces the attributes on `<html>`, so `main.ts` puts the mode and the `js` class back on `astro:after-swap`, before the new page paints.
 
 ## Motion that can be done without
