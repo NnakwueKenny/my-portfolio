@@ -23,7 +23,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
     </nav>
     <div class="header__end">
       <ThemeToggle />
-      <Button class="header__cv" href={profile.resume} arrow="down">Download CV</Button>
+      <Button class="header__cv" href={profile.resume} arrow="down" target="_blank" rel="noopener">Download CV</Button>
       <MenuToggle />
     </div>
   </div>

@@ -2,12 +2,12 @@
 /** The full-screen menu on small screens, opened by the menu button in the header. */
 import { navigation, profile } from '../../data/site';
 
-const links = [{ label: 'Home', href: '/' }, ...navigation, { label: 'Download CV', href: profile.resume }];
+const links = [{ label: 'Home', href: '/' }, ...navigation, { label: 'Download CV', href: profile.resume, file: true }];
 ---
 
 <div class="menu" id="site-menu" data-menu hidden>
   <nav class="menu__nav" aria-label="Menu">
-    {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    {links.map((link) => <a href={link.href} target={'file' in link ? '_blank' : undefined} rel={'file' in link ? 'noopener' : undefined}>{link.label}</a>)}
   </nav>
 </div>
 
