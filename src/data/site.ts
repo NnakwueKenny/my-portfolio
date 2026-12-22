@@ -631,13 +631,13 @@ export const education = [
 export const openSource = [
   {
     name: 'Linqsy',
-    href: profile.github,
+    href: 'https://github.com/NnakwueKenny/linqsy',
     line: 'File sharing over your local network. Start it from the command line, and nearby devices join in a browser with a QR code or a link.',
     stack: 'TypeScript, Node.js, Fastify, WebSockets, React. Published on npm.',
   },
   {
     name: 'BriefProbe',
-    href: profile.github,
+    href: 'https://github.com/NnakwueKenny/briefprobe',
     line: 'Research tooling that finds contradictions, missing decisions and already-settled decisions in a software brief, and checks its claims against the codebase.',
     stack: 'Python, LLM evaluation, agent-based code search.',
   },
