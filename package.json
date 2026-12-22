@@ -15,9 +15,11 @@
     "astro": "astro",
     "writing": "node scripts/devto.mjs",
     "captures": "node scripts/capture.mjs",
-    "cv": "node scripts/cv.mjs"
+    "cv": "node scripts/cv.mjs",
+    "share-card": "node scripts/share-card.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/hanken-grotesk": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.3.1",
     "@netlify/neon": "^0.1.2",
