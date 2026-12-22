@@ -31,6 +31,7 @@ This is Kene Nnakwue's portfolio: an Astro site, deployed by Netlify from `main`
 - `src/pages/vault/` is the Vault, Kene's private inbox at `/vault`. It is not linked from anywhere, and it must stay that way.
 - `netlify/functions/` holds the server side of the contact form and the Vault. `design/prototype-v3/` is the approved design the site was built from. `legacy/` holds versions 1 and 2, kept for reference and never built.
 - `docs/PLAN.md` says what is built and what comes next, `docs/ARCHITECTURE.md` how it is built and why, and `docs/DECISIONS.md` what was decided about the design and the reasons.
+- `docs/PLAN.md` has a list headed "Waiting on Kene": things he asked to be reminded of. Read it when a session starts and tell him what is on it before anything else.
 
 ## Rules for components
 
