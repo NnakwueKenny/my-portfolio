@@ -1,0 +1,44 @@
+---
+/** The decisions behind a product: what each rule is, and the reason for it. */
+interface Props {
+  items: { title: string; text: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="decisions">
+  {
+    items.map((item) => (
+      <div class="decisions__item">
+        <dt class="decisions__title">{item.title}</dt>
+        <dd class="decisions__text">{item.text}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .decisions {
+    margin: 0;
+  }
+
+  .decisions__item {
+    padding-bottom: 22px;
+  }
+
+  .decisions__item:last-child {
+    padding-bottom: 0;
+  }
+
+  .decisions__title {
+    font-weight: var(--weight-medium);
+  }
+
+  .decisions__text {
+    margin: 4px 0 0;
+    font-size: var(--text-body-large);
+    line-height: 1.55;
+    color: var(--color-muted);
+  }
+</style>
