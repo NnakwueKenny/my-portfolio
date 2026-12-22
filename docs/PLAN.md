@@ -4,7 +4,7 @@ What is built, what is not, and what comes next. Keep it current: change it in t
 
 ## Built in version 3
 
-- Home, Work, a case study for each of the nine projects, Experience, Writing, About, Contact, the message-sent page, Privacy and a not-found page.
+- Home, Work, a case study for each project, Experience, Writing, About, Contact, the message-sent page, Privacy and a not-found page.
 - Light and dark, with light first and the choice remembered on the reader's device.
 - Project frames: each project's live site at desktop, tablet and phone width, switched by the buttons on the frame, with the page moving inside the frame as the reader scrolls past.
 - The move between pages: a sheet of the brand amber passes over while the page changes.
@@ -23,6 +23,7 @@ What is built, what is not, and what comes next. Keep it current: change it in t
 - **NaijaGrocer** has one desktop picture, an earlier screenshot, because naijagrocer.com stopped answering (its certificate appears to have lapsed). When the site is back, add it to `scripts/capture.mjs` and give it all three widths in `src/data/site.ts`.
 - **Yoris Africa** has no phone picture: the phone view returned a 502 when captured. Try again and add `phone` to its devices.
 - **NotJustEvent** was captured with the "This weekend" block left out, because no events were listed that day. When events are live, remove `leaveOut` from its entry in `scripts/capture.mjs` and take it again.
+- **True Believer Strategy** links to its Netlify address, because truebelievercc.org did not answer when it was added (no certificate). Change `url` in `src/data/site.ts` once the domain works. Its pictures are taken with animation left on (`motion: true` in `scripts/capture.mjs`): with reduced motion the site draws no content.
 - **Linqsy and BriefProbe** link to the GitHub profile. Point each at its own repository in `src/data/site.ts` once they are public.
 
 ## Waiting on Kene

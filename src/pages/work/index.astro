@@ -6,14 +6,16 @@ import PageHead from '../../components/molecules/PageHead.astro';
 import SectionHead from '../../components/molecules/SectionHead.astro';
 import ProjectGrid from '../../components/organisms/ProjectGrid.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { openSource, projects } from '../../data/site';
+import { openSource, projectCount, projects } from '../../data/site';
+
+const counted = projectCount.charAt(0).toUpperCase() + projectCount.slice(1);
 ---
 
-<BaseLayout title="Work" description="Nine products Kene Nnakwue built or led, each shown as the live site at desktop, tablet and phone widths.">
+<BaseLayout title="Work" description={`${counted} products Kene Nnakwue built or led, each shown as the live site at desktop, tablet and phone widths.`}>
   <PageHead>
     <Kicker class="load">Work</Kicker>
     <Lede as="h1" size="display" class="load">
-      Nine products I built or led.
+      {counted} products I built or led.
       <Fragment slot="soft">Each frame holds the live site: switch the device, and keep scrolling to move through the page.</Fragment>
     </Lede>
   </PageHead>

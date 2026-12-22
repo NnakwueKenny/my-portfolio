@@ -21,6 +21,7 @@ const out = process.env.CAPTURE_OUT || fileURLToPath(new URL('../public/images/v
  * key      the file name the frames ask for (capture.key in src/data/site.ts)
  * devices  the widths to take
  * leaveOut the heading of a section to leave out (for a block that is empty on the day)
+ * motion   for a site that only draws its content by animating it in: leave animation on
  * screens  for a site that animates as it scrolls, so has no one tall page to take: how far down
  *          the page to be for each screen, as a share of its height. The screens are joined, one
  *          under the other, into a picture as tall as the others.
@@ -34,6 +35,7 @@ const sites = [
   { key: 'skybod', url: 'https://skybodcarepass.com', devices: ['desktop', 'tablet', 'phone'] },
   { key: 'credway', url: 'https://credway.com.ng', devices: ['desktop', 'tablet', 'phone'] },
   { key: 'yoris', url: 'https://yoris.africa', devices: ['desktop', 'tablet'] },
+  { key: 'truebeliever', url: 'https://truebelieverstrategy.netlify.app', devices: ['desktop', 'tablet', 'phone'], motion: true },
   // naijagrocer.com has not answered since December 2026; its picture is the earlier screenshot.
 ];
 
@@ -52,7 +54,7 @@ async function take(browser, site, device) {
   const context = await browser.newContext({
     viewport: { width: shape.width, height: shape.height },
     deviceScaleFactor: shape.scale,
-    reducedMotion: 'reduce',
+    reducedMotion: site.motion ? 'no-preference' : 'reduce',
     isMobile: shape.mobile,
     hasTouch: shape.mobile,
     userAgent: shape.agent,

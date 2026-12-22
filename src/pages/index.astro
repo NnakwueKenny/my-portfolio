@@ -12,7 +12,7 @@ import ExperienceList from '../components/organisms/ExperienceList.astro';
 import HermitPanel from '../components/organisms/HermitPanel.astro';
 import ProjectGrid from '../components/organisms/ProjectGrid.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { profile, projects } from '../data/site';
+import { profile, projectCount, projects } from '../data/site';
 
 const featured = projects.filter((project) => project.featured);
 ---
@@ -50,13 +50,13 @@ const featured = projects.filter((project) => project.featured);
     <SectionHead>
       <Lede>
         Selected work
-        <Fragment slot="soft">Three of {projects.length === 9 ? 'nine' : projects.length} products I built or led.</Fragment>
+        <Fragment slot="soft">Three of {projectCount} products I built or led.</Fragment>
       </Lede>
       <ArrowLink slot="aside" href="/work/">All work</ArrowLink>
     </SectionHead>
     <ProjectGrid projects={featured} />
     <div class="more reveal">
-      <Button href="/work/" arrow="forward">See all nine projects</Button>
+      <Button href="/work/" arrow="forward">See all {projectCount} projects</Button>
     </div>
   </section>
 
