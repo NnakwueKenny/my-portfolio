@@ -32,6 +32,7 @@ Then open http://localhost:4321. The contact form needs Netlify's functions, whi
 | `npm run writing` | Reads the latest articles from DEV into `src/data/writing.json` |
 | `npm run captures` | Takes the pictures of the live project sites (see `scripts/capture.mjs`) |
 | `npm run cv` | Prints the CV from `cv/cv.html` to the PDF the site links to |
+| `npm run share-card` | Draws the picture shown when the site's link is pasted somewhere |
 
 ## Change something
 
