@@ -24,7 +24,6 @@ What is built, what is not, and what comes next. Keep it current: change it in t
 - **Yoris Africa** has no phone picture: the phone view returned a 502 when captured. Try again and add `phone` to its devices.
 - **NotJustEvent** was captured with the "This weekend" block left out, because no events were listed that day. When events are live, remove `leaveOut` from its entry in `scripts/capture.mjs` and take it again.
 - **True Believer Strategy** links to its Netlify address, because truebelievercc.org did not answer when it was added (no certificate). Change `url` in `src/data/site.ts` once the domain works. Its pictures are taken with animation left on (`motion: true` in `scripts/capture.mjs`): with reduced motion the site draws no content.
-- **Linqsy and BriefProbe** link to the GitHub profile. Point each at its own repository in `src/data/site.ts` once they are public.
 
 ## Waiting on Kene
 
@@ -32,7 +31,6 @@ Raise these with Kene at the start of the next session on the site. He asked to 
 
 - **A quote from someone he has worked with.** The site has no one else's voice: no co-founder, client or engineer he led. One or two short quotes, with the person's name and role, would go on the home page or beside the project they are about. He has not decided whether to ask anyone; ask him, and drop this if the answer is no.
 - **NotJustEvent's pictures.** The live site listed no events when it was captured. Once he has added events and jobs, take the pictures again (see the gap above).
-- **Linqsy and BriefProbe.** He has not given their repository addresses.
 - **Netlify's pull-request previews** were failing within a second in December 2026 while the live site deployed normally. The reason is in Netlify's deploy log, which only he can open.
 
 ## Next
