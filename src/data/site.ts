@@ -59,7 +59,7 @@ export const projects: Project[] = [
     "line": "An all-in-one event management and ticketing platform.",
     "summary": "An event and ticketing platform with more than 10,000 active users. I designed and built all of it: the mobile app, the web app, the backend and the infrastructure on Azure. I lead the five engineers who carry it forward.",
     "stack": "Next.js, Node.js, TypeScript, MongoDB, Azure, Docker. Payments with Stripe and Paystack.",
-    "overview": "NotJustEvent gives organisers one place to create events, sell and validate tickets, manage promotions and follow payment activity. Attendees discover events and buy tickets on the web or in the mobile app, through a purchase journey they can depend on.",
+    "overview": "NotJustEvent gives organisers one place to create events, sell and check tickets, run promotions and follow their payments. People find events and buy tickets on the web or in the mobile app.",
     "part": "I am a co-founder of NotJustEvent and its chief technology officer. I designed and built the entire product: the mobile app, the web app, the backend services and the infrastructure behind them, and I now lead the engineering team that carries it forward. That covers event creation and ticketing, Stripe and Paystack payments, promo codes, API design, code review and every technical decision behind a product used by more than 10,000 active users.",
     "points": [
       "Co-founded the company and lead its technology as CTO.",
@@ -138,15 +138,15 @@ export const projects: Project[] = [
     "period": "2025",
     "role": "Engineering lead and systems architect",
     "url": "https://entrecore.com",
-    "line": "Organised intelligence for business leaders.",
-    "summary": "Turns a company’s scattered information into structured, decision-ready intelligence. I set the technical direction across the interface, the services, the data processing and the PostgreSQL layer, and shaped how it ships in containers on Azure.",
+    "line": "Turns a company’s messy data into answers it can trust.",
+    "summary": "Entrecore reads a company’s documents, connects its systems and cleans its records, so its people and its AI tools work from data they can trust. I set the technical direction across the interface, the services, the data processing and the PostgreSQL layer, and decided how it ships: in containers, on Azure.",
     "stack": "Next.js, Node.js, Python, PostgreSQL, Azure, Docker.",
-    "overview": "Entrecore helps leadership teams turn fragmented business information into structured, decision-ready intelligence. Rather than leaving important context scattered across tools and documents, the platform creates a clearer system for organising knowledge and bringing relevant information into view.",
-    "part": "As engineering lead and systems architect, I defined the technical direction across the product interface, application services, data-processing work and relational data layer. I also shaped the containerised delivery approach used to run the platform in Microsoft Azure environments.",
+    "overview": "Entrecore reads a company’s documents, connects its systems and cleans its records, so that its people and its AI tools work from data they can trust. It runs inside the company’s own environment, and anything it is not sure about goes to a person.",
+    "part": "As engineering lead and systems architect, I set the technical direction for the interface, the application services, the data processing and the relational data layer. I also decided how it is packaged and run: in containers, on Microsoft Azure.",
     "points": [
-      "Defined clear boundaries between the product interface, the APIs and the data-processing services.",
-      "Designed the PostgreSQL-backed foundation for structured business information.",
-      "Established Docker-based delivery for services running in Microsoft Azure."
+      "Split the system into three parts with clear edges: the interface, the APIs and the data processing.",
+      "Designed the PostgreSQL data layer the structured information lives in.",
+      "Set up Docker-based delivery for the services running on Microsoft Azure."
     ],
     "tags": [
       "Next.js",
@@ -180,12 +180,12 @@ export const projects: Project[] = [
     "line": "Prepaid cooking gas for Nigerian households and verified partner stations.",
     "summary": "Prepaid cooking gas for Nigerian households: pay for a refill ahead of time, then redeem it at a verified partner station. I shaped the product rules and built the system, from the customer and station apps to the admin, the payments and the ledger every transaction is recorded in.",
     "stack": "React Native, Expo, Next.js, FastAPI, PostgreSQL, Redis, Celery, Docker, Paystack.",
-    "overview": "FlamePay is a mobile-first LPG prepayment and redemption platform. Station Lock lets a customer buy a fixed gas quantity at one chosen station for a clear 10-day window, while Flexible Naira keeps the value in naira until the customer picks an available station at redemption. Customer, station and administrative products share one traceable operational system.",
-    "part": "I shaped FlamePay from product rules and interaction design through system architecture and implementation. The work spans React Native and Expo applications for customers and station teams, Next.js public and administrative surfaces, FastAPI services, a PostgreSQL source-of-truth ledger, Celery and Redis background processing, Paystack payment flows and a containerised deployment foundation.",
+    "overview": "FlamePay lets a household pay for cooking gas ahead of time and collect it later. Station Lock buys a fixed quantity at one chosen station, held for 10 days. Flexible Naira keeps the value in naira until the customer picks a station when collecting. The customer app, the station app and the admin run on one system, where every payment and every redemption can be traced.",
+    "part": "I shaped FlamePay from the product rules and the screens through to the architecture and the code. That means React Native and Expo apps for customers and station staff, a Next.js public site and admin, FastAPI services, a PostgreSQL ledger that is the single source of truth, Celery and Redis for background work, Paystack payments, and Docker for deployment.",
     "points": [
       "Built the customer and station journeys for sign-in, Station Lock, Flexible Naira, vouchers, partial redemption and transaction records.",
-      "Designed traceable payment, ledger, settlement, notification and administrative workflows, with idempotent value-changing operations.",
-      "Delivered the public website on Netlify and a Docker-based deployment foundation for the API, worker, scheduler, PostgreSQL and Redis."
+      "Designed the payment, ledger, settlement and notification flows so each one can be traced, and made every operation that moves value safe to repeat.",
+      "Put the public website on Netlify, and packaged the API, the worker, the scheduler, PostgreSQL and Redis with Docker for deployment."
     ],
     "tags": [
       "React Native",
@@ -222,14 +222,14 @@ export const projects: Project[] = [
     "period": "2025",
     "role": "Engineering lead",
     "url": "https://yachtcrewcenter.com",
-    "line": "Maritime crew management, recruitment and compliance.",
-    "summary": "Crew discovery, recruitment, certification records and maritime compliance in one product. I led delivery across the responsive product and the services behind recruitment and compliance.",
+    "line": "One platform for yacht crew, vessels, owners and marine businesses.",
+    "summary": "A platform that connects yacht crew, vessels, owners and marine businesses: finding crew, hiring, certification records and compliance in one place. I led the engineering across the product and the services behind recruitment and compliance.",
     "stack": "Next.js, Node.js, Python, PostgreSQL, Azure.",
-    "overview": "Yacht Crew Center combines crew discovery, recruitment information, certification records and maritime compliance in a mobile-ready product. It gives crew members and the teams hiring them a shared place to manage the information that decides whether someone is ready for a role.",
-    "part": "I led the engineering delivery across the responsive product experience and the services supporting recruitment and compliance. The work focused on keeping detailed crew and certification information usable, maintaining clear workflow states, and establishing a platform structure that could grow with new operational requirements.",
+    "overview": "Yacht Crew Center connects yacht crew, vessels, owners and marine businesses. Crew keep a verified profile and their certification records there, and the people hiring them can see whether someone is ready for a role, on a phone as easily as at a desk.",
+    "part": "I led the engineering across the responsive product and the services behind recruitment and compliance, and guided the decisions on the frontend, the services and the PostgreSQL data layer.",
     "points": [
-      "Connected crew discovery and recruitment workflows in one responsive experience.",
-      "Structured certification records and maritime compliance information for practical review.",
+      "Joined finding crew and hiring them into one flow that works on any screen.",
+      "Organised certification and compliance records so a reviewer can check them quickly.",
       "Guided implementation decisions across the frontend, the services and the PostgreSQL data layer."
     ],
     "tags": [
@@ -261,14 +261,14 @@ export const projects: Project[] = [
     "role": "Product architecture and full-stack engineering",
     "url": "https://skybodcarepass.com",
     "line": "Compliance and jobs marketplace for the UK care industry.",
-    "summary": "Job discovery and workforce compliance in one product for the UK care industry. I led the product architecture and the full-stack build, from carer profiles and verification states to the provider side.",
+    "summary": "A jobs and compliance marketplace for UK care. Carers submit their documents once and get verified; care providers post shifts and hire from people already cleared. I led the product architecture and built it end to end.",
     "stack": "Next.js, NestJS, TypeScript, MongoDB, Docker.",
-    "overview": "Skybod CarePass brings job discovery and workforce compliance into one product for the UK care industry. Care professionals keep the information that shows they are ready for work, while providers find suitable people and review the records behind a hiring decision.",
-    "part": "I led the product architecture and full-stack implementation, turning separate job and compliance requirements into a coherent set of user journeys. The work covered the web experience, service boundaries, document and verification states, data modelling and a containerised development and delivery workflow.",
+    "overview": "Skybod CarePass puts finding care work, and proving you are cleared to do it, in one product. Carers submit their documents once, get verified, and can then take shifts without repeating the paperwork. Care providers post shifts, see who applies, and hire from carers whose compliance has already been checked.",
+    "part": "I led the product architecture and built it end to end: the web app, the services, the states a document and a verification move through, the data model, and Docker for development and delivery.",
     "points": [
-      "Structured carer profiles, compliance records and verification states around real product workflows.",
-      "Connected provider discovery and care-professional job journeys in one platform.",
-      "Built the frontend and backend foundations and containerised the services with Docker."
+      "Modelled carer profiles, compliance records and each step of verification.",
+      "Built both sides: providers finding carers, and carers finding work.",
+      "Built the frontend and the backend, and packaged the services with Docker."
     ],
     "tags": [
       "Next.js",
@@ -299,14 +299,14 @@ export const projects: Project[] = [
     "role": "Product engineering and technical delivery",
     "url": "https://naijagrocer.com",
     "line": "Food packs on subscription and grocery delivery across Nigeria.",
-    "summary": "Recurring household food shopping as a service: curated food packs, subscriptions, wallet instalments and scheduled delivery. I built the product experience and connected payments, stock and delivery behind it.",
+    "summary": "Food packs and groceries delivered across Nigeria, with subscriptions and payment in instalments. I built the product, and connected payments, stock and delivery behind it.",
     "stack": "Next.js, NestJS, TypeScript, PostgreSQL, Paystack.",
-    "overview": "NaijaGrocer turns recurring household food shopping into a more manageable digital service. Customers choose curated food packs, subscribe to repeat orders, spread payments through wallet instalments and arrange delivery without losing sight of the order or the payment.",
-    "part": "I worked across product engineering and technical delivery, translating a multi-part commercial model into clear customer and operational flows. The implementation connects subscriptions, wallets, referrals, payments, stock and delivery scheduling while keeping the buying experience understandable on small screens.",
+    "overview": "NaijaGrocer sells ready-made food packs and groceries across Nigeria. Customers pick a pack, subscribe to have it again, spread the cost through wallet instalments and book delivery, and can always see where the order and the payment stand.",
+    "part": "I built the customer side and the operations behind it: subscriptions, wallets, referrals, payments, stock and delivery scheduling, all of it usable on a small phone screen.",
     "points": [
-      "Implemented the food-pack, subscription, wallet-instalment and referral journeys.",
-      "Integrated Paystack and handled the payment states around customer orders.",
-      "Connected inventory and delivery scheduling to the customer-facing flow."
+      "Built the food-pack, subscription, wallet-instalment and referral flows.",
+      "Integrated Paystack and handled every state a payment for an order can be in.",
+      "Connected stock and delivery scheduling to what the customer sees."
     ],
     "tags": [
       "Next.js",
@@ -335,14 +335,14 @@ export const projects: Project[] = [
     "role": "Product design and frontend engineering",
     "url": "https://credway.com.ng",
     "line": "Website for a Nigerian moving and storage company.",
-    "summary": "A website that explains a trust-dependent service without burying visitors in logistics language. I designed it and built it, from the information architecture to delivery on Netlify.",
+    "summary": "The website for a moving company in Onitsha and Asaba. People are handing over everything they own, so the site has to earn trust quickly: what the service is, where it runs, and that the price is agreed before loading. I designed it and built it.",
     "stack": "Next.js, React, TypeScript, Tailwind CSS, Netlify.",
-    "overview": "Credway needed a website that could explain a trust-dependent service plainly. The finished experience gives moving, storage and related services a clear hierarchy, reinforces the company’s local positioning and service commitments, and keeps a direct enquiry path close to every decision.",
-    "part": "I shaped the experience from information architecture through frontend delivery. That included defining reusable page patterns, balancing photography with concise service content, building the responsive implementation and preparing the site for fast, dependable static delivery on Netlify.",
+    "overview": "Credway moves homes and offices, hires out trucks and stores belongings, from Onitsha and Asaba to anywhere in Nigeria. Its website had to say that plainly, show where the company works and what it promises, and keep a way to ask for a quote close at hand on every page.",
+    "part": "I did it from the page structure through to the frontend: a small set of page patterns reused across the site, photography balanced with short service copy, a responsive build, and static delivery on Netlify so it loads fast.",
     "points": [
-      "Translated the service catalogue into a clear navigation and page hierarchy.",
+      "Turned the list of services into a clear menu and page structure.",
       "Built reusable responsive sections instead of one-off landing-page blocks.",
-      "Created focused enquiry journeys and prepared the production delivery setup."
+      "Made asking for a quote short and direct, and set up the production deployment."
     ],
     "tags": [
       "Next.js",
@@ -372,11 +372,11 @@ export const projects: Project[] = [
     "period": "2024",
     "role": "Software engineering lead",
     "url": "https://yoris.africa",
-    "line": "Digital product platform for a logistics company.",
-    "summary": "The platform behind a logistics business. I built TypeScript APIs serving more than 50,000 requests a day, introduced RabbitMQ-based services, rebuilt the admin in React and made deployments repeatable with Docker.",
+    "line": "Payments, logistics and shopping in one app.",
+    "summary": "An app that puts payments, logistics and shopping in one place. I built TypeScript APIs serving more than 50,000 requests a day, introduced RabbitMQ-based services, rebuilt the admin in React and made deployments repeatable with Docker.",
     "stack": "React, TypeScript, Node.js, MongoDB, RabbitMQ, Docker.",
-    "overview": "Yoris Africa’s digital platform supports the operational activity behind a logistics business. It combines customer-facing and administrative capabilities with the APIs and asynchronous services needed to keep high-volume requests and internal workflows moving reliably.",
-    "part": "I worked across backend systems, internal product tooling and technical delivery. I built TypeScript APIs serving more than 50,000 daily requests, introduced RabbitMQ-based service workflows, rebuilt key parts of the React administration experience, and used Docker to make deployments faster and more repeatable.",
+    "overview": "Yoris puts payments, logistics, shopping and social connection in one app. Behind it sit the APIs and the background services that keep a high volume of requests, and the company’s own internal work, moving.",
+    "part": "I worked on the backend, the internal tools and how the product ships. I built TypeScript APIs serving more than 50,000 daily requests, introduced RabbitMQ-based service workflows, rebuilt key parts of the React administration experience, and used Docker to make deployments faster and more repeatable.",
     "points": [
       "Built and maintained TypeScript APIs handling more than 50,000 daily requests.",
       "Introduced RabbitMQ-based services for asynchronous operational workflows.",
@@ -425,7 +425,7 @@ export const experiences: Experience[] = [
     "role": "Head of Engineering",
     "period": "Nov 2025 to now",
     "logo": "techsense",
-    "summary": "Lead the engineering team, set technical direction, oversee scalable frontend and backend systems, and establish practical standards for code review, documentation, CI/CD, release quality and technical debt."
+    "summary": "Lead the engineering team and set its technical direction across frontend, backend and infrastructure. Put the working standards in place: code review, documentation, CI/CD, how a release is checked, and how technical debt gets paid down."
   },
   {
     "company": "NotJustEvent",
@@ -449,7 +449,7 @@ export const experiences: Experience[] = [
     "role": "Content advisory board member",
     "period": "Jan 2022 to now",
     "logo": "logrocket",
-    "summary": "Review developer-focused articles and videos, give actionable technical feedback, and contribute industry insight to editorial strategy and content direction."
+    "summary": "Review developer articles and videos for technical accuracy before they are published, and advise the editorial team on what developers need covered."
   },
   {
     "company": "Punch Group",
@@ -457,7 +457,7 @@ export const experiences: Experience[] = [
     "role": "Software engineering lead",
     "period": "Jan to Jul 2025",
     "logo": "punch",
-    "summary": "Led cross-functional technical execution from solution design through delivery, improved production features, reviewed architecture and code, and worked with product and design to strengthen maintainability and release quality."
+    "summary": "Led the engineers building video analysis for Pilotly, an audience-research platform for studios and streamers, and built alongside them: in-house Python models that break a film into scenes, identify the characters on screen and tag the emotion of each moment."
   },
   {
     "company": "Yoris Africa",

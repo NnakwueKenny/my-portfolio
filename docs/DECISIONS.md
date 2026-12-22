@@ -41,6 +41,12 @@ A captured site first moved inside its frame as soon as the frame appeared, whic
 
 The first prototype was one long page, and jumping between its sections felt abrupt. Version 3 has real pages, and a sheet of the brand amber passes over between them so the change is unhurried.
 
+## Writing
+
+The project and role descriptions came over from version 2 and read as generated: abstract nouns where a thing should be, lists of three, and one sentence shape repeated across nine projects. They were rewritten to say what each product does and what Kene did, using only facts already on the site or on the client's own site. FlamePay and Pilotly were the models, because they name real things.
+
+What the rewrite could not add is what only Kene knows: the hardest problem on a project, a decision and its reason, something that went wrong. Those are the next improvement to the case studies.
+
 ## Small things that were asked for
 
 - The menu button is a two-line icon that becomes a cross, not the words Menu and Close.
