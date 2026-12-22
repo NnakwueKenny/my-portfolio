@@ -53,6 +53,7 @@ Kene's standing instruction: the site must look made by a person, never generate
 - Every project frame opens on the desktop view.
 - The site sells Kene for senior and staff engineering roles. It never says he is looking for work, and it shows no prices or services.
 - Write in plain words, in the first person, with specific facts. Nothing is claimed that `src/data/site.ts` cannot back up.
+- Name the thing. Say what a product does and what Kene did, in words a stranger could repeat. Abstract phrases ("decision-ready intelligence", "operational workflows", "a coherent set of user journeys"), lists of three abstractions and the same sentence shape on every project are what make writing read as generated. A sentence that could describe anyone's work is cut.
 
 ## Before you say it is done
 
