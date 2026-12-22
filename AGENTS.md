@@ -22,7 +22,7 @@ This is Kene Nnakwue's portfolio: an Astro site, deployed by Netlify from `main`
 - `src/styles/tokens.css` holds every colour, size, radius and timing. `src/styles/base.css` holds the reset, the shell and the two entrance classes.
 - `src/components/` follows atomic design, in three layers:
   - `atoms/` are single things with no knowledge of the content: `Button`, `Icon`, `TextLink`, `ArrowLink`, `Tag`, `Field`, `Kicker`, `Emblem`, `Separator`.
-  - `molecules/` put a few atoms together to do one job: `Lede`, `DeviceSwitch`, `DetailRow`, `ExperienceRow`, `ProjectCaption`, `Portrait`, `EmailLine` and the rest.
+  - `molecules/` put a few atoms together to do one job: `Lede`, `DeviceSwitch`, `DetailRow`, `DecisionList`, `ExperienceRow`, `ProjectCaption`, `Portrait`, `EmailLine` and the rest.
   - `organisms/` are whole sections of a page: `SiteHeader`, `SiteMenu`, `SiteFooter`, `ProjectFrame`, `ProjectTile`, `ProjectGrid`, `ExperienceList`, `HermitPanel`, `ContactPanel`, `ContactForm`, `VaultSignIn`, `VaultInbox`, `PageCurtain`.
 - `src/layouts/BaseLayout.astro` is the frame around every page. `src/pages/` holds the pages; a page arranges organisms and molecules and adds only the layout that is its own.
 - `src/scripts/` holds the behaviour, one file per job, started from `main.ts`.

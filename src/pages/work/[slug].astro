@@ -4,6 +4,7 @@ import Kicker from '../../components/atoms/Kicker.astro';
 import Separator from '../../components/atoms/Separator.astro';
 import Tag from '../../components/atoms/Tag.astro';
 import TextLink from '../../components/atoms/TextLink.astro';
+import DecisionList from '../../components/molecules/DecisionList.astro';
 import DetailRow from '../../components/molecules/DetailRow.astro';
 import Lede from '../../components/molecules/Lede.astro';
 import MarkList from '../../components/molecules/MarkList.astro';
@@ -47,6 +48,7 @@ const host = project.url.replace('https://', '').replace('www.', '').replace(/\/
     <DetailRow label="The product"><p>{project.overview}</p></DetailRow>
     <DetailRow label="My part"><p>{project.part}</p></DetailRow>
     <DetailRow label="What I did"><MarkList items={project.points} /></DetailRow>
+    {project.decisions && <DetailRow label="Decisions, and why"><DecisionList items={project.decisions} /></DetailRow>}
     <DetailRow label="Built with">
       <ul class="tags">{project.tags.map((tag) => <Tag>{tag}</Tag>)}</ul>
     </DetailRow>

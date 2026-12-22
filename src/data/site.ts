@@ -38,6 +38,8 @@ export type Project = {
   overview: string;
   part: string;
   points: string[];
+  /** The rules of the product that were mine to decide, each with its reason. Shown only when present. */
+  decisions?: { title: string; text: string }[];
   tags: string[];
   /** The captures of the live site in public/images/v3, and which widths exist for it. */
   capture: { key: string; devices: Device[] };
@@ -56,17 +58,36 @@ export const projects: Project[] = [
     "period": "2023 to now",
     "role": "Co-founder & CTO",
     "url": "https://notjustevent.com",
-    "line": "An all-in-one event management and ticketing platform.",
-    "summary": "An event and ticketing platform with more than 10,000 active users. I designed and built all of it: the mobile app, the web app, the backend and the infrastructure on Azure. I lead the five engineers who carry it forward.",
+    "line": "Tickets for events, and the vendors to pull them off.",
+    "summary": "Event tickets and a marketplace for event vendors, with more than 10,000 active users. I designed and built all of it: the mobile app, the web app, the backend and the infrastructure on Azure. I lead the five engineers who carry it forward.",
     "stack": "Next.js, Node.js, TypeScript, MongoDB, Azure, Docker. Payments with Stripe and Paystack.",
-    "overview": "NotJustEvent gives organisers one place to create events, sell and check tickets, run promotions and follow their payments. People find events and buy tickets on the web or in the mobile app.",
+    "overview": "NotJustEvent is where an event comes together. Organisers create events, sell tickets and hire the caterers, DJs and decorators to pull them off. Vendors pitch a price for a job and are paid through escrow. Anyone can find an event and buy a ticket, on the web or in the mobile app.",
     "part": "I am a co-founder of NotJustEvent and its chief technology officer. I designed and built the entire product: the mobile app, the web app, the backend services and the infrastructure behind them, and I now lead the engineering team that carries it forward. That covers event creation and ticketing, Stripe and Paystack payments, promo codes, API design, code review and every technical decision behind a product used by more than 10,000 active users.",
     "points": [
       "Co-founded the company and lead its technology as CTO.",
       "Designed and built the whole product: the mobile app, the web app, the backend and the infrastructure.",
-      "Set up the infrastructure on Azure, with Docker in the delivery workflow.",
-      "Integrated Stripe and Paystack across the ticket-purchase lifecycle.",
+      "Built ticketing end to end, from checkout to the QR code scanned at the door.",
+      "Built the vendor marketplace: organisers post a job, vendors pitch a price, and the payment is held in escrow.",
+      "Integrated Stripe and Paystack, and set up the infrastructure on Azure with Docker.",
       "Lead a five-person engineering team."
+    ],
+    "decisions": [
+      {
+        "title": "A ticket opens without signal.",
+        "text": "The ticket lives on the phone and opens with no network, so nobody is held at the door waiting for a page to load."
+      },
+      {
+        "title": "You can buy without an account.",
+        "text": "Tickets are emailed to the buyer. Someone who bought as a guest and lost the email enters the address again and gets their upcoming tickets back."
+      },
+      {
+        "title": "A vendor is paid in two parts.",
+        "text": "The upfront share the vendor asked for reaches their wallet as soon as they are hired. The rest is held until the organiser confirms the job with a code, and is released by itself 72 hours after the job’s last day if nobody opens a dispute."
+      },
+      {
+        "title": "Free events go live at once; paid ones are checked.",
+        "text": "A free event is listed the moment it is published. A paid event is reviewed first, usually within a day, and its organiser has to verify their identity before taking money."
+      }
     ],
     "tags": [
       "Next.js",
@@ -186,6 +207,28 @@ export const projects: Project[] = [
       "Built the customer and station journeys for sign-in, Station Lock, Flexible Naira, vouchers, partial redemption and transaction records.",
       "Designed the payment, ledger, settlement and notification flows so each one can be traced, and made every operation that moves value safe to repeat.",
       "Put the public website on Netlify, and packaged the API, the worker, the scheduler, PostgreSQL and Redis with Docker for deployment."
+    ],
+    "decisions": [
+      {
+        "title": "Two balances, because households decide in two ways.",
+        "text": "Some already know the station they trust. Others need to keep their options open until the day of the refill. So Station Lock holds kilogrammes at one station and Flexible Naira holds naira, and the two are never blended into one vague balance."
+      },
+      {
+        "title": "A price rise does not shrink what you bought.",
+        "text": "A Station Lock voucher records a quantity of gas, not a naira amount. If the station’s price goes up inside the 10 days, the customer still collects the kilogrammes on the voucher."
+      },
+      {
+        "title": "Value moves only when gas is dispensed.",
+        "text": "The customer’s balance goes down, and the station is credited, only after the attendant confirms the refill. A refill that fails for any reason, from no gas to a dropped network, leaves the customer’s value where it was."
+      },
+      {
+        "title": "The ledger is the truth, not the notification.",
+        "text": "A notification that fails to send never cancels a payment that succeeded. Every change of value carries a reference the customer, the station and support can all look up."
+      },
+      {
+        "title": "Unused gas is not forfeited at 10 days.",
+        "text": "When a Station Lock voucher expires, what was paid for the unused gas moves to Flexible Naira, to be spent at any partner station. Only the service fee stays spent."
+      }
     ],
     "tags": [
       "React Native",
