@@ -21,12 +21,13 @@ const out = process.env.CAPTURE_OUT || fileURLToPath(new URL('../public/images/v
  * key      the file name the frames ask for (capture.key in src/data/site.ts)
  * devices  the widths to take
  * leaveOut the heading of a section to leave out (for a block that is empty on the day)
- * screens  for a site that animates as it scrolls: take one screen after scrolling this far,
- *          per device, instead of the whole page
+ * screens  for a site that animates as it scrolls, so has no one tall page to take: how far down
+ *          the page to be for each screen, as a share of its height. The screens are joined, one
+ *          under the other, into a picture as tall as the others.
  */
 const sites = [
   { key: 'nje', url: 'https://notjustevent.com', devices: ['desktop', 'tablet', 'phone'], leaveOut: { heading: 'This weekend', until: 'Hire for your event' } },
-  { key: 'pilotly', url: 'https://www.pilot.ly', devices: ['desktop', 'tablet', 'phone'], screens: { desktop: 14, tablet: 14, phone: 14 }, settle: 14000 },
+  { key: 'pilotly', url: 'https://www.pilot.ly', devices: ['desktop', 'tablet', 'phone'], screens: [0, 0.192, 0.3], settle: 12000 },
   { key: 'entrecore', url: 'https://entrecore.com', devices: ['desktop', 'tablet', 'phone'] },
   { key: 'flamepay', url: 'https://flamepay.netlify.app', devices: ['desktop', 'tablet', 'phone'] },
   { key: 'ycc', url: 'https://yachtcrewcenter.com', devices: ['desktop', 'tablet', 'phone'] },
@@ -74,15 +75,44 @@ async function take(browser, site, device) {
     }
 
     if (site.screens) {
-      // A site that animates as it scrolls has no one tall page to take: scroll in, then take the screen.
-      for (let step = 0; step < site.screens[device]; step += 1) {
-        if (shape.mobile) await page.evaluate(() => window.scrollBy(0, 700));
-        else await page.mouse.wheel(0, 700);
-        await pause(page, 500);
+      const total = await page.evaluate(() => document.documentElement.scrollHeight);
+      const shots = [];
+      for (const share of site.screens) {
+        const target = Math.round(total * share);
+        // Scroll the way a reader does, in steps, so the site's own animation keeps up.
+        for (let step = 0; step < 80; step += 1) {
+          const left = target - (await page.evaluate(() => window.scrollY));
+          if (left <= 0) break;
+          const by = Math.min(700, left);
+          if (shape.mobile) await page.evaluate((y) => window.scrollBy(0, y), by);
+          else await page.mouse.wheel(0, by);
+          await pause(page, 450);
+        }
+        await pause(page, 2500);
+        // A button that floats over the page would otherwise be drawn again on every screen after the first.
+        if (shots.length) {
+          await page.evaluate(() => {
+            for (const element of document.querySelectorAll('body *')) {
+              const style = getComputedStyle(element);
+              if (style.position !== 'fixed' && style.position !== 'sticky') continue;
+              const box = element.getBoundingClientRect();
+              if (box.width && box.width < 200 && box.height < 200) element.style.setProperty('visibility', 'hidden', 'important');
+            }
+          });
+          await pause(page, 200);
+        }
+        shots.push((await page.screenshot({ type: 'jpeg', quality: 90 })).toString('base64'));
       }
-      await pause(page, 2500);
-      await page.screenshot({ path, type: 'jpeg', quality: 76 });
-      return 'one screen';
+
+      // Join the screens on a blank page and take that as the picture.
+      const sheet = await context.newPage();
+      await sheet.setContent(
+        `<body style="margin:0">${shots.map((shot) => `<img src="data:image/jpeg;base64,${shot}" style="display:block;width:${shape.width}px">`).join('')}</body>`,
+        { waitUntil: 'load' },
+      );
+      const height = Math.min(shape.height * shots.length, shape.tallest);
+      await sheet.screenshot({ path, type: 'jpeg', quality: 76, fullPage: true, clip: { x: 0, y: 0, width: shape.width, height } });
+      return `${shots.length} screens joined, ${height}px tall`;
     }
 
     if (site.leaveOut) {
