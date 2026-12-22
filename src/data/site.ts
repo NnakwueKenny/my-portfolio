@@ -446,8 +446,50 @@ export const projects: Project[] = [
     },
     "featured": false,
     "wide": false
+  },
+  {
+    "slug": "true-believer-strategy",
+    "title": "True Believer Strategy",
+    "period": "2026",
+    "role": "Frontend engineering",
+    "url": "https://truebelieverstrategy.netlify.app",
+    "line": "Website for a New Jersey advisory firm that works between life science companies and grassroots nonprofits.",
+    "summary": "The website for a New Jersey firm, rooted in the sickle cell community, that helps life science companies and grassroots nonprofits work together. It has two kinds of reader, a company with money to give and a nonprofit that needs it, so each gets a path of its own. I built it in Next.js.",
+    "stack": "Next.js, React, Tailwind CSS, Netlify.",
+    "overview": "True Believer Strategy advises life science companies that want to fund community health work, and the grassroots nonprofits that do that work. The firm grew out of its founder’s experience of sickle cell disease, and its promise is that patients and caregivers check a strategy before it goes public. The website has to explain that to two different readers, sponsors and nonprofits, without making either read the other’s pitch.",
+    "part": "I built the site in Next.js: eleven pages, with separate paths for sponsors and nonprofits, the firm’s six advisory boards, its services in two tracks, its events, and a contact form. Each section comes into view as the page scrolls.",
+    "points": [
+      "Gave sponsors and nonprofits their own path from the home page, each ending on a page written for them.",
+      "Built the services page in two tracks, corporate and nonprofit, with the same tiers in each.",
+      "Built the contact form, which asks whether the sender is a company, a nonprofit or a patient, beside a link to book a call.",
+      "Deployed the site on Netlify."
+    ],
+    "tags": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Netlify"
+    ],
+    "capture": {
+      "key": "truebeliever",
+      "devices": [
+        "desktop",
+        "tablet",
+        "phone"
+      ]
+    },
+    "colour": {
+      "stage": "#781C34",
+      "on": "#FFFFFF"
+    },
+    "featured": false,
+    "wide": true
   }
 ];
+
+/** How many projects there are, as a word ("ten"), so no page has to be edited when one is added. */
+export const projectCount =
+  ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][projects.length] ?? String(projects.length);
 
 export const projectBySlug = (slug: string) => projects.find((project) => project.slug === slug);
 
