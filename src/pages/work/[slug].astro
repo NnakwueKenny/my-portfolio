@@ -53,6 +53,15 @@ const host = project.url.replace('https://', '').replace('www.', '').replace(/\/
       <ul class="tags">{project.tags.map((tag) => <Tag>{tag}</Tag>)}</ul>
     </DetailRow>
     <DetailRow label="Live"><p><TextLink href={project.url}>{host}</TextLink></p></DetailRow>
+    {
+      project.apps && (
+        <DetailRow label="Mobile app">
+          <p class="apps">
+            {project.apps.map((app) => <TextLink href={app.href}>{app.store}</TextLink>)}
+          </p>
+        </DetailRow>
+      )
+    }
   </div>
 
   <div class="shell">
@@ -73,5 +82,11 @@ const host = project.url.replace('https://', '').replace('www.', '').replace(/\/
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+  }
+
+  .apps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
   }
 </style>

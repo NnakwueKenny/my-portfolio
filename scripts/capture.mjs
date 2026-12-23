@@ -27,7 +27,7 @@ const out = process.env.CAPTURE_OUT || fileURLToPath(new URL('../public/images/v
  *          under the other, into a picture as tall as the others.
  */
 const sites = [
-  { key: 'nje', url: 'https://notjustevent.com', devices: ['desktop', 'tablet', 'phone'], leaveOut: { heading: 'This weekend', until: 'Hire for your event' } },
+  { key: 'nje', url: 'https://notjustevent.com', devices: ['desktop', 'tablet', 'phone'] },
   { key: 'pilotly', url: 'https://www.pilot.ly', devices: ['desktop', 'tablet', 'phone'], screens: [0, 0.192, 0.3], settle: 12000 },
   { key: 'entrecore', url: 'https://entrecore.com', devices: ['desktop', 'tablet', 'phone'] },
   { key: 'flamepay', url: 'https://flamepay.netlify.app', devices: ['desktop', 'tablet', 'phone'] },
