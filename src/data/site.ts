@@ -40,6 +40,8 @@ export type Project = {
   points: string[];
   /** The rules of the product that were mine to decide, each with its reason. Shown only when present. */
   decisions?: { title: string; text: string }[];
+  /** Where the product's mobile app can be downloaded. Shown only when present. */
+  apps?: { store: string; href: string }[];
   tags: string[];
   /** The captures of the live site in public/images/v3, and which widths exist for it. */
   capture: { key: string; devices: Device[] };
@@ -58,6 +60,16 @@ export const projects: Project[] = [
     "period": "2023 to now",
     "role": "Co-founder & CTO",
     "url": "https://notjustevent.com",
+    "apps": [
+      {
+        "store": "App Store",
+        "href": "https://apps.apple.com/ng/app/notjustevent/id6670502526"
+      },
+      {
+        "store": "Google Play",
+        "href": "https://play.google.com/store/apps/details?id=com.notjustevent.app"
+      }
+    ],
     "line": "Tickets for events, and the vendors to pull them off.",
     "summary": "Event tickets and a marketplace for event vendors, with more than 10,000 active users. I designed and built all of it: the mobile app, the web app, the backend and the infrastructure on Azure. I lead the five engineers who carry it forward.",
     "stack": "Next.js, Node.js, TypeScript, MongoDB, Azure, Docker. Payments with Stripe and Paystack.",
