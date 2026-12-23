@@ -2,6 +2,21 @@
   "profile": "https://dev.to/codehermit",
   "articles": [
     {
+      "id": 5340721,
+      "title": "How a hash map finds a key without searching",
+      "description": "Why dictionary lookups take about one step, a working hash map in Python, and the key mistakes that make one slow or lose your data.",
+      "url": "https://dev.to/codehermit/how-a-hash-map-finds-a-key-without-searching-2ll1",
+      "publishedAt": "2026-12-22T16:21:50Z",
+      "readingMinutes": 5,
+      "tags": [
+        "python",
+        "datastructures",
+        "programming",
+        "computerscience"
+      ],
+      "cover": null
+    },
+    {
       "id": 5281840,
       "title": "Node.js's 9 December security fixes: what they need, and how to check",
       "description": "On 9 December the Node.js project released fixes for the 22, 24 and 26 release lines. Four of the...",
